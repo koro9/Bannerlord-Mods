@@ -45,6 +45,13 @@
       "game": "1.5.7.125802",
       "tag": "DynastyBranches-v0.3.0-bl1.5.7",
       "sha256": "18eb7e443614e4156db117130b295693d14f93f334f76c4356d98d86775122c3"
+    },
+    {
+      "id": "MilitaryIntel",
+      "version": "0.1.0",
+      "game": "1.5.7.125802",
+      "tag": "MilitaryIntel-v0.1.0-bl1.5.7",
+      "sha256": "6a6fef896d7a89efc487f759f88c685fe6bab5e88f02dc200ab41ae1747595d9"
     }
   ]
 }
