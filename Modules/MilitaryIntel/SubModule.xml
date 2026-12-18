@@ -1,0 +1,26 @@
+<Module>
+  <Name value="Military Intelligence - 军事情报 (BL 1.5.7 测试版)"/>
+  <Id value="MilitaryIntel"/>
+  <Version value="v0.1.0"/>
+  <DefaultModule value="false"/>
+  <ModuleCategory value="Singleplayer"/>
+  <SingleplayerModule value="true"/>
+  <MultiplayerModule value="false"/>
+  <DependedModules>
+    <DependedModule Id="Native"/>
+    <DependedModule Id="SandBoxCore"/>
+    <DependedModule Id="Sandbox"/>
+  </DependedModules>
+  <SubModules>
+    <SubModule>
+      <Name value="Military Intelligence"/>
+      <DLLName value="MilitaryIntel.dll"/>
+      <SubModuleClassType value="MilitaryIntel.Entry"/>
+      <Tags>
+        <Tag key="DedicatedServerType" value="none"/>
+        <Tag key="IsNoRenderModeElement" value="false"/>
+      </Tags>
+    </SubModule>
+  </SubModules>
+  <Xmls/>
+</Module>

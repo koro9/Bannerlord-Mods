@@ -15,6 +15,8 @@ def package(mod, output):
         prefix + "README.md": path / "README.md",
         prefix + "README.en.md": path / "README.en.md",
     }
+    for resource in mod.get("resources", []):
+        files[prefix + resource] = path / resource
     output.mkdir(exist_ok=True, parents=True)
     out = output / archive(mod)
     with ZipFile(out, "w") as z:

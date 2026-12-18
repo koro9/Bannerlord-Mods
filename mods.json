@@ -9,6 +9,18 @@
       "version": "0.3.0",
       "status": "beta",
       "dependencies": []
+    },
+    {
+      "id": "MilitaryIntel",
+      "name": "军事情报",
+      "category": "战争与情报",
+      "summary": "在百科中查阅各国兵力、军团、城镇城堡数据及人物位置",
+      "version": "0.1.0",
+      "status": "beta",
+      "dependencies": [],
+      "resources": [
+        "GUI/Prefabs/MilitaryIntelPanel.xml"
+      ]
     }
   ]
 }

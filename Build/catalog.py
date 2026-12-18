@@ -66,6 +66,13 @@ def catalog(root=ROOT):
 
 def validate(m):
     key, path, version = m["id"], m["path"], m["version"]
+    resources = m.get("resources", [])
+    check(isinstance(resources, list) and len(resources) == len(set(resources)), f"{key}: invalid resources")
+    for resource in resources:
+        check(re.fullmatch(r"GUI/Prefabs/[A-Za-z0-9_]+\.xml", resource), f"{key}: invalid prefab path")
+        file = path / resource
+        check(file.is_file() and file.resolve() == path.resolve() / resource, f"{key}: missing or linked prefab")
+        check(ET.parse(file).find("./Window/Widget") is not None, f"{key}: invalid prefab")
     src = path / "src"
     xml = ET.parse(path / "SubModule.xml")
     for selector, expected in [("Id", key), ("Version", "v" + version), (".//DLLName", key + ".dll"),

@@ -44,6 +44,28 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "game references"):
             catalog(self.root)
 
+    def test_intel_prefab(self):
+        mod = catalog(self.root)["MilitaryIntel"]
+        dll = mod["path"] / "src/bin/Release/net472/MilitaryIntel.dll"
+        dll.parent.mkdir(parents=True)
+        dll.write_bytes(b"MZ-test-only")
+        package(mod, self.root)
+        resource = "GUI/Prefabs/MilitaryIntelPanel.xml"
+        with ZipFile(self.root / archive(mod)) as z:
+            self.assertEqual(z.read("Modules/MilitaryIntel/" + resource), (mod["path"] / resource).read_bytes())
+            self.assertEqual(len(z.namelist()), 5)
+        (mod["path"] / resource).unlink()
+        with self.assertRaisesRegex(ValueError, "missing or linked prefab"):
+            catalog(self.root)
+
+    def test_unsafe_resource(self):
+        path = self.root / "mods.json"
+        db = json.loads(path.read_text(encoding="utf8"))
+        db["mods"][0]["resources"] = ["GUI/Prefabs/../../SubModule.xml"]
+        path.write_text(json.dumps(db), encoding="utf8")
+        with self.assertRaisesRegex(ValueError, "invalid prefab path"):
+            catalog(self.root)
+
     def test_independent_archive(self):
         folder = self.root / "Modules/CatalogFixture"
         shutil.copytree(self.root / "Modules/DynastyBranches", folder)

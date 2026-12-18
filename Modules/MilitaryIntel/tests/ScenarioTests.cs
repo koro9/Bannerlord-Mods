@@ -1,0 +1,182 @@
+using SandBox.View.Map;
+using TaleWorlds.Engine.GauntletUI;
+using TaleWorlds.ScreenSystem;
+using System;
+using System.Linq;
+using System.Xml.Linq;
+using TaleWorlds.CampaignSystem;
+using TaleWorlds.CampaignSystem.Party;
+using TaleWorlds.CampaignSystem.Settlements;
+
+namespace MilitaryIntel
+{
+    internal static class ScenarioTests
+    {
+        private static int checks;
+        private static void Check(bool ok, string label)
+        {
+            if (!ok) throw new Exception(label);
+            checks++;
+        }
+
+        private static void CheckEncyclopedia()
+        {
+            var entry = new Entry();
+            var map = new MapScreen();
+            ScreenManager.TopScreen = map;
+            entry.Tick();
+            Check(map.Adds == 0, "no map UI when the encyclopedia is closed");
+            map.EncyclopediaScreenManager.IsEncyclopediaOpen = true;
+            Compatibility.Supported = false;
+            entry.Tick();
+            Check(map.Adds == 0, "incompatible build");
+            Compatibility.Supported = true;
+            entry.Tick();
+            entry.Tick();
+            var tab = map.Layer;
+            Check(map.Adds == 1 && !tab.InputRestrictions.Blocked && ScreenManager.Focus == null, "single nonmodal tab");
+            tab.Ledger.ExecuteOpen();
+            Check(ScreenManager.Focus == tab && tab.InputRestrictions.Blocked, "reading captures input");
+            tab.Ledger.ExecuteClose();
+            Check(ScreenManager.Focus == null && !tab.InputRestrictions.Blocked && map.HasLayer(tab), "return to encyclopedia");
+            tab.Ledger.ExecuteOpen();
+            map.EncyclopediaScreenManager.IsEncyclopediaOpen = false;
+            entry.Tick();
+            Check(map.Layer == null && tab.Released && ScreenManager.Focus == null && !tab.InputRestrictions.Blocked, "close while reading");
+            map.EncyclopediaScreenManager.IsEncyclopediaOpen = true;
+            entry.Tick();
+            Check(map.Layer != tab && map.Layer.Ledger.TabVisible, "reopen clean");
+            Campaign.Current = new Campaign();
+            entry.Tick();
+            Check(map.Adds == 3, "loaded another campaign");
+            ScreenManager.TopScreen = null;
+            entry.Tick();
+            Check(map.Layer == null, "leave campaign screen");
+            ScreenManager.TopScreen = map;
+            GauntletLayer.Fail = true;
+            entry.Tick();
+            entry.Tick();
+            Check(map.Layer == null && TaleWorlds.Library.InformationManager.Notices == 1, "missing XML does not block or retry every frame");
+        }
+
+        private static void Main()
+        {
+            var a = new Kingdom { Name = "北方", CurrentTotalStrength = 9999 };
+            var b = new Kingdom { Name = "南方" };
+            Kingdom.All.AddRange(new[] { a, b, b, new Kingdom { IsEliminated = true } });
+            var lead = new MobileParty { IsLordParty = true, MapFaction = a, Position = new(13,14),
+                MemberRoster = new Roster { TotalManCount = 30, TotalWounded = 7 }, Name = "先锋" };
+            var attached = new MobileParty { IsMainParty = true, MapFaction = a, AttachedTo = lead,
+                MemberRoster = new Roster { TotalManCount = 20 } };
+            var coming = new MobileParty { IsLordParty = true, MapFaction = a, MemberRoster = new Roster { TotalManCount = 12 } };
+            var guard = new MobileParty { IsLordParty = true, IsGarrison = true, MapFaction = a, MemberRoster = new Roster { TotalManCount = 40 } };
+            var gone = new MobileParty { IsActive = false, MapFaction = a, IsLordParty = true, MemberRoster = guard.MemberRoster };
+            MobileParty.All.AddRange(new[] { lead, attached, lead, coming, guard, gone,
+                new MobileParty { IsMilitia = true, MapFaction = a, IsLordParty = true, MemberRoster = guard.MemberRoster },
+                new MobileParty { MapFaction = a, MemberRoster = guard.MemberRoster } });
+            var army = new Army { LeaderParty = lead, Kingdom = a, Name = "北军", TotalManCount = 62, Cohesion = 78 };
+            army.Parties.AddRange(new[] { lead, lead, attached, coming, gone });
+            a.Armies.AddRange(new[] { army, army, new Army { LeaderParty = gone } });
+            var town = new Settlement { Name = "甲城", Position = new(10,10), MapFaction = a, IsTown = true, Militia = 56.8f,
+                Town = new Town { GarrisonParty = guard, Loyalty = 60, Security = 51, Prosperity = 702, FoodStocks = 17, FoodChange = -2 }};
+            var castle = new Settlement { Name = "乙堡", IsCastle = true, IsUnderSiege = true, MapFaction = b,
+                Town = new Town { Loyalty = 9 }, Position = new(80,80) };
+            Settlement.All.AddRange(new[] { town, town, castle, new Settlement { IsCastle = true, Town = new Town(), Name = "独立堡" },
+                new Settlement { Name = "村庄" } });
+            var data = new Intel();
+            var realms = data.Balance();
+            Check(realms.Length == 2 && realms[0].Kingdom == a, "living kingdoms");
+            var r = realms[0];
+            Check(r.Field == 62 && r.Parties == 3 && r.Wounded == 7, "unique field forces including player");
+            Check(r.Garrison == 40 && r.Militia == 56 && r.Total == 158, "headcount not combat score or army sum");
+            Check(r.Armies.Length == 1 && realms[1].Total == 0, "no inactive/duplicate armies");
+            Check(data.Force(army).Detail.Contains("已集结 50") && data.Force(army).Sort == 62, "incoming vs assembled");
+            Check(data.Force(army).Matches("北方"), "army kingdom search");
+            Check(data.Forts.Length == 3, "enemy and independent forts, no villages");
+            Check(data.Fort(castle,2).Sort == 0 && data.Fort(castle,2).Matches("围城中"), "empty besieged castle");
+            Check(Enumerable.Range(0,6).Select(i => data.Fort(town,i).Sort).SequenceEqual(new double[]{60,51,40,56,702,17}), "six metrics");
+            Check(data.PartyAt(attached).Label == "距甲城约 5.0", "attached party location");
+            Check(data.Nearby(new(float.NaN, 2)).Label == "位置未知" && data.Nearby(new(-1, 3)).Label == "位置未知", "invalid position");
+            lead.IsCurrentlyAtSea = true;
+            Check(data.PartyAt(lead).Label.StartsWith("海上"), "at sea");
+            var hero = new Hero { Name = "Alda", Clan = new Clan { Name = "红山", Kingdom = a }, IsLord = true,
+                PartyBelongedTo = lead, CurrentSettlement = town, IsPrisoner = true, LastKnownClosestSettlement = town };
+            hero.PartyBelongedToAsPrisoner = new PartyBase { IsSettlement = true, Settlement = castle };
+            Check(data.HeroAt(hero).Label == "囚于乙堡", "prison overrides prior party and town");
+            hero.PartyBelongedToAsPrisoner = new PartyBase { IsMobile = true, MobileParty = attached };
+            Check(data.HeroAt(hero).Label.Contains("被俘 · 海上"), "mobile captor");
+            hero.PartyBelongedToAsPrisoner = null;
+            Check(data.HeroAt(hero).Label.Contains("上次记录"), "missing captor");
+            hero.IsPrisoner = false;
+            hero.IsFugitive = true;
+            Check(data.HeroAt(hero).Label.Contains("逃亡 · 上次记录"), "no stale fugitive location");
+            hero.IsFugitive = false;
+            Check(data.Person(hero).Matches("红山") && data.Person(hero).Matches(" ALDA ") && data.Person(hero).Matches("先锋"), "name, clan, party");
+            hero.PartyBelongedTo = null;
+            hero.IsTraveling = true;
+            hero.LastKnownClosestSettlement = null;
+            Check(data.HeroAt(hero).Label == "转移中 · 位置未知", "transit");
+            hero.IsTraveling = false;
+            Check(data.HeroAt(hero).Label == "甲城", "present in settlement");
+            Hero.MainHero = new Hero { IsLord = true };
+            Hero.AllAliveHeroes.AddRange(new[] { Hero.MainHero, hero, hero, new Hero { IsLord = true, IsAlive = false },
+                new Hero { IsTemplate = true, IsWanderer = true }, new Hero { IsDisabled = true, IsLord = true },
+                new Hero { IsWanderer = true, Name = "酒客", StayingInSettlement = castle },
+                new Hero { IsPlayerCompanion = true, Name = "伙伴" } });
+            Check(Intel.People(true).Single() == hero && Intel.People(false).Count() == 2, "population and exclusions");
+            Check(data.HeroAt(Intel.People(false).First()).Label == "乙堡", "wanderer staying in settlement");
+            bool modal = false;
+            var vm = new LedgerVM(open => modal = open);
+            Check(vm.TabVisible && !modal, "tab initially passive");
+            vm.ExecuteOpen();
+            Check(modal && vm.Reading && vm.Detail.Contains("158"), "open kingdom details");
+            vm.ExecuteArmies();
+            vm.Search = "北方";
+            Check(vm.Detail.Contains("北军"), "army list");
+            vm.ExecuteForts();
+            Check(vm.ShowMetrics && vm.Search == "" && vm.Detail.Contains("甲城"), "switch clears search");
+            vm.ExecuteDirection();
+            Check(vm.Detail.Contains("独立堡"), "ascending");
+            for (int i = 0; i < 3; i++) vm.ExecuteKind();
+            Check(vm.Detail.Contains("乙堡") && vm.PageText.Contains("1 条"), "siege filter");
+            vm.ExecuteMetric();
+            Check(vm.Metric.Contains("治安"), "sort column");
+            for (int i = 0; i < 18; i++) Hero.AllAliveHeroes.Add(new Hero { IsLord = true, Name = $"L{i:D2}" });
+            vm.ExecuteLords();
+            vm.ExecuteNext();
+            vm.ExecutePick8();
+            Check(vm.PageText.Contains("2 / 3") && vm.Detail.Contains("L16"), "selection on second page");
+            vm.ExecuteNext();
+            vm.ExecuteNext();
+            vm.ExecutePick8();
+            Check(vm.Line1 == "" && vm.Detail.Contains("L17"), "partial page");
+            vm.Search = "absent";
+            Check(vm.Line0 == "" && vm.Detail.Contains("没有") && vm.PageText.Contains("1 / 1"), "no stale results");
+            vm.ExecuteClear();
+            Check(vm.Line0.Contains("Alda"), "clear filter");
+            vm.ExecuteWanderers();
+            vm.Search = "乙堡";
+            Check(vm.Detail.Contains("酒客"), "wanderer location search");
+            vm.ExecuteClose();
+            Check(!modal && vm.TabVisible && vm.Line0 == "", "release input and results");
+            lead.MemberRoster.TotalManCount++;
+            vm.ExecuteOpen();
+            Check(vm.Detail.Contains("159"), "fresh data after reopening");
+
+            var xml = XDocument.Load(System.IO.Path.Combine(AppContext.BaseDirectory, "../../../../GUI/Prefabs/MilitaryIntelPanel.xml"));
+            foreach (var attr in xml.Descendants().Attributes())
+            {
+                if (attr.Name == "Command.Click")
+                    Check(typeof(LedgerVM).GetMethod(attr.Value, Type.EmptyTypes) != null, attr.Value);
+                if (attr.Value.StartsWith("@") || attr.Value.StartsWith("*"))
+                {
+                    var prop = typeof(LedgerVM).GetProperty(attr.Value.Substring(1));
+                    Check(prop?.IsDefined(typeof(TaleWorlds.Library.DataSourceProperty), false) == true &&
+                        (!attr.Value.StartsWith("*") || prop.SetMethod?.IsPublic == true), attr.Value);
+                }
+            }
+            CheckEncyclopedia();
+            Console.WriteLine($"MilitaryIntel: {checks} offline scenario and UI binding checks passed.");
+        }
+    }
+}
