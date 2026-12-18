@@ -13,7 +13,7 @@ using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
 using TaleWorlds.ScreenSystem;
 
-[assembly: System.Reflection.AssemblyVersion("0.1.1.0")]
+[assembly: System.Reflection.AssemblyVersion("0.2.0.0")]
 
 namespace DynastyBranches
 {
@@ -127,16 +127,43 @@ namespace DynastyBranches
                 h => Choose<Settlement>("选择封地", "限本家城镇和城堡，须无总督、无围城、无待决归属投票。",
                     Branch.House.Fiefs.Select(f => f.Settlement).Where(Branch.CanGive)
                     .Select(s => Row(s, s.Name.ToString(), s.OwnerClan.Banner)),
-                    s => AskName(null, s.Name + "家族", name => Design(new Banner(Branch.House.Banner), banner => {
-                        var people = Branch.Family(h);
-                        Confirm("新家族　" + name + "\n族长　" + h.Name + "\n封地　" + s.Name +
-                            "\n迁入成员　" + string.Join("、", people.Select(x => x.Name.ToString())) +
-                            "\n赏赐　20,000 第纳尔\n确认后立即生效，请确保有独立备份。",
-                            () => Apply(() => {
-                                var c = Branch.Create(h, s, name, banner, people);
-                                Message(c.Name + "已受封。请另存新档，并核对领地、亲属和旗帜。");
-                            }));
-                    }))));
+                    s => AskName(null, s.Name + "家族", name => Design(new Banner(Branch.House.Banner),
+                        banner => SelectRetinue(h, s, name, banner)))));
+        }
+
+        private void SelectRetinue(Hero founder, Settlement seat, string name, Banner banner)
+        {
+            var people = Branch.Family(founder);
+            int adults = people.Count(p => !p.IsChild);
+            Choose<bool>("分支随员", $"目前有 {adults} 名成年人、{people.Count - adults} 名未成年子女。\n" +
+                "可从酒馆流浪者模板随机生成两名成年贵族。只在最终确认后抽取，不占你的同伴名额。",
+                new[] { Row(false, "只带家人"), Row(true, "额外加入 2 名随机 NPC（不加价）") }, add => {
+                    var detail = add ? "随机新增 2 名成年贵族" : "不额外招募";
+                    Confirm("新家族　" + name + "\n族长　" + founder.Name + "\n封地　" + seat.Name +
+                        "\n迁入成员　" + string.Join("、", people.Select(x => x.Name.ToString())) +
+                        "\n随员　" + detail + "\n赏赐　20,000 第纳尔\n确认后立即生效，请确保有独立备份。",
+                        () => {
+                            var reason = Guard();
+                            if (reason != null) { Alert(reason); return; }
+                            Retinue plan = null;
+                            if (add)
+                            {
+                                try { plan = Retinue.Draw(); }
+                                catch (Exception ex) { Message("抽取模板失败：" + ex.Message); }
+                                if (plan == null)
+                                {
+                                    Alert("无法抽到两个不同的流浪者模板。本次未分封，可重新选择「只带家人」。");
+                                    return;
+                                }
+                            }
+                            Apply(() => {
+                                var c = Branch.Create(founder, seat, name, banner, people, plan);
+                                string joined = add ? " 新增成员：" + string.Join("、", c.AliveLords
+                                    .Where(x => !people.Contains(x)).Select(x => x.Name.ToString())) + "。" : "";
+                                Message(c.Name + "已受封。" + joined + "请另存新档，并核对成员、封地和旗帜。");
+                            });
+                        });
+                });
         }
         private void Edit(Clan c)
         {

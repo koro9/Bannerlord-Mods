@@ -1,4 +1,4 @@
-// Lightweight domain doubles, no engine implementations or game code. Compile together with Branch.cs and Rules.cs only.
+// Lightweight domain doubles, no engine implementations or game code. These exercise logic without starting Bannerlord.
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -9,7 +9,16 @@ using TaleWorlds.CampaignSystem.Election;
 using TaleWorlds.Core;
 using TaleWorlds.Localization;
 namespace TaleWorlds.Localization { public class TextObject {string s; public TextObject(string x){s=x.Replace("{=!}","");} public override string ToString()=>s;} }
-namespace TaleWorlds.Core { public class Banner {
+namespace Helpers {
+    public static class CharacterHelper {
+        public static List<CharacterObject> Pool = new List<CharacterObject>();
+        public static CharacterObject GetRandomCompanionTemplateWithPredicate(Func<CharacterObject,bool> predicate) =>
+            Pool.FirstOrDefault(predicate);
+    }
+}
+namespace TaleWorlds.Core {
+    public static class MBRandom { public static int RandomInt(int min,int max)=>min; }
+    public class Banner {
     public uint primary=1,icon=2;
     public Banner(){} public Banner(Banner b){primary=b.primary;icon=b.icon;}
     public uint GetPrimaryColor()=>primary; public uint GetFirstIconColor()=>icon; public bool IsBannerDataListEmpty()=>false;
@@ -25,7 +34,24 @@ namespace TaleWorlds.CampaignSystem.Election {
 namespace TaleWorlds.CampaignSystem {
     public class Kingdom {public Clan RulingClan; public List<object> UnresolvedDecisions=new List<object>();}
     public class Culture {public object BasicTroop=new object();}
+    public enum Occupation { Wanderer, Lord }
+    public class CharacterObject {
+        public string StringId; public Occupation Occupation; public bool IsChildTemplate; public Culture Culture=new Culture();
+    }
+    public static class HeroCreator {
+        public static List<Hero> Created=new List<Hero>();
+        public static Hero CreateSpecialHero(CharacterObject t, Settlement seat, int age=-1) {
+            var h = new Hero{ IsLord=false, IsActive=false, IsChild=age<Campaign.Current.HeroComesOfAge,
+                              SourceId=t.StringId, Culture=t.Culture };
+            Created.Add(h);
+            return h;
+        }
+    }
     public class Hero {
+        public string SourceId;
+        public enum CharacterStates { Active }
+        public void SetNewOccupation(Occupation o){ IsLord=o==Occupation.Lord; }
+        public void ChangeState(CharacterStates state){ IsActive=state==CharacterStates.Active; }
         public static Hero MainHero; public Clan Clan,CompanionOf; public Hero Spouse;
         public bool IsActive=true,IsLord=true,IsAlive=true,IsChild,IsClanLeader,IsPlayerCompanion,IsPrisoner,IsFugitive,IsTraveling;
         public object GovernorOf,Issue,PartyBelongedTo; public Settlement CurrentSettlement; public int Gold;
@@ -34,6 +60,7 @@ namespace TaleWorlds.CampaignSystem {
     }
     public class Clan {
         public static Clan PlayerClan; public static List<Clan> All=new List<Clan>();
+        public IEnumerable<Hero> AliveLords => HeroCreator.Created.Where(h=>h.Clan==this && h.IsAlive && h.IsLord);
         public Kingdom Kingdom; public Hero Leader; public bool IsEliminated,IsNoble,IsReady; public string StringId;
         public Culture Culture=new Culture(); public object BasicTroop; public Banner Banner=new Banner(); public uint Color,Color2;
         public List<Town> Fiefs=new List<Town>(); public TextObject Name; public int Renown; public Settlement HomeSettlement;
@@ -45,11 +72,15 @@ namespace TaleWorlds.CampaignSystem {
     }
     public class Campaign {
         public static Campaign Current=new Campaign(); public Campaign Models=>this; public Campaign ClanTierModel=>this;
+        public Campaign AgeModel=>this; public int HeroComesOfAge=>21;
         public int CompanionToLordClanStartingTier=>2; public int GetRequiredRenownForTier(int n)=>n*100;
     }
     public class CampaignEventDispatcher {public static CampaignEventDispatcher Instance=new CampaignEventDispatcher(); public void OnClanCreated(Clan c,bool b){}}
 }
 namespace TaleWorlds.CampaignSystem.Actions {
+    public static class EnterSettlementAction {
+        public static void ApplyForCharacterOnly(Hero h,Settlement s){h.CurrentSettlement=s;}
+    }
     public static class ChangeKingdomAction {public static void ApplyByJoinToKingdom(Clan c,Kingdom k,bool showNotification){c.Kingdom=k;}}
     public static class ChangeOwnerOfSettlementAction {public static void ApplyByGift(Settlement s,Hero h){s.OwnerClan.Fiefs.Remove(s.Town);s.OwnerClan=h.Clan;h.Clan.Fiefs.Add(s.Town);}}
     public static class GiveGoldAction {public static void ApplyBetweenCharacters(Hero a,Hero b,int gold,bool quiet){a.Gold-=gold;b.Gold+=gold;}}
@@ -107,6 +138,41 @@ class Test {
         Ok(Compatibility.Block(true,1,5,7,125802,true,false,false)!=null,"ironman blocked");
         Ok(Compatibility.Block(true,1,5,7,125802,false,true,false)!=null,"saving blocked");
         Ok(Compatibility.Block(true,1,5,7,125802,false,false,true)!=null,"migration blocked");
+        Ok(HeroCreator.Created.Count==0,"family-only path creates no heroes");
+        var pool=Helpers.CharacterHelper.Pool;
+        Ok(Retinue.Draw()==null,"empty template pool");
+        pool.Add(new CharacterObject{StringId="lord",Occupation=Occupation.Lord});
+        pool.Add(new CharacterObject{StringId="child",IsChildTemplate=true});
+        pool.Add(new CharacterObject{StringId="invalid",Culture=null});
+        pool.Add(new CharacterObject{StringId="a"});
+        pool.Add(new CharacterObject{StringId="a"});
+        Ok(Retinue.Draw()==null,"cannot reuse identical template IDs");
+        pool.Add(new CharacterObject{StringId="b"});
+        var plan=Retinue.Draw();
+        Ok(plan!=null && HeroCreator.Created.Count==0,"planning alone never creates NPCs");
+        var seat2=new Settlement{OwnerClan=house};
+        house.Fiefs.Add(seat2.Town);
+        ruler.Gold=20000;
+        var cousin=new Hero{Clan=house,CurrentSettlement=seat2};
+        var originalCompanion=new Hero{Clan=house,CompanionOf=house,IsPlayerCompanion=true};
+        var family=Branch.Family(cousin);
+        var before=Clan.All.Count;
+        seat2.IsUnderSiege=true;
+        try{Branch.Create(cousin,seat2,"东境",house.Banner,family,plan);}catch(InvalidOperationException){}
+        Ok(Clan.All.Count==before && HeroCreator.Created.Count==0 && ruler.Gold==20000,"invalid seat never spawns heroes");
+        seat2.IsUnderSiege=false;
+        var east=Branch.Create(cousin,seat2,"东境",house.Banner,family,plan);
+        var npcs=HeroCreator.Created;
+        Ok(npcs.Count==2 && npcs[0]!=npcs[1],"exactly two fresh heroes");
+        Ok(npcs.Select(x=>x.SourceId).SequenceEqual(new[]{"a","b"}),"distinct adult wanderer templates");
+        Ok(npcs.All(x=>x.IsActive && !x.IsChild && x.IsLord && x.IsAlive),"adult and active noble roster");
+        Ok(npcs.All(x=>x.Clan==east && x.CurrentSettlement==seat2 && x.CompanionOf==null),"assigned to branch at its seat");
+        Ok(originalCompanion.CompanionOf==house && originalCompanion.Clan==house,"existing companion retained");
+        Ok(cousin.Spouse==null && cousin.Children.Count==0 && east.Leader==cousin,"no invented family links");
+        Ok(cousin.Gold==20000 && ruler.Gold==0,"no additional cost");
+        Branch.Rename(east,"东海家族");
+        Branch.Heraldry(east,new Banner{primary=10,icon=20});
+        Ok(east.Name.ToString()=="东海家族" && east.Banner.icon==20 && npcs.Count==2,"edits never spawn extra heroes");
         Console.WriteLine(count+" checks passed with test doubles. No game runtime.");
     }
 }

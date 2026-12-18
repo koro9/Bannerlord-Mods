@@ -1,13 +1,15 @@
 # 骑马与砍杀 II：霸主 模组项目
 
-这里收录可独立安装的《骑马与砍杀 II：霸主》单人模组。每个模组单独标明版本、游戏构建号和存档验证情况。点击模组名查看玩法、安装条件和按键。
+这里收录可独立安装的《骑马与砍杀 II：霸主》单人模组。每个模组单独标明版本、游戏构建号和存档验证情况。点击模组名查看简体中文说明，点击 English 查看英文说明。两份说明都随安装包提供。
+
+Each mod includes Simplified Chinese and English guides. Select **English** for features, installation and save precautions.
 
 ## 模组目录
 
 <!-- mods:start -->
 | 模组 | 功能 | 模组版本 | 游戏目标 | 旧档验证 | 安装包 |
 | --- | --- | --- | --- | --- | --- |
-| [宗族分封](Modules/DynastyBranches/README.md) | 分封亲属、授予领地，编辑分支家族名称与旗帜 | v0.1.1 测试版 | 1.5.7.125802 | 待实测 | [下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/v0.1.1-bl1.5.7/DynastyBranches-v0.1.1-BL1.5.7.zip) |
+| [宗族分封](Modules/DynastyBranches/README.md) · [English](Modules/DynastyBranches/README.en.md) | 自定义分支名称和旗帜，可选两名随机酒馆随员 | v0.2.0 测试版 | 1.5.7.125802 | 待实测 | 待发布 |
 <!-- mods:end -->
 
 **首次使用请先复制存档。** “待实测”表示尚未完成游戏内验证。编译和模拟测试无法验证实际读档、长期运行或卸载后的表现。

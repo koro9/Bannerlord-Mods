@@ -12,7 +12,8 @@ def package(mod, output):
     files = {
         prefix + "SubModule.xml": path / "SubModule.xml",
         prefix + "bin/" + mod["platform"] + "/" + dll.name: dll,
-        "安装与测试.txt": path / "安装与测试.txt",
+        prefix + "README.md": path / "README.md",
+        prefix + "README.en.md": path / "README.en.md",
     }
     output.mkdir(exist_ok=True, parents=True)
     out = output / archive(mod)

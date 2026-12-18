@@ -18,6 +18,16 @@ class CatalogTests(unittest.TestCase):
             shutil.copyfile(ROOT / name, self.root / name)
         shutil.copytree(ROOT / "Modules", self.root / "Modules", ignore=shutil.ignore_patterns("bin", "obj"))
 
+    def test_missing_english(self):
+        (self.root / "Modules/DynastyBranches/README.en.md").unlink()
+        with self.assertRaisesRegex(ValueError, "missing README.en.md"):
+            catalog(self.root)
+
+    def test_missing_chinese(self):
+        (self.root / "Modules/DynastyBranches/README.md").unlink()
+        with self.assertRaisesRegex(ValueError, "missing README.md"):
+            catalog(self.root)
+
     def test_duplicate(self):
         path = self.root / "mods.json"
         db = json.loads(path.read_text(encoding="utf8"))
@@ -62,6 +72,8 @@ class CatalogTests(unittest.TestCase):
         package(mod, self.root)
         with ZipFile(self.root / archive(mod)) as z:
             self.assertIn("Modules/CatalogFixture/SubModule.xml", z.namelist())
+            self.assertIn("Modules/CatalogFixture/README.md", z.namelist())
+            self.assertIn("Modules/CatalogFixture/README.en.md", z.namelist())
             self.assertFalse(any("DynastyBranches" in p for p in z.namelist()))
         self.assertFalse((self.root / archive(mods["DynastyBranches"])).exists())
 

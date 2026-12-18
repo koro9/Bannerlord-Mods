@@ -1,7 +1,7 @@
 <Module>
   <Name value="Dynasty Branches - 宗族分封 (BL 1.5.7 测试版)"/>
   <Id value="DynastyBranches"/>
-  <Version value="v0.1.1"/>
+  <Version value="v0.2.0"/>
   <DefaultModule value="false"/>
   <ModuleCategory value="Singleplayer"/>
   <SingleplayerModule value="true"/>

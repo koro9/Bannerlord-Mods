@@ -61,7 +61,7 @@ namespace DynastyBranches
             c.Color2 = b.GetFirstIconColor();
             c.UpdateBannerColor(c.Color, c.Color2);
         }
-        internal static Clan Create(Hero founder, Settlement seat, string name, Banner banner, List<Hero> expected)
+        internal static Clan Create(Hero founder, Settlement seat, string name, Banner banner, List<Hero> expected, Retinue retinue = null)
         {
             var kingdom = Realm;
             var members = Family(founder);
@@ -93,11 +93,13 @@ namespace DynastyBranches
             branch.ConsiderAndUpdateHomeSettlement();
             House.ConsiderAndUpdateHomeSettlement();
             foreach (var member in members) member.UpdateHomeSettlement();
+            var recruits = retinue?.Join(branch, seat);
             Heraldry(branch, banner);
             GiveGoldAction.ApplyBetweenCharacters(Hero.MainHero, founder, Rules.Grant, true);
             CampaignEventDispatcher.Instance.OnClanCreated(branch, false);
             if (branch.Leader != founder || branch.Kingdom != kingdom || seat.OwnerClan != branch ||
-                !Clan.All.Contains(branch) || members.Any(m => m.Clan != branch) || branch.HomeSettlement == null)
+                !Clan.All.Contains(branch) || members.Any(m => m.Clan != branch) || branch.HomeSettlement == null ||
+                (recruits != null && (recruits.Count != 2 || recruits.Any(x => !branch.AliveLords.Contains(x)))))
                 throw new InvalidOperationException("游戏内核验未通过。");
             return branch;
         }
