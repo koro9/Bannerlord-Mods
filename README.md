@@ -1,42 +1,34 @@
-# 宗族分封 · Dynasty Branches
+# 骑马与砍杀 II：霸主 模组项目
 
-在《骑马与砍杀 II：霸主》的单人战局里，将本家成年贵族册封为新家族的族长，授予城镇或城堡，给分支起名、设计旗帜。配偶和符合条件的未成年子女会一起迁入，确认之前可以核对名单。
+这里收录可独立安装的《骑马与砍杀 II：霸主》单人模组。每个模组单独标明版本、游戏构建号和存档验证情况。点击模组名查看玩法、安装条件和按键。
 
-**测试版，尚未在游戏中验证。请在普通存档的独立副本上试用，保留主档。**
+## 模组目录
 
-| 模组 | 游戏目标 | 编译及规则测试 | 游戏内存读档 |
-| --- | --- | --- | --- |
-| v0.1.1 | Windows PC 正式版 v1.5.7.125802 | 已通过 | 待验证 |
+<!-- mods:start -->
+| 模组 | 功能 | 模组版本 | 游戏目标 | 旧档验证 | 安装包 |
+| --- | --- | --- | --- | --- | --- |
+| [宗族分封](Modules/DynastyBranches/README.md) | 分封亲属、授予领地，编辑分支家族名称与旗帜 | v0.1.1 测试版 | 1.5.7.125802 | 待实测 | [下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/v0.1.1-bl1.5.7/DynastyBranches-v0.1.1-BL1.5.7.zip) |
+<!-- mods:end -->
 
-在 GitHub Releases 下载 `DynastyBranches-v0.1.1-BL1.5.7.zip`。GitHub 自动生成的 Source code 压缩包不含 DLL。
+**首次使用请先复制存档。** “待实测”表示尚未完成游戏内验证。编译和模拟测试无法验证实际读档、长期运行或卸载后的表现。
 
-## 使用
+## 安装
 
-1. 退出游戏，解压并把 `Modules/DynastyBranches` 放到游戏的 `Modules` 目录下。启动器中将它排在官方模块之后。无需额外前置模组。
-2. 在野外大地图关闭其他窗口，按 **左 Ctrl + F8**。需要是本国君主，有至少两座直属城镇或城堡以及 20,000 第纳尔。
-3. 选择「册封新家族」，确认族长、封地、名称、旗帜及随行名单。本人和在世配偶必须在本家城镇或城堡待命，且未任总督或随队。封地不得有总督、围城或待决归属投票。
-4. 通过「管理分支家族」调整名字和旗帜。王国可能覆盖旗色。首次分封后另存为新文件，返回主菜单再读档，核对家族、领地、金币和旗帜。
+1. 对照启动器中的游戏版本，下载表格里的 ZIP。GitHub 自动生成的 Source code 压缩包不含 DLL。
+2. 退出游戏，将压缩包里的模组子目录复制到游戏的 `Modules` 下。保留其他模组和存档依赖。
+3. 在单人启动器中启用模组。先用普通存档副本测试，另存新档并重新载入检查结果。
 
-## 已有存档
+[所有发布记录](https://github.com/koro9/Bannerlord-Mods/releases) · [项目更新](CHANGELOG.md) · [存档分级与开发说明](Docs/开发与发布.md)
 
-- 目标是让 v1.5.7 普通存档中途启用，无需新开战局。模组使用原生家族对象，不添加自定义存档类型，读档时不自动迁移数据。只有最终确认才执行变更。
-- 沿用 v0.1.0 的模块 ID 和 `dynastybranch_` 家族标识。只管理由本模组创建、仍在本国且未灭亡的分支。不会接管其他家族或转换 LordFromFamily 的数据。
-- 不要移除旧档需要的其他模组。跨游戏版本的旧档请先用原有配置完成游戏自身的升级、另存和重载。铁人档、正在保存和正在升级的战局禁止操作。
-- 游戏版本检查在打开菜单和确认时执行。仅接受正式版 1.5.7，游戏报告正数构建号时还须为 125802。版本检查无法防止不兼容的游戏在加载 DLL 时出错。
-- 分封涉及多次游戏操作，发生异常后可能已有部分变更，无法自动回滚。请退出且不要保存，恢复备份。禁用模组不会撤销已经存下的分封。
+## 仓库结构
 
-详见[安装与测试](安装与测试.txt)和[版本记录](CHANGELOG.md)。
+| 位置 | 用途 |
+| --- | --- |
+| [Modules](Modules) | 每个模组的源码、测试、清单、安装指南及更新记录 |
+| [mods.json](mods.json) | 模组 ID、名称、版本、分类及依赖 |
+| [compatibility.json](compatibility.json) | 各模组的游戏版本、存档验证情况、历史发布和校验值 |
+| [Shared](Shared) | 共用编译配置，无需额外安装前置 DLL |
+| [Build](Build) | 校验目录、编译、模拟测试和独立打包 |
+| [GitHub Actions](https://github.com/koro9/Bannerlord-Mods/actions) | 自动构建与测试结果 |
 
-## 开发与验证
-
-使用 .NET 8 SDK 和 Python 3.9 以上版本，在仓库根目录执行以下命令。开发引用包从 NuGet 获取，版本锁定在 [1.5.7.125802](https://www.nuget.org/packages/Bannerlord.ReferenceAssemblies.Core/1.5.7.125802)。
-
-```sh
-dotnet build src/DynastyBranches.csproj -c Release
-dotnet run --project tests/ScenarioTests.csproj -c Release
-python3 package.py
-```
-
-测试使用模拟游戏对象检查规则、旧标识、转移名单和异常情况，不运行游戏引擎。打包脚本核对版本、模块清单和引用版本，输出 ZIP 和 SHA-256。发布标签采用 `v模组版本-bl游戏版本`，例如 `v0.1.1-bl1.5.7`。
-
-本项目为独立实现，玩法参考 [LordFromFamily](https://www.nexusmods.com/mountandblade2bannerlord/mods/1453)（sue / suetree）。不包含原模组的代码、资源或游戏文件。与 TaleWorlds 无隶属关系。
+在仓库根目录运行 `python3 Build/build.py` 构建全部模组，或运行 `python3 Build/build.py DynastyBranches` 只构建宗族分封。需要 Python 3.9+ 和 .NET 8 SDK。

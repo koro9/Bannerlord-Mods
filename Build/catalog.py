@@ -1,0 +1,111 @@
+"""Read the mod catalog and validate it against source and release metadata."""
+import json
+import re
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+REPO = "https://github.com/koro9/Bannerlord-Mods"
+SEMVER = r"[0-9]+\.[0-9]+\.[0-9]+"
+
+
+def check(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def load(path):
+    data = json.loads(path.read_text(encoding="utf-8"))
+    check(data["schemaVersion"] == 1, f"Unsupported schema in {path}")
+    return data
+
+
+def tag_for(mod):
+    return f"{mod['id']}-v{mod['version']}-bl{mod['patch']}"
+
+
+def archive(mod):
+    return f"{mod['id']}-v{mod['version']}-BL{mod['patch']}.zip"
+
+
+def catalog(root=ROOT):
+    records = load(root / "mods.json")["mods"]
+    db = load(root / "compatibility.json")
+    mods = {item["id"]: item for item in records}
+    check(mods and len({key.casefold() for key in mods}) == len(records), "Missing or duplicate mod ID")
+    on_disk = {p.name for p in (root / "Modules").iterdir() if p.is_dir() and not p.name.startswith(".")}
+    check(on_disk == set(mods) == set(db["targets"]), "Module folders, mods.json and targets differ")
+    tags = set()
+    for release in db["releases"]:
+        check(release["id"] in mods and release["tag"] not in tags, "Unknown mod or duplicate tag")
+        check(re.fullmatch(r"[a-f0-9]{64}", release["sha256"]), "Invalid SHA-256")
+        check(re.fullmatch(SEMVER, release["version"]) and re.fullmatch(SEMVER + r"\.\d+", release["game"]), "Invalid release")
+        rel = dict(release, patch=release["game"].rsplit(".", 1)[0])
+        legacy = (rel["id"], rel["version"], rel["game"], rel["tag"]) == (
+            "DynastyBranches", "0.1.1", "1.5.7.125802", "v0.1.1-bl1.5.7")
+        check(legacy or release["tag"] == tag_for(rel), "Unexpected release tag")
+        tags.add(release["tag"])
+    for key, mod in mods.items():
+        check(re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", key), "Invalid mod ID")
+        check(re.fullmatch(SEMVER, mod["version"]), f"{key}: invalid version")
+        check(mod["status"] in ("alpha", "beta", "stable"), f"{key}: invalid status")
+        check(key not in mod["dependencies"] and set(mod["dependencies"]) <= set(mods), f"{key}: invalid dependencies")
+        target = db["targets"][key]
+        check(target["platform"] == "Win64_Shipping_Client", f"{key}: unsupported platform")
+        check(target["save"]["grade"] in ("A","B","C","D","unverified"), f"{key}: unknown save grade")
+        check(re.fullmatch(SEMVER + r"\.\d+", target["game"]), f"{key}: invalid game build")
+        mod.update(target)
+        mod["patch"], mod["build"] = mod["game"].rsplit(".", 1)
+        matches = [r for r in db["releases"] if r["id"] == key and r["version"] == mod["version"] and r["game"] == mod["game"]]
+        check(len(matches) < 2, f"{key}: multiple release records")
+        mod["release"] = matches[0] if matches else None
+        mod["path"] = root / "Modules" / key
+        validate(mod)
+    return mods
+
+
+def validate(m):
+    key, path, version = m["id"], m["path"], m["version"]
+    src = path / "src"
+    xml = ET.parse(path / "SubModule.xml")
+    for selector, expected in [("Id", key), ("Version", "v" + version), (".//DLLName", key + ".dll"),
+                               (".//SubModuleClassType", key + ".Entry")]:
+        check(xml.find(selector).get("value") == expected, f"{key}: {selector} mismatch")
+    proj = ET.parse(src / (key + ".csproj"))
+    check(proj.findtext(".//AssemblyName") == key, f"{key}: DLL name")
+    check(proj.findtext(".//BannerlordBuild") == m["game"], f"{key}: game references")
+    check(proj.find("Import[@Project='../../../Shared/Bannerlord.props']") is not None, f"{key}: missing shared build settings")
+    code = (src / "Compatibility.cs").read_text(encoding="utf-8")
+    check(f'GameVersion = "{m["patch"]}"' in code and f'ReferenceBuild = {m["build"]};' in code, f"{key}: runtime target")
+    check(f'AssemblyVersion("{version}.0")' in (src / "Entry.cs").read_text(encoding="utf-8"), f"{key}: assembly version")
+    guide = (path / "安装与测试.txt").read_text(encoding="utf-8")
+    check(version in guide and "v" + m["game"] in guide, f"{key}: install guide")
+    for required in ("README.md", "CHANGELOG.md", "tests/ScenarioTests.csproj"):
+        check((path / required).is_file(), f"{key}: missing {required}")
+
+
+def table(mods):
+    rows = ["| 模组 | 功能 | 模组版本 | 游戏目标 | 旧档验证 | 安装包 |",
+            "| --- | --- | --- | --- | --- | --- |"]
+    for m in mods.values():
+        download = "待发布"
+        if m["release"]:
+            url = REPO + "/releases/download/" + m["release"]["tag"] + "/" + archive(m)
+            download = f"[下载 ZIP]({url})"
+        grade = m["save"]["grade"]
+        status = {"beta":"测试版", "alpha":"预览版", "stable":"正式版"}[m["status"]]
+        save = "待实测" if grade == "unverified" else grade + " 级"
+        rows.append(f"| [{m['name']}](Modules/{m['id']}/README.md) | {m['summary']} | v{m['version']} {status} | {m['game']} | {save} | {download} |")
+    return "\n".join(rows)
+
+
+def sync_readme(mods, write=False):
+    path = ROOT / "README.md"
+    text = path.read_text(encoding="utf-8")
+    start, end = "<!-- mods:start -->", "<!-- mods:end -->"
+    check(text.count(start) == text.count(end) == 1 and text.index(start) < text.index(end), "Catalog markers")
+    updated = text.split(start)[0] + start + "\n" + table(mods) + "\n" + end + text.split(end)[1]
+    if write:
+        path.write_text(updated, encoding="utf-8")
+    else:
+        check(text == updated, "Refresh the mod table with python3 Build/build.py --sync")

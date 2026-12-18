@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mods": [
+    {
+      "id": "DynastyBranches",
+      "name": "宗族分封",
+      "category": "家族与王国",
+      "summary": "分封亲属、授予领地，编辑分支家族名称与旗帜",
+      "version": "0.1.1",
+      "status": "beta",
+      "dependencies": []
+    }
+  ]
+}

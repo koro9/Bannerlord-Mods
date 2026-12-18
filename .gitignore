@@ -12,3 +12,6 @@ dist/
 *.pdb
 *.user
 .env*
+
+__pycache__/
+*.pyc

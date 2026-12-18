@@ -1,0 +1,67 @@
+name: Build Bannerlord mods
+on:
+  push:
+    branches: [main, 'support/**']
+    tags: ['*-v*-bl*']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      module:
+        description: 'Module ID (blank for all)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: '8.0.x'
+      - name: Validate catalog and packaging
+        run: |
+          python3 Build/build.py --check
+          python3 Build/test_catalog.py
+      - name: Compile, run scenarios and package
+        env:
+          MODULE: ${{ inputs.module }}
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            python3 Build/build.py --tag "$GITHUB_REF_NAME"
+          elif [[ -n "$MODULE" ]]; then
+            python3 Build/build.py -- "$MODULE"
+          else
+            python3 Build/build.py
+          fi
+          (cd dist && sha256sum --check *.sha256)
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: mod-packages
+          path: dist/
+          if-no-files-found: error
+
+  draft:
+    needs: build
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Prepare release for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --name mod-packages --dir packages
+          cd packages
+          sha256sum --check *.sha256
+          gh release create "$GITHUB_REF_NAME" *.zip *.sha256 --draft --verify-tag --generate-notes --title "$GITHUB_REF_NAME"

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "targets": {
+    "DynastyBranches": {
+      "game": "1.5.7.125802",
+      "platform": "Win64_Shipping_Client",
+      "save": {
+        "grade": "unverified",
+        "existingSave": "pending_test",
+        "safeUninstall": "pending_test",
+        "newGameRequired": false
+      },
+      "runtime": "pending_test"
+    }
+  },
+  "releases": [
+    {
+      "id": "DynastyBranches",
+      "version": "0.1.1",
+      "game": "1.5.7.125802",
+      "tag": "v0.1.1-bl1.5.7",
+      "sha256": "e6d30e3b1888930bd1b1e07759c3e535f9d278aa5d3b5952c8d4a732bd66a568"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>DynastyBranches</AssemblyName>
+    <BannerlordBuild>1.5.7.125802</BannerlordBuild>
+  </PropertyGroup>
+  <Import Project="../../../Shared/Bannerlord.props" />
+</Project>
