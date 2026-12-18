@@ -9,7 +9,7 @@ Each mod includes Simplified Chinese and English guides. Select **English** for 
 <!-- mods:start -->
 | 模组 | 功能 | 模组版本 | 游戏目标 | 旧档验证 | 安装包 |
 | --- | --- | --- | --- | --- | --- |
-| [宗族分封](Modules/DynastyBranches/README.md) · [English](Modules/DynastyBranches/README.en.md) | 自定义分支名称和旗帜，可选两名随机酒馆随员 | v0.2.0 测试版 | 1.5.7.125802 | 待实测 | [下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/DynastyBranches-v0.2.0-bl1.5.7/DynastyBranches-v0.2.0-BL1.5.7.zip) |
+| [宗族分封](Modules/DynastyBranches/README.md) · [English](Modules/DynastyBranches/README.en.md) | 分封亲属或同伴，自定义名称和旗帜，查看家族介绍与联姻资格 | v0.3.0 测试版 | 1.5.7.125802 | 待实测 | 待发布 |
 <!-- mods:end -->
 
 **首次使用请先复制存档。** “待实测”表示尚未完成游戏内验证。编译和模拟测试无法验证实际读档、长期运行或卸载后的表现。

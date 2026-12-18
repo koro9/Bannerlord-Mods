@@ -4,6 +4,7 @@
     <TargetFramework>net8.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../src/BranchProfile.cs" Link="BranchProfile.cs"/>
     <Compile Include="../src/Branch.cs" Link="Branch.cs"/>
     <Compile Include="../src/Retinue.cs" Link="Retinue.cs"/>
     <Compile Include="../src/Rules.cs" Link="Rules.cs"/>

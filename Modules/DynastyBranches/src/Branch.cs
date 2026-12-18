@@ -18,7 +18,7 @@ namespace DynastyBranches
             House.Leader == Hero.MainHero && Hero.MainHero.IsActive && !Hero.MainHero.IsPrisoner;
         internal static bool CanEdit(Clan c) => Sovereign && c != null && c != House && !c.IsEliminated &&
             c.Kingdom == Realm && Clan.All.Contains(c) && c.StringId?.StartsWith(Rules.Prefix, StringComparison.Ordinal) == true;
-        internal static string CheckPrice() => Rules.Eligibility(Sovereign, House.Fiefs.Count, Hero.MainHero.Gold);
+        internal static string CheckPrice() => Rules.Eligibility(Sovereign, House.Fiefs.Count, Hero.MainHero.Gold, House.Influence);
         internal static bool CanGive(Settlement s) => s != null && (s.IsTown || s.IsCastle) &&
             s.OwnerClan == House && s.Town != null && !s.Town.IsOwnerUnassigned && !s.IsUnderSiege && s.Town.Governor == null &&
             !Realm.UnresolvedDecisions.Any(d => (d is SettlementClaimantDecision a && a.Settlement == s) ||
@@ -26,7 +26,10 @@ namespace DynastyBranches
         internal static bool Relative(Hero h) => h != null && h != Hero.MainHero && h != Hero.MainHero.Spouse &&
             h.Clan == House && h.IsLord && !h.IsChild && h.IsAlive && !h.IsClanLeader &&
             !h.IsPlayerCompanion && h.CompanionOf == null;
-        private static bool Idle(Hero h) => Relative(h) && h.IsActive && !h.IsPrisoner && !h.IsFugitive &&
+        internal static bool Companion(Hero h) => h != null && h != Hero.MainHero && h != Hero.MainHero.Spouse &&
+            h.IsWanderer && h.IsPlayerCompanion && h.CompanionOf == House && House.Companions.Contains(h) &&
+            h.IsAlive && !h.IsChild && !h.IsClanLeader && (h.Clan == null || h.Clan == House);
+        private static bool Idle(Hero h) => h.IsActive && !h.IsPrisoner && !h.IsFugitive &&
             !h.IsTraveling && h.PartyBelongedTo == null && h.GovernorOf == null && h.Issue == null &&
             h.CurrentSettlement != null && (h.CurrentSettlement.IsTown || h.CurrentSettlement.IsCastle) &&
             !h.CurrentSettlement.IsUnderSiege && h.CurrentSettlement.OwnerClan == House;
@@ -39,8 +42,9 @@ namespace DynastyBranches
         }
         internal static string Block(Hero h)
         {
+            if (!Relative(h) && !Companion(h)) return "候选人已不属于本家或不再符合分封条件。";
             if (!Idle(h) || !h.CanLeadParty()) return "请让本人卸任总督、离开队伍，在本家未被围攻的城堡或城镇内待命，且没有任务、能率领部队。";
-            if (h.Spouse != null && h.Spouse.IsAlive && !Idle(h.Spouse)) return "配偶也须在本家领地内待命，且无职务、队伍或任务。";
+            if (h.Spouse != null && h.Spouse.IsAlive && (!Relative(h.Spouse) || !Idle(h.Spouse))) return "配偶也须在本家领地内待命，且无职务、队伍或任务。";
             if (Family(h).Skip(1).Any(k => k.IsChild && (k.IsPrisoner || k.IsTraveling || k.PartyBelongedTo != null ||
                 k.CurrentSettlement?.IsUnderSiege == true || k.GovernorOf != null || k.Issue != null)))
                 return "随行子女中有人暂时无法转移。";
@@ -68,6 +72,7 @@ namespace DynastyBranches
             var error = CheckPrice() ?? Block(founder) ?? ValidateName(name, null);
             if (error != null || !CanGive(seat) || !House.Fiefs.Contains(seat.Town) || !members.SequenceEqual(expected))
                 throw new InvalidOperationException(error ?? "领地或随行名单已变化，已取消。");
+            bool companion = Companion(founder);
             var tier = Campaign.Current.Models.ClanTierModel;
             int renown = tier.GetRequiredRenownForTier(tier.CompanionToLordClanStartingTier);
             var culture = founder.Culture ?? House.Culture;
@@ -84,6 +89,14 @@ namespace DynastyBranches
             branch.Color2 = banner.GetFirstIconColor();
             branch.SetInitialHomeSettlement(seat);
             branch.IsReady = true;
+            if (companion)
+            {
+                RemoveCompanionAction.ApplyByByTurningToLord(House, founder);
+                founder.SetNewOccupation(Occupation.Lord);
+                if (!founder.IsActive) founder.ChangeState(Hero.CharacterStates.Active);
+                if (founder.CompanionOf != null || House.Companions.Contains(founder))
+                    throw new InvalidOperationException("同伴身份未解除。");
+            }
             founder.Clan = branch;
             branch.SetLeader(founder);
             foreach (var member in members.Skip(1)) member.Clan = branch;
@@ -95,12 +108,23 @@ namespace DynastyBranches
             foreach (var member in members) member.UpdateHomeSettlement();
             var recruits = retinue?.Join(branch, seat);
             Heraldry(branch, banner);
-            GiveGoldAction.ApplyBetweenCharacters(Hero.MainHero, founder, Rules.Grant, true);
-            CampaignEventDispatcher.Instance.OnClanCreated(branch, false);
-            if (branch.Leader != founder || branch.Kingdom != kingdom || seat.OwnerClan != branch ||
+            BranchProfile.Record(branch, founder, seat, companion);
+            CampaignEventDispatcher.Instance.OnClanCreated(branch, companion);
+            if (branch.Leader != founder || !BranchProfile.IsVassal(branch, kingdom) || seat.OwnerClan != branch ||
+                !branch.Fiefs.Contains(seat.Town) || !branch.AliveLords.Contains(founder) ||
                 !Clan.All.Contains(branch) || members.Any(m => m.Clan != branch) || branch.HomeSettlement == null ||
                 (recruits != null && (recruits.Count != 2 || recruits.Any(x => !branch.AliveLords.Contains(x)))))
                 throw new InvalidOperationException("游戏内核验未通过。");
+            // Creation and fief events can adjust relations. Set the starting value once, after those events.
+            int gold = Hero.MainHero.Gold;
+            float influence = House.Influence;
+            if (gold < Rules.Grant || !(influence >= Rules.InfluenceCost))
+                throw new InvalidOperationException("分封期间资源发生变化。");
+            GiveGoldAction.ApplyBetweenCharacters(Hero.MainHero, founder, Rules.Grant, true);
+            ChangeClanInfluenceAction.Apply(House, -Rules.InfluenceCost);
+            if (Hero.MainHero.Gold != gold - Rules.Grant || Math.Abs(House.Influence - (influence - Rules.InfluenceCost)) > 0.01f)
+                throw new InvalidOperationException("分封费用核对失败。");
+            ChangeRelationAction.SetRelationBetweenHeroes(Hero.MainHero, founder, Rules.InitialRelation, false);
             return branch;
         }
     }

@@ -5,8 +5,8 @@
       "id": "DynastyBranches",
       "name": "宗族分封",
       "category": "家族与王国",
-      "summary": "自定义分支名称和旗帜，可选两名随机酒馆随员",
-      "version": "0.2.0",
+      "summary": "分封亲属或同伴，自定义名称和旗帜，查看家族介绍与联姻资格",
+      "version": "0.3.0",
       "status": "beta",
       "dependencies": []
     }
