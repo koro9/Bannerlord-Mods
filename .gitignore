@@ -1,0 +1,14 @@
+.DS_Store
+.vs/
+.idea/
+.vscode/
+bin/
+obj/
+dist/
+*.zip
+*.log
+*.sav
+*.dll
+*.pdb
+*.user
+.env*

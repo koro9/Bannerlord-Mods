@@ -1,0 +1,105 @@
+using System;
+using System.Linq;
+using System.Collections.Generic;
+using TaleWorlds.CampaignSystem;
+using TaleWorlds.CampaignSystem.Actions;
+using TaleWorlds.CampaignSystem.Settlements;
+using TaleWorlds.CampaignSystem.Election;
+using TaleWorlds.Core;
+using TaleWorlds.Localization;
+
+namespace DynastyBranches
+{
+    internal static class Branch
+    {
+        internal static Clan House => Clan.PlayerClan;
+        internal static Kingdom Realm => House?.Kingdom;
+        internal static bool Sovereign => Realm != null && Realm.RulingClan == House &&
+            House.Leader == Hero.MainHero && Hero.MainHero.IsActive && !Hero.MainHero.IsPrisoner;
+        internal static bool CanEdit(Clan c) => Sovereign && c != null && c != House && !c.IsEliminated &&
+            c.Kingdom == Realm && Clan.All.Contains(c) && c.StringId?.StartsWith(Rules.Prefix, StringComparison.Ordinal) == true;
+        internal static string CheckPrice() => Rules.Eligibility(Sovereign, House.Fiefs.Count, Hero.MainHero.Gold);
+        internal static bool CanGive(Settlement s) => s != null && (s.IsTown || s.IsCastle) &&
+            s.OwnerClan == House && s.Town != null && !s.Town.IsOwnerUnassigned && !s.IsUnderSiege && s.Town.Governor == null &&
+            !Realm.UnresolvedDecisions.Any(d => (d is SettlementClaimantDecision a && a.Settlement == s) ||
+                (d is SettlementClaimantPreliminaryDecision b && b.Settlement == s));
+        internal static bool Relative(Hero h) => h != null && h != Hero.MainHero && h != Hero.MainHero.Spouse &&
+            h.Clan == House && h.IsLord && !h.IsChild && h.IsAlive && !h.IsClanLeader &&
+            !h.IsPlayerCompanion && h.CompanionOf == null;
+        private static bool Idle(Hero h) => Relative(h) && h.IsActive && !h.IsPrisoner && !h.IsFugitive &&
+            !h.IsTraveling && h.PartyBelongedTo == null && h.GovernorOf == null && h.Issue == null &&
+            h.CurrentSettlement != null && (h.CurrentSettlement.IsTown || h.CurrentSettlement.IsCastle) &&
+            !h.CurrentSettlement.IsUnderSiege && h.CurrentSettlement.OwnerClan == House;
+        internal static List<Hero> Family(Hero h)
+        {
+            var family = new List<Hero> {h};
+            if (h.Spouse != null && h.Spouse.IsAlive) family.Add(h.Spouse);
+            family.AddRange(h.Children.Where(k => k.IsAlive && k.IsChild && k.Clan == House).Distinct());
+            return family;
+        }
+        internal static string Block(Hero h)
+        {
+            if (!Idle(h) || !h.CanLeadParty()) return "请让本人卸任总督、离开队伍，在本家未被围攻的城堡或城镇内待命，且没有任务、能率领部队。";
+            if (h.Spouse != null && h.Spouse.IsAlive && !Idle(h.Spouse)) return "配偶也须在本家领地内待命，且无职务、队伍或任务。";
+            if (Family(h).Skip(1).Any(k => k.IsChild && (k.IsPrisoner || k.IsTraveling || k.PartyBelongedTo != null ||
+                k.CurrentSettlement?.IsUnderSiege == true || k.GovernorOf != null || k.Issue != null)))
+                return "随行子女中有人暂时无法转移。";
+            return null;
+        }
+        internal static string ValidateName(string value, Clan except) => Rules.NameError(value,
+            name => Clan.All.Any(c => c != except && !c.IsEliminated &&
+                string.Equals(c.Name?.ToString()?.Trim(), name, StringComparison.OrdinalIgnoreCase)));
+        internal static void Rename(Clan c, string value)
+        {
+            var name = new TextObject("{=!}" + value.Trim());
+            c.ChangeClanName(name, name);
+        }
+        internal static void Heraldry(Clan c, Banner b)
+        {
+            c.Banner = new Banner(b);
+            c.Color = b.GetPrimaryColor();
+            c.Color2 = b.GetFirstIconColor();
+            c.UpdateBannerColor(c.Color, c.Color2);
+        }
+        internal static Clan Create(Hero founder, Settlement seat, string name, Banner banner, List<Hero> expected)
+        {
+            var kingdom = Realm;
+            var members = Family(founder);
+            var error = CheckPrice() ?? Block(founder) ?? ValidateName(name, null);
+            if (error != null || !CanGive(seat) || !House.Fiefs.Contains(seat.Town) || !members.SequenceEqual(expected))
+                throw new InvalidOperationException(error ?? "领地或随行名单已变化，已取消。");
+            var tier = Campaign.Current.Models.ClanTierModel;
+            int renown = tier.GetRequiredRenownForTier(tier.CompanionToLordClanStartingTier);
+            var culture = founder.Culture ?? House.Culture;
+            var troop = culture.BasicTroop ?? House.BasicTroop;
+            if (troop == null || banner.IsBannerDataListEmpty()) throw new InvalidOperationException("文化或旗帜数据缺失。");
+            // The engine has no transaction for clan changes. Check everything above before registering.
+            var branch = Clan.CreateClan(Rules.Prefix + Guid.NewGuid().ToString("N"));
+            branch.Culture = culture;
+            branch.BasicTroop = troop;
+            branch.IsNoble = true;
+            Rename(branch, name);
+            branch.Banner = new Banner(banner);
+            branch.Color = banner.GetPrimaryColor();
+            branch.Color2 = banner.GetFirstIconColor();
+            branch.SetInitialHomeSettlement(seat);
+            branch.IsReady = true;
+            founder.Clan = branch;
+            branch.SetLeader(founder);
+            foreach (var member in members.Skip(1)) member.Clan = branch;
+            if (branch.Renown < renown) branch.AddRenown(renown - branch.Renown, false);
+            ChangeKingdomAction.ApplyByJoinToKingdom(branch, kingdom, showNotification: false);
+            ChangeOwnerOfSettlementAction.ApplyByGift(seat, founder);
+            branch.ConsiderAndUpdateHomeSettlement();
+            House.ConsiderAndUpdateHomeSettlement();
+            foreach (var member in members) member.UpdateHomeSettlement();
+            Heraldry(branch, banner);
+            GiveGoldAction.ApplyBetweenCharacters(Hero.MainHero, founder, Rules.Grant, true);
+            CampaignEventDispatcher.Instance.OnClanCreated(branch, false);
+            if (branch.Leader != founder || branch.Kingdom != kingdom || seat.OwnerClan != branch ||
+                !Clan.All.Contains(branch) || members.Any(m => m.Clan != branch) || branch.HomeSettlement == null)
+                throw new InvalidOperationException("游戏内核验未通过。");
+            return branch;
+        }
+    }
+}

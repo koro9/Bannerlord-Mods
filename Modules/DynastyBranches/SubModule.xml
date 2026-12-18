@@ -1,0 +1,26 @@
+<Module>
+  <Name value="Dynasty Branches - 宗族分封 (BL 1.5.7 测试版)"/>
+  <Id value="DynastyBranches"/>
+  <Version value="v0.1.1"/>
+  <DefaultModule value="false"/>
+  <ModuleCategory value="Singleplayer"/>
+  <SingleplayerModule value="true"/>
+  <MultiplayerModule value="false"/>
+  <DependedModules>
+    <DependedModule Id="Native"/>
+    <DependedModule Id="SandBoxCore"/>
+    <DependedModule Id="Sandbox"/>
+  </DependedModules>
+  <SubModules>
+    <SubModule>
+      <Name value="Dynasty Branches"/>
+      <DLLName value="DynastyBranches.dll"/>
+      <SubModuleClassType value="DynastyBranches.Entry"/>
+      <Tags>
+        <Tag key="DedicatedServerType" value="none"/>
+        <Tag key="IsNoRenderModeElement" value="false"/>
+      </Tags>
+    </SubModule>
+  </SubModules>
+  <Xmls/>
+</Module>
