@@ -20,6 +20,13 @@
       "game": "1.5.7.125802",
       "tag": "v0.1.1-bl1.5.7",
       "sha256": "e6d30e3b1888930bd1b1e07759c3e535f9d278aa5d3b5952c8d4a732bd66a568"
+    },
+    {
+      "id": "DynastyBranches",
+      "version": "0.2.0",
+      "game": "1.5.7.125802",
+      "tag": "DynastyBranches-v0.2.0-bl1.5.7",
+      "sha256": "7d98f81010bcecb2c53a9071d935fed3d98ac7c40655166986fbdf81d133401f"
     }
   ]
 }
