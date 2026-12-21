@@ -16,7 +16,7 @@ foreach ($folder in @('logs','crashes/fixture')) {
 New-Item -ItemType Directory -Path (Join-Path $install 'Modules/Native') -Force | Out-Null
 Set-Content -LiteralPath (Join-Path $install 'Modules/Native/SubModule.xml') -Value '<Module><Version value="v1.5.7.125802"/></Module>' -Encoding UTF8
 $manifest = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $PSScriptRoot '../compatibility.json') | ConvertFrom-Json
-foreach ($tag in @('DynastyBranches-v0.3.0-bl1.5.7','MilitaryIntel-v0.1.0-bl1.5.7')) {
+foreach ($tag in @('DynastyBranches-v0.3.1-bl1.5.7','MilitaryIntel-v0.1.0-bl1.5.7')) {
     $release = $manifest.releases | Where-Object { $_.tag -ceq $tag }
     $name = $tag.Replace('-bl','-BL') + '.zip'
     $zip = Join-Path $testRoot $name

@@ -13,7 +13,7 @@ Each mod includes Simplified Chinese and English guides. Select **English** for 
 <!-- mods:start -->
 | 模组 | 功能 | 模组版本 | 游戏版本 | 旧档验证 | 安装包 |
 | --- | --- | --- | --- | --- | --- |
-| [宗族分封](Modules/DynastyBranches/README.md) · [English](Modules/DynastyBranches/README.en.md) | 分封亲属或同伴，自定义名称和旗帜，查看家族介绍与联姻资格 | v0.3.1<br>正式版 | v1.5.7 | v0.3.0<br>旧档载入通过 | 待发布 |
+| [宗族分封](Modules/DynastyBranches/README.md) · [English](Modules/DynastyBranches/README.en.md) | 分封亲属或同伴，自定义名称和旗帜，查看家族介绍与联姻资格 | v0.3.1<br>正式版 | v1.5.7 | v0.3.0<br>旧档载入通过 | [下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/DynastyBranches-v0.3.1-bl1.5.7/DynastyBranches-v0.3.1-BL1.5.7.zip) |
 | [军事情报](Modules/MilitaryIntel/README.md) · [English](Modules/MilitaryIntel/README.en.md) | 在百科中查阅各国兵力、军团、城镇城堡数据及人物位置 | v0.1.0<br>测试版 | v1.5.7 | 待实测 | [下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/MilitaryIntel-v0.1.0-bl1.5.7/MilitaryIntel-v0.1.0-BL1.5.7.zip) |
 <!-- mods:end -->
 

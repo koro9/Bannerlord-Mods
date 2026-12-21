@@ -8,10 +8,10 @@ $windowsHost = $env:OS -eq 'Windows_NT'
 $target = 'v1.5.7.125802'
 $expected = @{
     DynastyBranches = @{
-        Version = 'v0.3.0'
+        Version = 'v0.3.1'
         Files = @{
-            'SubModule.xml' = '060f5a666148753f3e8ee1fa6b2a0e00fec24ac1cd2b670002fca8dab2936f20'
-            'bin/Win64_Shipping_Client/DynastyBranches.dll' = '73a6969d49777b4e4bb4fd3f13d8396469640d4b4c414e10f1d2a11691777246'
+            'SubModule.xml' = '2f1e34fdf3d05f4236291c8eaab5f83914cc15609fcc85e2e1aaaeea561ad52c'
+            'bin/Win64_Shipping_Client/DynastyBranches.dll' = 'de9b74d892d5989034244c4d1ebc5225ad47873c5aa73d6617c3bef5342c4142'
         }
     }
     MilitaryIntel = @{
