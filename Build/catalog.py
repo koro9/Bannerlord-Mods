@@ -107,6 +107,8 @@ def table(mods):
         grade = m["save"]["grade"]
         status = {"beta":"测试版", "alpha":"预览版", "stable":"正式版"}[m["status"]]
         save = "待实测" if grade == "unverified" else grade + " 级"
+        if grade == "unverified" and m["save"]["existingSave"] == "load_passed":
+            save = "旧档载入通过"
         rows.append(f"| [{m['name']}](Modules/{m['id']}/README.md) · [English](Modules/{m['id']}/README.en.md) | {m['summary']} | v{m['version']} {status} | {m['game']} | {save} | {download} |")
     return "\n".join(rows)
 

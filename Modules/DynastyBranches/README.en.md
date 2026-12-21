@@ -4,7 +4,7 @@
 
 Grant a town or castle to an adult relative or a recruited wanderer and make them the leader of a new clan in your kingdom. Name the clan, design its banner and optionally give a small household two extra members.
 
-> **Back up your save before you try this mod.** This build has passed compilation and simulated tests. It has not been tested in the game. Keep the original save, especially when adding new characters.
+> **Startup and save loading passed on Windows Steam v1.5.7.125802.** With only the official modules and Dynasty Branches enabled, the game reached the main menu and loaded existing saves into the campaign map twice. Back up your save before making a grant.
 
 ## Features
 
@@ -18,6 +18,8 @@ Grant a town or castle to an adult relative or a recruited wanderer and make the
 - **Later edits.** Rename or redesign a surviving branch while it belongs to your kingdom. Only clans created by this mod are listed. Retainers can only be added once, at foundation.
 
 ## Installation and controls
+
+> **Windows load error**　If the error names `DynastyBranches.dll` and reports `0x80131515`, verify the download source and release checksum first. For a trusted copy, exit the game and launcher, right-click `bin\Win64_Shipping_Client\DynastyBranches.dll`, open **Properties → General**, and select **Unblock** if available. Apply the change to this DLL only.
 
 1. Download the matching DynastyBranches ZIP from [GitHub Releases](https://github.com/koro9/Bannerlord-Mods/releases). The Source code archives contain no DLL. Exit the game and copy the extracted `Modules/DynastyBranches` folder into the game’s `Modules` directory. Keep only one version installed.
 2. Enable **Dynasty Branches** after the official modules in the single-player launcher. War Sails, Harmony and MCM are not required. Preserve other mods and their load order if your existing save depends on them.
@@ -36,7 +38,7 @@ Grant a town or castle to an adult relative or a recruited wanderer and make the
 - **Suggested test.** Record gold, influence and fiefs. Test a relative and a recruited companion on separate copies. Leave the companion in an owned town without dismissing them. Check fees, the kingdom roster, encyclopedia, relation and marriage status. Save separately, restart and let time pass to observe party formation and kingdom activity.
 
 - Retainers join as nobles without invented marriages or blood ties. They may not lead parties immediately. If two distinct templates are unavailable, the grant is canceled. Retry with family only.
-- The mod is designed for existing regular saves and recognizes v0.1.x and v0.2.0 branch IDs. Reloading, long campaigns, removal and compatibility with other mods remain unverified. Actions are blocked in Ironman mode, during saving and during save conversion. Finish any base-game save upgrade separately first.
+- The mod is designed for existing regular saves and recognizes v0.1.x and v0.2.0 branch IDs. Reloading after a grant, long campaigns, removal and compatibility with other mods remain unverified. Actions are blocked in Ironman mode, during saving and during save conversion. Finish any base-game save upgrade separately first.
 - The game applies the grant in several steps. If an error occurs, quit without saving and restore your backup. Disabling the mod will not undo saved transfers or remove newly created characters.
 
 [Changelog](https://github.com/koro9/Bannerlord-Mods/blob/main/Modules/DynastyBranches/CHANGELOG.md) · [Report an issue](https://github.com/koro9/Bannerlord-Mods/issues)

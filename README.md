@@ -6,14 +6,18 @@ Each mod includes Simplified Chinese and English guides. Select **English** for 
 
 ## 模组目录
 
+**宗族分封 v0.3.0 · Windows Steam 实机测试通过（启动与读档）**
+
+在霸主 v1.5.7.125802 中启用宗族分封后，游戏正常进入主菜单，两次载入已有存档均成功进入大地图。分封后存档重载、长期运行和卸载仍待验证。
+
 <!-- mods:start -->
 | 模组 | 功能 | 模组版本 | 游戏目标 | 旧档验证 | 安装包 |
 | --- | --- | --- | --- | --- | --- |
-| [宗族分封](Modules/DynastyBranches/README.md) · [English](Modules/DynastyBranches/README.en.md) | 分封亲属或同伴，自定义名称和旗帜，查看家族介绍与联姻资格 | v0.3.0 测试版 | 1.5.7.125802 | 待实测 | [下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/DynastyBranches-v0.3.0-bl1.5.7/DynastyBranches-v0.3.0-BL1.5.7.zip) |
+| [宗族分封](Modules/DynastyBranches/README.md) · [English](Modules/DynastyBranches/README.en.md) | 分封亲属或同伴，自定义名称和旗帜，查看家族介绍与联姻资格 | v0.3.0 测试版 | 1.5.7.125802 | 旧档载入通过 | [下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/DynastyBranches-v0.3.0-bl1.5.7/DynastyBranches-v0.3.0-BL1.5.7.zip) |
 | [军事情报](Modules/MilitaryIntel/README.md) · [English](Modules/MilitaryIntel/README.en.md) | 在百科中查阅各国兵力、军团、城镇城堡数据及人物位置 | v0.1.0 测试版 | 1.5.7.125802 | 待实测 | [下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/MilitaryIntel-v0.1.0-bl1.5.7/MilitaryIntel-v0.1.0-BL1.5.7.zip) |
 <!-- mods:end -->
 
-**首次使用请先复制存档。** “待实测”表示尚未完成游戏内验证。编译和模拟测试无法验证实际读档、长期运行或卸载后的表现。
+**首次使用请先复制存档。** 表中的下载链接指向已发布的安装包。宗族分封的启动器名称和依赖版本修复目前仅在源码中提供，尚未打入原版 v0.3.0 下载包。
 
 ## 安装
 

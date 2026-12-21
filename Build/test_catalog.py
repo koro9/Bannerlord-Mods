@@ -3,6 +3,7 @@ import json
 import shutil
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from zipfile import ZipFile
 from catalog import ROOT, archive, catalog, table, tag_for
@@ -17,6 +18,24 @@ class CatalogTests(unittest.TestCase):
         for name in ("mods.json", "compatibility.json"):
             shutil.copyfile(ROOT / name, self.root / name)
         shutil.copytree(ROOT / "Modules", self.root / "Modules", ignore=shutil.ignore_patterns("bin", "obj"))
+
+    def test_dynasty_launcher_manifest(self):
+        mod = catalog(self.root)["DynastyBranches"]
+        xml = ET.parse(mod["path"] / "SubModule.xml")
+        # The Windows launcher font cannot display the Chinese title.
+        self.assertEqual(xml.find("Name").get("value"), "Dynasty Branches")
+        deps = xml.findall("./DependedModules/DependedModule")
+        self.assertCountEqual([d.get("Id") for d in deps], ["Native", "SandBoxCore", "Sandbox"])
+        for dep in deps:
+            self.assertEqual(dep.get("DependentVersion"), "v" + mod["patch"])
+            self.assertEqual(dep.get("Optional"), "false")
+
+    def test_save_loading_does_not_imply_a_compatibility_grade(self):
+        mod = catalog(self.root)["DynastyBranches"]
+        mod["save"].update(grade="unverified", existingSave="load_passed")
+        self.assertIn("旧档载入通过", table({"DynastyBranches": mod}))
+        mod["save"]["existingSave"] = "pending_test"
+        self.assertIn("待实测", table({"DynastyBranches": mod}))
 
     def test_missing_english(self):
         (self.root / "Modules/DynastyBranches/README.en.md").unlink()

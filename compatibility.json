@@ -6,11 +6,11 @@
       "platform": "Win64_Shipping_Client",
       "save": {
         "grade": "unverified",
-        "existingSave": "pending_test",
+        "existingSave": "load_passed",
         "safeUninstall": "pending_test",
         "newGameRequired": false
       },
-      "runtime": "pending_test"
+      "runtime": "startup_and_map_passed"
     },
     "MilitaryIntel": {
       "game": "1.5.7.125802",

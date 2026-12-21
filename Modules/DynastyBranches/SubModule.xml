@@ -1,5 +1,5 @@
 <Module>
-  <Name value="Dynasty Branches - 宗族分封 (BL 1.5.7 测试版)"/>
+  <Name value="Dynasty Branches"/>
   <Id value="DynastyBranches"/>
   <Version value="v0.3.0"/>
   <DefaultModule value="false"/>
@@ -7,9 +7,9 @@
   <SingleplayerModule value="true"/>
   <MultiplayerModule value="false"/>
   <DependedModules>
-    <DependedModule Id="Native"/>
-    <DependedModule Id="SandBoxCore"/>
-    <DependedModule Id="Sandbox"/>
+    <DependedModule Id="Native" DependentVersion="v1.5.7" Optional="false"/>
+    <DependedModule Id="SandBoxCore" DependentVersion="v1.5.7" Optional="false"/>
+    <DependedModule Id="Sandbox" DependentVersion="v1.5.7" Optional="false"/>
   </DependedModules>
   <SubModules>
     <SubModule>
