@@ -1,0 +1,26 @@
+name: Check Windows diagnostics
+on:
+  push:
+    paths:
+      - 'Tools/Test-Bannerlord.ps1'
+      - 'Build/test_windows_diagnostics.ps1'
+      - '.github/workflows/windows-diagnostics.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check installed files and log filtering in Windows PowerShell
+        shell: powershell
+        run: ./Build/test_windows_diagnostics.ps1
+      - name: Repeat in PowerShell 7
+        shell: pwsh
+        run: ./Build/test_windows_diagnostics.ps1
