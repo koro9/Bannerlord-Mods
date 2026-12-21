@@ -30,6 +30,14 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual(dep.get("DependentVersion"), "v" + mod["patch"])
             self.assertEqual(dep.get("Optional"), "false")
 
+    def test_release_channel_and_game_patch_in_catalog(self):
+        mod = catalog(self.root)["DynastyBranches"]
+        mod["status"] = "stable"
+        row = table({"DynastyBranches": mod})
+        self.assertIn(f"v{mod['version']}<br>正式版 | v{mod['patch']} |", row)
+        mod["status"] = "beta"
+        self.assertIn("<br>测试版", table({"DynastyBranches": mod}))
+
     def test_save_loading_does_not_imply_a_compatibility_grade(self):
         mod = catalog(self.root)["DynastyBranches"]
         mod["save"].update(grade="unverified", existingSave="load_passed")

@@ -13,7 +13,7 @@ using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
 using TaleWorlds.ScreenSystem;
 
-[assembly: System.Reflection.AssemblyVersion("0.3.0.0")]
+[assembly: System.Reflection.AssemblyVersion("0.3.1.0")]
 
 namespace DynastyBranches
 {
@@ -113,7 +113,7 @@ namespace DynastyBranches
             var rows = new List<InquiryElement> { Row(0, "册封亲属", Branch.House.Banner, issue),
                 Row(2, "册封已招募同伴", null, issue),
                 Row(1, "管理分支家族（" + branches.Count + "）", null, branches.Count == 0 ? "本国尚无本模组创建的分支。" : null) };
-            Choose<int>("宗族分封 · 测试版", "请先单独备份存档。仅在测试存档中使用。\n" +
+            Choose<int>("宗族分封", "分封会改变家族和领地归属，请先备份存档。\n" +
                 ("亲属与同伴同价：" + Rules.Fee + "，另授一座领地。\n" + (issue ?? "新家族初始关系 100。")), rows, index => {
                 if (index != 1) SelectFounder(index == 2);
                 else Choose<Clan>("选择分支", "只显示本模组创建且仍效忠本国的家族。",

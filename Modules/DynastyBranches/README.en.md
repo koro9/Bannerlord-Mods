@@ -1,10 +1,10 @@
 # Dynasty Branches
 
-[简体中文](README.md) · **English**　|　v0.3.0 beta · Windows single-player · Bannerlord release v1.5.7.125802
+[简体中文](README.md) · **English**　|　v0.3.1 stable · Windows single-player · Bannerlord release v1.5.7.125802
 
 Grant a town or castle to an adult relative or a recruited wanderer and make them the leader of a new clan in your kingdom. Name the clan, design its banner and optionally give a small household two extra members.
 
-> **Startup and save loading passed on Windows Steam v1.5.7.125802.** With only the official modules and Dynasty Branches enabled, the game reached the main menu and loaded existing saves into the campaign map twice. Back up your save before making a grant.
+> **Back up your save before making a grant.** v0.3.1 updates the launcher name, dependency versions and menu text. It retains the grant logic from v0.3.0, which loaded saves into the campaign map twice on Windows Steam. Reloading after a grant, long campaigns and removal still need testing.
 
 ## Features
 

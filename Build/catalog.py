@@ -97,7 +97,7 @@ def validate(m):
 
 
 def table(mods):
-    rows = ["| 模组 | 功能 | 模组版本 | 游戏目标 | 旧档验证 | 安装包 |",
+    rows = ["| 模组 | 功能 | 模组版本 | 游戏版本 | 旧档验证 | 安装包 |",
             "| --- | --- | --- | --- | --- | --- |"]
     for m in mods.values():
         download = "待发布"
@@ -109,7 +109,9 @@ def table(mods):
         save = "待实测" if grade == "unverified" else grade + " 级"
         if grade == "unverified" and m["save"]["existingSave"] == "load_passed":
             save = "旧档载入通过"
-        rows.append(f"| [{m['name']}](Modules/{m['id']}/README.md) · [English](Modules/{m['id']}/README.en.md) | {m['summary']} | v{m['version']} {status} | {m['game']} | {save} | {download} |")
+            if m.get("testedVersion", m["version"]) != m["version"]:
+                save = f"v{m['testedVersion']}<br>{save}"
+        rows.append(f"| [{m['name']}](Modules/{m['id']}/README.md) · [English](Modules/{m['id']}/README.en.md) | {m['summary']} | v{m['version']}<br>{status} | v{m['patch']} | {save} | {download} |")
     return "\n".join(rows)
 
 
