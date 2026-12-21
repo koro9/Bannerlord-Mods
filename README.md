@@ -17,6 +17,8 @@ Each mod includes Simplified Chinese and English guides. Select **English** for 
 
 ## 安装
 
+**能勾选但进游戏报错或崩溃？** 请先保留日志，参阅 [Windows 排查步骤与只读检查工具](Docs/Windows排查.md)。
+
 1. 对照启动器中的游戏版本，下载表格里的 ZIP。GitHub 自动生成的 Source code 压缩包不含 DLL。
 2. 退出游戏，将压缩包里的模组子目录复制到游戏的 `Modules` 下。保留其他模组和存档依赖。
 3. 在单人启动器中启用模组。先用普通存档副本测试，另存新档并重新载入检查结果。
