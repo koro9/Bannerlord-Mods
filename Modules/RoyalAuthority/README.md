@@ -4,6 +4,10 @@
 
 **v0.3.0 已整合军事情报，通过启动和旧档载入测试。** 实测时同时启用宗族分封，停用独立军事情报，成功进入大地图。城市策反及另存重载仍待验证。升级前请保留原始存档副本。
 
+[Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188) · [查看全部 5 张截图](../../Docs/Screenshots/RoyalAuthority/README.md) · [源码](src)
+
+[![军事情报 · 对比各国兵力](../../Docs/Screenshots/RoyalAuthority/01-Intelligence.jpg)](../../Docs/Screenshots/RoyalAuthority/README.md)
+
 ## 功能介绍
 
 在战役大地图空闲时按 **左 Ctrl + F9** 打开管理面板，或按 **N** 打开百科，点击右侧「军事情报」。顶部切换栏目，右上角搜索。左侧点选记录，右侧查看详情和相关操作。打开面板会暂停大地图。授地和招兵限制默认关闭，随战役保存。
@@ -25,7 +29,9 @@
 
 ## 安装
 
-退出游戏，把测试构建中的 `Modules/RoyalAuthority` 复制到游戏的 `Modules` 下。启动器中勾选 **Royal Authority**，放在 Native、SandBoxCore 和 Sandbox 后。请同时取消勾选 **Military Intelligence**。旧版可保留在磁盘上，合并版无需其 DLL。首次加载旧档可能收到模组列表变动提示。不要混用新旧 DLL 和界面文件。包内附 Harmony 2.3.6 和 MIT 许可，勿混用多份不同版本的 Harmony。
+1. **Steam 订阅**　退出游戏，将手动安装的 `Modules/RoyalAuthority` 备份并移出游戏目录。订阅后等待 Steam 下载完成。若使用手动构建，则只需将完整的 `RoyalAuthority` 文件夹复制到游戏的 `Modules` 下。两种方式选一种。
+2. 在单人启动器中勾选 **Royal Authority**，放在 Native、SandBoxCore 和 Sandbox 后。取消勾选独立的 **Military Intelligence**。首次加载旧档可能收到模组列表变动提示。
+3. 不要混用新旧 DLL 和界面文件。包内附 Harmony 2.3.6 和 MIT 许可，避免同时加载不同版本的 Harmony。
 
 ## 注意事项
 

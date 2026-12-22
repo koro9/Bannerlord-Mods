@@ -21,7 +21,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_launcher_manifests(self):
         mods = catalog(self.root)
-        for key, title in (("DynastyBranches", "Dynasty Branches"), ("MilitaryIntel", "Military Intelligence")):
+        for key, title in (("DynastyBranches", "Dynasty Branches"), ("RoyalAuthority", "Royal Authority")):
             with self.subTest(module=key):
                 mod = mods[key]
                 xml = ET.parse(mod["path"] / "SubModule.xml")
@@ -46,27 +46,23 @@ class CatalogTests(unittest.TestCase):
         row = table({"DynastyBranches": mods["DynastyBranches"]})
         self.assertIn("[Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534)", row)
         self.assertIn("[下载 ZIP]", row)
-        self.assertNotIn("steamcommunity.com", table({"MilitaryIntel": mods["MilitaryIntel"]}))
+        royal = table({"RoyalAuthority": mods["RoyalAuthority"]})
+        self.assertIn("[Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188)", royal)
+        self.assertNotIn("3860981534", royal)
 
-    def test_merged_module_keeps_legacy_build_out_of_current_table(self):
+    def test_retired_release_is_not_a_build_target(self):
         mods = catalog(self.root)
-        mods["RoyalAuthority"]["release"] = None
-        rows = table(mods)
-        self.assertNotIn("Modules/MilitaryIntel/", rows)
-        self.assertIn("Modules/RoyalAuthority/README.md", rows)
-        self.assertIn("Modules/RoyalAuthority/src", rows)
-        self.assertIn("[下载 ZIP]", table({"MilitaryIntel": mods["MilitaryIntel"]}))
+        self.assertNotIn("MilitaryIntel", mods)
+        self.assertNotIn("Modules/MilitaryIntel/", table(mods))
+        self.assertIn("GUI/Prefabs/RoyalAuthorityPanel.xml", mods["RoyalAuthority"]["resources"])
 
-    def test_invalid_replacement_cannot_hide_a_module(self):
-        path = self.root / "mods.json"
+    def test_retired_module_requires_an_active_successor(self):
+        path = self.root / "compatibility.json"
         db = json.loads(path.read_text(encoding="utf8"))
-        legacy = next(m for m in db["mods"] if m["id"] == "MilitaryIntel")
-        for replacement in ("Missing", "MilitaryIntel"):
-            with self.subTest(replacement=replacement):
-                legacy["supersededBy"] = replacement
-                path.write_text(json.dumps(db), encoding="utf8")
-                with self.assertRaisesRegex(ValueError, "invalid replacement"):
-                    catalog(self.root)
+        db["retired"]["MilitaryIntel"] = "Missing"
+        path.write_text(json.dumps(db), encoding="utf8")
+        with self.assertRaisesRegex(ValueError, "invalid retired module"):
+            catalog(self.root)
 
     def test_save_loading_does_not_imply_a_compatibility_grade(self):
         mod = catalog(self.root)["DynastyBranches"]
@@ -101,17 +97,9 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "game references"):
             catalog(self.root)
 
-    def test_intel_prefab(self):
-        mod = catalog(self.root)["MilitaryIntel"]
-        dll = mod["path"] / "src/bin/Release/net472/MilitaryIntel.dll"
-        dll.parent.mkdir(parents=True)
-        dll.write_bytes(b"MZ-test-only")
-        package(mod, self.root)
-        resource = "GUI/Prefabs/MilitaryIntelPanel.xml"
-        with ZipFile(self.root / archive(mod)) as z:
-            self.assertEqual(z.read("Modules/MilitaryIntel/" + resource), (mod["path"] / resource).read_bytes())
-            self.assertEqual(len(z.namelist()), 5)
-        (mod["path"] / resource).unlink()
+    def test_royal_prefab_required(self):
+        mod = catalog(self.root)["RoyalAuthority"]
+        (mod["path"] / "GUI/Prefabs/RoyalAuthorityPanel.xml").unlink()
         with self.assertRaisesRegex(ValueError, "missing or linked prefab"):
             catalog(self.root)
 
@@ -134,7 +122,10 @@ class CatalogTests(unittest.TestCase):
         path = self.root / "mods.json"
         db = json.loads(path.read_text(encoding="utf8"))
         original = next(r for r in db["mods"] if r["id"] == "DynastyBranches")
-        db["mods"].append(dict(original, id="CatalogFixture", name="Fixture"))
+        resource = "GUI/Prefabs/Fixture.xml"
+        (folder / resource).parent.mkdir(parents=True, exist_ok=True)
+        (folder / resource).write_text("<Prefab><Window><Widget/></Window></Prefab>", encoding="utf8")
+        db["mods"].append(dict(original, id="CatalogFixture", name="Fixture", resources=[resource]))
         path.write_text(json.dumps(db), encoding="utf8")
         path = self.root / "compatibility.json"
         db = json.loads(path.read_text(encoding="utf8"))
@@ -151,6 +142,7 @@ class CatalogTests(unittest.TestCase):
         package(mod, self.root)
         with ZipFile(self.root / archive(mod)) as z:
             self.assertIn("Modules/CatalogFixture/SubModule.xml", z.namelist())
+            self.assertEqual(z.read("Modules/CatalogFixture/" + resource), (folder / resource).read_bytes())
             self.assertIn("Modules/CatalogFixture/README.md", z.namelist())
             self.assertIn("Modules/CatalogFixture/README.en.md", z.namelist())
             self.assertFalse(any("DynastyBranches" in p for p in z.namelist()))

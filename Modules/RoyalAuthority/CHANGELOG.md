@@ -2,6 +2,7 @@
 
 ## v0.3.0 · 合并预览版
 
+- [Steam 创意工坊预览版](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188) 已公开，附 [5 张实机截图](../../Docs/Screenshots/RoyalAuthority/README.md)。
 - 内置军事情报，统一大地图与百科入口。从情报详情可直接进入家族管理、签约、军团调度和城市策反。
 - 新增秘密资助城市叛乱，按文化冲突和忠诚度计价。支持三种支付方式和各城独立的 30 天冷却。
 - 保留原有授地、招兵、合同和军令。升级时请停用独立军事情报。

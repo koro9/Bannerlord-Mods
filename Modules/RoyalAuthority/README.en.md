@@ -4,6 +4,10 @@
 
 **The v0.3.0 preview includes Military Intelligence and passed startup and save loading on Windows Steam.** An existing save reached the campaign map with Dynasty Branches enabled and standalone Military Intelligence disabled. Rebellions and reloading a new save still need testing. Back up your original save before upgrading.
 
+[Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188) · [All 5 screenshots](../../Docs/Screenshots/RoyalAuthority/README.md) · [Source](src)
+
+[![Compare kingdom strength](../../Docs/Screenshots/RoyalAuthority/01-Intelligence.jpg)](../../Docs/Screenshots/RoyalAuthority/README.md)
+
 ## Features
 
 Press **Left Ctrl + F9** on the campaign map or **N** and select **军事情报** in the encyclopedia. The panel uses Simplified Chinese. Select a category, search by name and choose a row for details and available actions. The two optional rules start off and are saved per campaign.
@@ -23,7 +27,9 @@ Base cost is 50,000 denars plus 200 influence. Compare town culture with the own
 
 ## Installation
 
-Close the game and copy the complete test build folder under `Modules/RoyalAuthority`. Enable Royal Authority after Native, SandBoxCore and Sandbox. Disable standalone Military Intelligence. No separate intelligence module is required. Harmony 2.3.6 and its MIT license are bundled. Avoid loading conflicting copies.
+Close the game and back up any manual installation outside the game directory before subscribing on Steam. Wait for the download to finish. For a manual build, copy the complete `RoyalAuthority` folder into `Modules`. Use only one installation method.
+
+Enable Royal Authority after Native, SandBoxCore and Sandbox. Disable standalone Military Intelligence. Harmony 2.3.6 and its MIT license are bundled. Avoid loading conflicting copies.
 
 ## Important notes
 

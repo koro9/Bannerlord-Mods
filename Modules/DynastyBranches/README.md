@@ -8,6 +8,10 @@
 
 > **分封前请先备份存档。** v0.3.1 已在 Windows Steam 版实测启动、读档进入大地图和亲属分封。分封后另存并重启读档、长期运行和卸载仍待验证。
 
+[查看全部 10 张截图](../../Docs/Screenshots/DynastyBranches/README.md) · [源码](src)
+
+[![打开分封菜单](../../Docs/Screenshots/DynastyBranches/01-Menu.jpg)](../../Docs/Screenshots/DynastyBranches/README.md)
+
 ## 功能介绍
 
 - **王国封臣**　分封后核对王国成员名单、贵族身份、族长、领地和家族归属。新家族的首任族长与玩家的初始关系设置为 **100**。只在分封时设置一次，以后可以自然升降。不会给旧分支补刷好感，也不保证永久效忠。

@@ -8,6 +8,10 @@ Grant a town or castle to an adult relative or a recruited wanderer and make the
 
 > **Back up your save before making a grant.** On Windows Steam, v0.3.1 started successfully, loaded an existing save into the campaign map and granted a fief to a relative. Reloading after a grant, long campaigns and removal still need testing.
 
+[All 10 screenshots](../../Docs/Screenshots/DynastyBranches/README.md) · [Source](src)
+
+[![Open the grant menu](../../Docs/Screenshots/DynastyBranches/01-Menu.jpg)](../../Docs/Screenshots/DynastyBranches/README.md)
+
 ## Features
 
 - **Vassal status.** The mod checks kingdom membership, noble status, leadership and fief ownership. It sets the founder’s initial relation with the player to **100** once. Relations can change normally. Existing branches keep their current relations. Loyalty is not guaranteed.

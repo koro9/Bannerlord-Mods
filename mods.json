@@ -12,19 +12,6 @@
       "dependencies": []
     },
     {
-      "id": "MilitaryIntel",
-      "supersededBy": "RoyalAuthority",
-      "name": "军事情报",
-      "category": "战争与情报",
-      "summary": "独立旧版，王权与军令 v0.3.0 已内置全部情报功能",
-      "version": "0.1.0",
-      "status": "beta",
-      "dependencies": [],
-      "resources": [
-        "GUI/Prefabs/MilitaryIntelPanel.xml"
-      ]
-    },
-    {
       "id": "RoyalAuthority",
       "name": "王权与军令",
       "category": "王国管理",
@@ -34,7 +21,8 @@
       "dependencies": [],
       "resources": [
         "GUI/Prefabs/RoyalAuthorityPanel.xml"
-      ]
+      ],
+      "workshopId": "3861146188"
     }
   ]
 }

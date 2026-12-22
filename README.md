@@ -1,27 +1,25 @@
-# 骑马与砍杀 II：霸主 模组项目
+# 骑马与砍杀 II：霸主 · koro 的模组
 
-## 宗族分封 v0.3.1 已正式上线 Steam 创意工坊
+Windows Steam 单人版 · 霸主 v1.5.7.125802 · 简体中文界面
 
-**[在 Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534)** · [中文说明](Modules/DynastyBranches/README.md) · [English guide](Modules/DynastyBranches/README.en.md) · [GitHub 正式版](https://github.com/koro9/Bannerlord-Mods/releases/tag/DynastyBranches-v0.3.1-bl1.5.7)
-
-作为君主，把城镇或城堡授予成年亲属或同伴，让他们建立自己的封臣家族。你可以为新家族命名、设计旗帜，并在分封后管理各个分支。
-
-作者 **koro** · Windows 单人 · 霸主 v1.5.7.125802 · 野外大地图按 **左 Ctrl + F8**
-
-Dynasty Branches is now available on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534). The in-game menus are in Simplified Chinese.
+| 宗族分封 · Dynasty Branches | 王权与军令 · Royal Authority |
+| :--- | :--- |
+| [![宗族分封主菜单](Docs/Screenshots/DynastyBranches/01-Menu.jpg)](Docs/Screenshots/DynastyBranches/README.md) | [![王权与军令的军事情报面板](Docs/Screenshots/RoyalAuthority/01-Intelligence.jpg)](Docs/Screenshots/RoyalAuthority/README.md) |
+| 在大地图按 **左 Ctrl + F8**，把城镇或城堡授予亲属或同伴，建立新的封臣家族。 | 在大地图按 **左 Ctrl + F9**，查看军情、调度军团、签约雇佣军或资助城市叛乱。 |
+| [10 张实机截图](Docs/Screenshots/DynastyBranches/README.md) · [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534) · [源码](Modules/DynastyBranches/src) | [5 张实机截图](Docs/Screenshots/RoyalAuthority/README.md) · [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188) · [源码](Modules/RoyalAuthority/src) |
 
 ## 模组目录
 
-**《王权与军令》v0.3.0 预览版已整合军事情报。** 在大地图按 **左 Ctrl + F9**，或按 **N** 打开百科，点击右侧「军事情报」。升级时勾选 **Royal Authority**，取消勾选 **Military Intelligence**。[独立旧版说明](Modules/MilitaryIntel/README.md) 供旧档玩家查阅。
+**军事情报已并入《王权与军令》。** 勾选 **Royal Authority**，停用独立的 **Military Intelligence**。按 **N** 打开百科，点击右侧「军事情报」也能进入面板。宗族分封可单独使用。
 
 <!-- mods:start -->
 | 模组 | 功能 | 模组版本 | 游戏版本 | 旧档验证 | 获取方式 |
 | --- | --- | --- | --- | --- | --- |
 | [宗族分封](Modules/DynastyBranches/README.md) · [English](Modules/DynastyBranches/README.en.md) | 分封亲属或同伴，自定义名称和旗帜，查看家族介绍与联姻资格 | v0.3.1<br>正式版 | v1.5.7 | 旧档载入通过 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534)<br>[下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/DynastyBranches-v0.3.1-bl1.5.7/DynastyBranches-v0.3.1-BL1.5.7.zip) |
-| [王权与军令](Modules/RoyalAuthority/README.md) · [English](Modules/RoyalAuthority/README.en.md) | 军事情报、委任攻城、远程雇佣、城市策反、招兵与授地设置 | v0.3.0<br>预览版 | v1.5.7 | 旧档载入通过 | [查看源码](Modules/RoyalAuthority/src) |
+| [王权与军令](Modules/RoyalAuthority/README.md) · [English](Modules/RoyalAuthority/README.en.md) | 军事情报、委任攻城、远程雇佣、城市策反、招兵与授地设置 | v0.3.0<br>预览版 | v1.5.7 | 旧档载入通过 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188) |
 <!-- mods:end -->
 
-**王权与军令** 已与宗族分封一起在 Windows Steam 版通过启动和旧档载入测试，成功进入大地图。城市策反、另存重载和安全卸载仍待验证。预览版尚未发布正式安装包，可查看[合并版源码](Modules/RoyalAuthority/src)和[自动构建记录](https://github.com/koro9/Bannerlord-Mods/actions/workflows/modules.yml)。
+**王权与军令** 已与宗族分封一起在 Windows Steam 版通过启动和旧档载入测试，成功进入大地图。城市策反、另存重载和安全卸载仍待验证。预览版已在 Steam 创意工坊公开。
 
 **分封前请先复制存档。** 宗族分封 v0.3.1 已在 Windows Steam 版实测启动、读档进入大地图和亲属分封。分封后另存重载、长期运行及安全卸载仍待验证。
 
@@ -29,7 +27,7 @@ Dynasty Branches is now available on the [Steam Workshop](https://steamcommunity
 
 **能勾选但进游戏报错或崩溃？** 请先保留日志，参阅 [Windows 排查步骤与只读检查工具](Docs/Windows排查.md)。
 
-- **Steam 订阅**　打开宗族分封的创意工坊页面，点击「订阅」并等待下载完成。若已手动安装，请先退出游戏，将原有 `Modules/DynastyBranches` 备份并移出游戏目录。
+- **Steam 订阅**　点击对应模组的「Steam 订阅」，在工坊页面订阅并等待下载完成。若已手动安装，请先退出游戏，将对应的 `DynastyBranches` 或 `RoyalAuthority` 文件夹备份并移出游戏的 `Modules` 目录。
 - **手动安装**　退出游戏，下载表格中的 ZIP，将解压后的模组子目录复制到游戏的 `Modules` 下。GitHub 自动生成的 Source code 压缩包不含 DLL。
 
 同一模组只保留一种安装方式。在单人启动器中勾选模组，保留存档依赖的其他模组和原有排序。

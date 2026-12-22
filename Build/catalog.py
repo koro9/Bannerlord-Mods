@@ -35,9 +35,12 @@ def catalog(root=ROOT):
     check(mods and len({key.casefold() for key in mods}) == len(records), "Missing or duplicate mod ID")
     on_disk = {p.name for p in (root / "Modules").iterdir() if p.is_dir() and not p.name.startswith(".")}
     check(on_disk == set(mods) == set(db["targets"]), "Module folders, mods.json and targets differ")
+    retired = db.get("retired", {})
+    for old, successor in retired.items():
+        check(old not in mods and successor in mods, f"{old}: invalid retired module")
     tags = set()
     for release in db["releases"]:
-        check(release["id"] in mods and release["tag"] not in tags, "Unknown mod or duplicate tag")
+        check((release["id"] in mods or release["id"] in retired) and release["tag"] not in tags, "Unknown mod or duplicate tag")
         check(re.fullmatch(r"[a-f0-9]{64}", release["sha256"]), "Invalid SHA-256")
         check(re.fullmatch(SEMVER, release["version"]) and re.fullmatch(SEMVER + r"\.\d+", release["game"]), "Invalid release")
         rel = dict(release, patch=release["game"].rsplit(".", 1)[0])
@@ -49,10 +52,6 @@ def catalog(root=ROOT):
         check(re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", key), "Invalid mod ID")
         check(re.fullmatch(SEMVER, mod["version"]), f"{key}: invalid version")
         check(mod["status"] in ("alpha", "beta", "stable"), f"{key}: invalid status")
-        if "supersededBy" in mod:
-            replacement = mod["supersededBy"]
-            check(isinstance(replacement, str) and replacement in mods and "supersededBy" not in mods[replacement],
-                  f"{key}: invalid replacement")
         if "workshopId" in mod:
             check(re.fullmatch(r"[1-9][0-9]*", mod["workshopId"]), f"{key}: invalid Workshop ID")
         check(key not in mod["dependencies"] and set(mod["dependencies"]) <= set(mods), f"{key}: invalid dependencies")
@@ -106,8 +105,6 @@ def table(mods):
     rows = ["| 模组 | 功能 | 模组版本 | 游戏版本 | 旧档验证 | 获取方式 |",
             "| --- | --- | --- | --- | --- | --- |"]
     for m in mods.values():
-        if m.get("supersededBy") in mods:
-            continue
         links = []
         if m.get("workshopId"):
             links.append(f"[Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id={m['workshopId']})")
