@@ -1,10 +1,12 @@
 # 宗族分封
 
+**已正式上线 Steam 创意工坊** · [立即订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534) · 作者 **koro**
+
 **简体中文** · [English](README.en.md)　|　v0.3.1 正式版 · Windows 单机 · 霸主正式版 v1.5.7.125802
 
 把一座直属城镇或城堡授予成年亲属或已招募的流浪者同伴，让对方成为本国新家族的族长。你可以为分支起名、设计旗帜，也可以在分封时给人丁单薄的分支补充两名随机随员。
 
-> **分封前请先备份存档。** v0.3.1 修正启动器名称、依赖版本和菜单提示，沿用 v0.3.0 的分封逻辑。v0.3.0 在 Windows Steam 版上两次读档均进入大地图。分封后另存并重启读档、长期运行和卸载仍待验证。
+> **分封前请先备份存档。** v0.3.1 已在 Windows Steam 版实测启动、读档进入大地图和亲属分封。分封后另存并重启读档、长期运行和卸载仍待验证。
 
 ## 功能介绍
 
@@ -21,7 +23,7 @@
 
 > **Windows 加载失败**　如果报错明确指向 `DynastyBranches.dll`，错误码为 `0x80131515`，请先核对下载来源和发布包校验值。确认文件可信后，退出游戏和启动器，右键单击 `bin\Win64_Shipping_Client\DynastyBranches.dll`，在「属性 → 常规」中勾选「解除锁定」并应用（仅在该选项出现时）。无需批量修改其他 DLL。
 
-1. 从 [GitHub Releases](https://github.com/koro9/Bannerlord-Mods/releases) 下载对应版本的 DynastyBranches 安装包。不要下载不含 DLL 的 Source code。退出游戏，把解压后的 `Modules/DynastyBranches` 放进游戏根目录的 `Modules` 下。升级时只保留一个版本。
+1. **选择一种安装方式。** 在 [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534) 点击「订阅」并等待下载完成。若已手动安装，请先退出游戏，将原有 `Modules/DynastyBranches` 备份并移出游戏目录。也可选择 [GitHub Releases](https://github.com/koro9/Bannerlord-Mods/releases) 的 DynastyBranches ZIP，手动将解压后的 `Modules/DynastyBranches` 放入游戏的 `Modules` 目录。
 2. 在单人启动器中启用 **Dynasty Branches**，排在官方模块之后。无需战帆、Harmony 或 MCM。保留旧档依赖的其他模组及原有排序。
 3. 在野外大地图关掉其他窗口，按 **左 Ctrl + F8**，选择「册封亲属」或「册封已招募同伴」。依次选择族长、封地，输入家族名，编辑旗帜，选择「采用此旗帜」。
 4. 在「分支随员」中检查成年及未成年人数，选择不额外招募或额外加入两人。核对最终名单、封地和费用后确认。随机角色在确认后生成，姓名会在完成消息中显示。

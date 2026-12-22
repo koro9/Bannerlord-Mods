@@ -2,6 +2,7 @@
 
 ## 宗族分封 v0.3.1 · 霸主 v1.5.7.125802 · 正式版
 
+- 已正式上线 [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534)，保留 GitHub ZIP 下载。订阅版和手动安装版请二选一。
 - 启动器统一显示为 Dynasty Branches，避免中文缺字显示为方框。游戏内保留中文。
 - 按官方 StoryMode 清单为 Native、SandBoxCore、Sandbox 声明 v1.5.7，修正启动器把依赖版本显示为 `i-1.-1.-1.-1` 的问题。
 - 更新游戏菜单和版本提示，保留备份提醒。模组 ID、存档标识和分封逻辑保持不变。

@@ -11,7 +11,7 @@
         "newGameRequired": false
       },
       "runtime": "startup_and_map_passed",
-      "testedVersion": "0.3.0"
+      "testedVersion": "0.3.1"
     },
     "MilitaryIntel": {
       "game": "1.5.7.125802",

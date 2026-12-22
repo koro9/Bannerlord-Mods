@@ -1,10 +1,12 @@
 # Dynasty Branches
 
+**Now available on the Steam Workshop** · [Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534) · By **koro**
+
 [简体中文](README.md) · **English**　|　v0.3.1 stable · Windows single-player · Bannerlord release v1.5.7.125802
 
 Grant a town or castle to an adult relative or a recruited wanderer and make them the leader of a new clan in your kingdom. Name the clan, design its banner and optionally give a small household two extra members.
 
-> **Back up your save before making a grant.** v0.3.1 updates the launcher name, dependency versions and menu text. It retains the grant logic from v0.3.0, which loaded saves into the campaign map twice on Windows Steam. Reloading after a grant, long campaigns and removal still need testing.
+> **Back up your save before making a grant.** On Windows Steam, v0.3.1 started successfully, loaded an existing save into the campaign map and granted a fief to a relative. Reloading after a grant, long campaigns and removal still need testing.
 
 ## Features
 
@@ -21,7 +23,7 @@ Grant a town or castle to an adult relative or a recruited wanderer and make the
 
 > **Windows load error**　If the error names `DynastyBranches.dll` and reports `0x80131515`, verify the download source and release checksum first. For a trusted copy, exit the game and launcher, right-click `bin\Win64_Shipping_Client\DynastyBranches.dll`, open **Properties → General**, and select **Unblock** if available. Apply the change to this DLL only.
 
-1. Download the matching DynastyBranches ZIP from [GitHub Releases](https://github.com/koro9/Bannerlord-Mods/releases). The Source code archives contain no DLL. Exit the game and copy the extracted `Modules/DynastyBranches` folder into the game’s `Modules` directory. Keep only one version installed.
+1. **Choose one installation method.** [Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534) and wait for the download to finish. If you previously installed the mod manually, exit the game, back up `Modules/DynastyBranches` and move it outside the game directory first. For a manual installation, download the DynastyBranches ZIP from [GitHub Releases](https://github.com/koro9/Bannerlord-Mods/releases) and copy the extracted `DynastyBranches` folder into the game’s `Modules` directory.
 2. Enable **Dynasty Branches** after the official modules in the single-player launcher. War Sails, Harmony and MCM are not required. Preserve other mods and their load order if your existing save depends on them.
 3. Close other windows on the open campaign map and press **Left Ctrl + F8**. The menus are in Simplified Chinese. Choose **册封亲属** (relative) or **册封已招募同伴** (recruited companion), select a founder and a fief, enter a clan name, edit the banner and choose **采用此旗帜** (use this banner).
 4. In **分支随员** (retainers), review the adult and child counts. Select **不额外招募** (no extra recruits) or **额外加入 2 名随机 NPC** (add two random NPCs). Check the household, fief and cost before confirming. The completion message lists the two newly generated names.

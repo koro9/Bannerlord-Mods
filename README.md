@@ -1,31 +1,36 @@
 # 骑马与砍杀 II：霸主 模组项目
 
-这里收录可独立安装的《骑马与砍杀 II：霸主》单人模组。每个模组单独标明版本、游戏构建号和存档验证情况。点击模组名查看简体中文说明，点击 English 查看英文说明。两份说明都随安装包提供。
+## 宗族分封 v0.3.1 已正式上线 Steam 创意工坊
 
-Each mod includes Simplified Chinese and English guides. Select **English** for features, installation and save precautions.
+**[在 Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534)** · [中文说明](Modules/DynastyBranches/README.md) · [English guide](Modules/DynastyBranches/README.en.md) · [GitHub 正式版](https://github.com/koro9/Bannerlord-Mods/releases/tag/DynastyBranches-v0.3.1-bl1.5.7)
+
+作为君主，把城镇或城堡授予成年亲属或同伴，让他们建立自己的封臣家族。你可以为新家族命名、设计旗帜，并在分封后管理各个分支。
+
+作者 **koro** · Windows 单人 · 霸主 v1.5.7.125802 · 野外大地图按 **左 Ctrl + F8**
+
+Dynasty Branches is now available on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534). The in-game menus are in Simplified Chinese.
 
 ## 模组目录
 
-**宗族分封 v0.3.1 正式版** · Windows Steam · 霸主 v1.5.7（构建号 125802）
-
-修复启动器名称显示为方框、依赖版本显示为负数的问题。游戏内保留中文，分封规则不变。
+各模组可独立安装。点击模组名查看中文说明。
 
 <!-- mods:start -->
-| 模组 | 功能 | 模组版本 | 游戏版本 | 旧档验证 | 安装包 |
+| 模组 | 功能 | 模组版本 | 游戏版本 | 旧档验证 | 获取方式 |
 | --- | --- | --- | --- | --- | --- |
-| [宗族分封](Modules/DynastyBranches/README.md) · [English](Modules/DynastyBranches/README.en.md) | 分封亲属或同伴，自定义名称和旗帜，查看家族介绍与联姻资格 | v0.3.1<br>正式版 | v1.5.7 | v0.3.0<br>旧档载入通过 | [下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/DynastyBranches-v0.3.1-bl1.5.7/DynastyBranches-v0.3.1-BL1.5.7.zip) |
+| [宗族分封](Modules/DynastyBranches/README.md) · [English](Modules/DynastyBranches/README.en.md) | 分封亲属或同伴，自定义名称和旗帜，查看家族介绍与联姻资格 | v0.3.1<br>正式版 | v1.5.7 | 旧档载入通过 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534)<br>[下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/DynastyBranches-v0.3.1-bl1.5.7/DynastyBranches-v0.3.1-BL1.5.7.zip) |
 | [军事情报](Modules/MilitaryIntel/README.md) · [English](Modules/MilitaryIntel/README.en.md) | 在百科中查阅各国兵力、军团、城镇城堡数据及人物位置 | v0.1.0<br>测试版 | v1.5.7 | 待实测 | [下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/MilitaryIntel-v0.1.0-bl1.5.7/MilitaryIntel-v0.1.0-BL1.5.7.zip) |
 <!-- mods:end -->
 
-**分封前请先复制存档。** 宗族分封 v0.3.0 已通过 Windows Steam 启动与读档实测，两次载入已有存档均进入大地图。分封后另存重载、长期运行及安全卸载仍待验证。
+**分封前请先复制存档。** 宗族分封 v0.3.1 已在 Windows Steam 版实测启动、读档进入大地图和亲属分封。分封后另存重载、长期运行及安全卸载仍待验证。
 
 ## 安装
 
 **能勾选但进游戏报错或崩溃？** 请先保留日志，参阅 [Windows 排查步骤与只读检查工具](Docs/Windows排查.md)。
 
-1. 对照启动器中的游戏版本，下载表格里的 ZIP。GitHub 自动生成的 Source code 压缩包不含 DLL。
-2. 退出游戏，将压缩包里的模组子目录复制到游戏的 `Modules` 下。保留其他模组和存档依赖。
-3. 在单人启动器中启用模组。先用普通存档副本测试，另存新档并重新载入检查结果。
+- **Steam 订阅**　打开宗族分封的创意工坊页面，点击「订阅」并等待下载完成。若已手动安装，请先退出游戏，将原有 `Modules/DynastyBranches` 备份并移出游戏目录。
+- **手动安装**　退出游戏，下载表格中的 ZIP，将解压后的模组子目录复制到游戏的 `Modules` 下。GitHub 自动生成的 Source code 压缩包不含 DLL。
+
+同一模组只保留一种安装方式。在单人启动器中勾选模组，保留存档依赖的其他模组和原有排序。
 
 [所有发布记录](https://github.com/koro9/Bannerlord-Mods/releases) · [项目更新](CHANGELOG.md) · [存档分级与开发说明](Docs/开发与发布.md)
 

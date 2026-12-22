@@ -2,6 +2,7 @@
 
 ## 宗族分封 v0.3.1 · 霸主 v1.5.7.125802 · 正式版
 
+- 已正式上线 [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534)，保留 GitHub ZIP 下载。订阅版和手动安装版请二选一。
 - 启动器名称改为 Dynasty Branches，补齐三个官方依赖的版本，避免缺字和无效版本警告。
 - 更新游戏内菜单和版本提示，保留中文界面及存档备份提醒。分封规则保持不变。
 

@@ -38,6 +38,13 @@ class CatalogTests(unittest.TestCase):
         mod["status"] = "beta"
         self.assertIn("<br>测试版", table({"DynastyBranches": mod}))
 
+    def test_workshop_link_is_specific_to_the_published_mod(self):
+        mods = catalog(self.root)
+        row = table({"DynastyBranches": mods["DynastyBranches"]})
+        self.assertIn("[Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534)", row)
+        self.assertIn("[下载 ZIP]", row)
+        self.assertNotIn("steamcommunity.com", table({"MilitaryIntel": mods["MilitaryIntel"]}))
+
     def test_save_loading_does_not_imply_a_compatibility_grade(self):
         mod = catalog(self.root)["DynastyBranches"]
         mod["save"].update(grade="unverified", existingSave="load_passed")
