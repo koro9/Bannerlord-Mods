@@ -33,6 +33,7 @@ namespace RoyalAuthority
 
         public override void SyncData(IDataStore data)
         {
+            SyncRebellions(data);
             data.SyncData("ra_candidate", ref Rules.Candidate);
             string filters = Rules.Encode();
             data.SyncData("ra_filters", ref filters);

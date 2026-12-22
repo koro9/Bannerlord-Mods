@@ -45,61 +45,33 @@ namespace RoyalAuthority
             }, () => {}), true);
         }
 
-        internal void Open() => Safe(Menu);
-
-        private void Menu()
+        private void Contract(Clan clan)
         {
-            string armyBlock = Realm == null || Clan.PlayerClan.IsUnderMercenaryService ? "需要在王国担任君主或封臣" : null;
-            Choose("王权与军令", "选择要处理的事务。设置随本次战役保存。", new[] {
-                Row(0, "授地候选优先    " + (Rules.Candidate ? "已开启" : "已关闭")),
-                Row(1, "远程招募雇佣军", null, Ruler ? null : "需要是本国君主"),
-                Row(2, "委任统帅攻城", null, armyBlock),
-                Row(3, $"查看与撤回军令    {orders.Count} 道", null, orders.Count == 0 ? "暂无军令" : null),
-                Row(4, "家族招兵规则")
-            }, option => {
-                switch ((int)option)
-                {
-                    case 0:
-                        Rules.Candidate = !Rules.Candidate;
-                        Notice(Rules.Candidate ? "本家将优先入选新授地投票，仍需正常表决。" : "授地候选已恢复原版。");
-                        Menu(); break;
-                    case 1: Companies(); break;
-                    case 2: Commanders(); break;
-                    case 3: Recall(); break;
-                    case 4: Families(); break;
-                }
-            });
+            var block = HireBlock(clan);
+            if (block != null) { Notice(block); return; }
+            var employer = clan.Kingdom;
+            var destination = Realm;
+            int rate = Rate(clan);
+            if (rate <= 0) { Notice("未获得有效的雇佣报价。"); return; }
+            Confirm("确认签约", $"{clan.Name} 将为 {destination.Name} 效力。原版报酬为每点影响力 {rate} 第纳尔。" +
+                (employer == null ? "" : $" 与 {employer.Name} 的旧合同将结束。"),
+                () => Hire(clan, employer, destination, rate));
         }
 
-        private void Companies()
+        private void Attack(Settlement site)
         {
-            if (!Ruler) return;
-            var options = Clan.All.Where(Company).OrderBy(c => HireBlock(c) != null).ThenBy(c => c.Name.ToString())
-                .Select(c => Row(c, $"{c.Name}  ·  {c.Kingdom?.Name?.ToString() ?? "未受雇"}", c, HireBlock(c)));
-            Choose("雇佣军家族", "右侧为当前雇主。可直接转签非敌对雇佣军，停用项悬停查看原因。", options, item => {
-                var clan = (Clan)item;
-                var block = HireBlock(clan);
-                if (block != null) { Notice(block); return; }
-                var employer = clan.Kingdom;
-                var destination = Realm;
-                int rate = Rate(clan);
-                if (rate <= 0) { Notice("未获得有效的雇佣报价。"); return; }
-                Confirm("确认签约", $"{clan.Name} 将为 {destination.Name} 效力。原版报酬为每点影响力 {rate} 第纳尔。" +
-                    (employer == null ? "" : $" 与 {employer.Name} 的旧合同将结束。"),
-                    () => Hire(clan, employer, destination, rate));
-            });
-        }
-
-        private void Commanders()
-        {
+            if (!EnemyFort(site) || site.IsUnderSiege) { Notice("目标已不可用。"); return; }
             var options = MobileParty.All.Where(Commander).OrderByDescending(p => p.MemberRoster.TotalManCount)
                 .Select(p => Row(p, $"{p.LeaderHero.Name} · {p.LeaderHero.Clan.Name} · {p.MemberRoster.TotalManCount} 人", p.LeaderHero.Clan));
-            Choose("委任统帅", "选择已有独立部队的本家成员或直属封臣。影响力由统帅家族承担。", options, item => {
-                var leader = (MobileParty)item;
-                var forts = Settlement.All.Where(s => EnemyFort(s) && !s.IsUnderSiege)
-                    .OrderBy(s => s.Name.ToString()).Select(s => Row(s, $"{s.Name} · {s.MapFaction.Name}", s.OwnerClan));
-                Choose("进攻目标", "选择尚未被围攻的敌国城镇或城堡。", forts, site => Muster(leader, (Settlement)site));
-            });
+            Choose("委任统帅", $"选择进攻 {site.Name} 的统帅。影响力由统帅家族承担。", options, item =>
+                Muster((MobileParty)item, site));
+        }
+
+        private void Target(Action<Settlement> selected)
+        {
+            var forts = Settlement.All.Where(s => EnemyFort(s) && !s.IsUnderSiege)
+                .OrderBy(s => s.Name.ToString()).Select(s => Row(s, $"{s.Name} · {s.MapFaction.Name}", s.OwnerClan));
+            Choose("进攻目标", "选择尚未被围攻的敌国城镇或城堡。", forts, site => selected((Settlement)site));
         }
 
         private void Muster(MobileParty leader, Settlement target)
@@ -123,20 +95,16 @@ namespace RoyalAuthority
                 }), _ => {}, isSeachAvailable: roster.Count > 8), true);
         }
 
-        private void Recall()
+        private void Recall(Order order)
         {
-            Choose("撤回军令", "停止持续指派目标。原版将接管军团，已消耗的影响力不退还。",
-                orders.Select(o => Row(o, $"{o.Army.LeaderParty?.LeaderHero?.Name} · {o.Target.Name}")), item => {
-                    var order = (Order)item;
-                    Confirm("撤回军令", $"停止向 {order.Target.Name} 进军并交还指挥权？", () => {
-                        if (!orders.Remove(order)) return;
-                        var p = order.Army.LeaderParty;
-                        if (p?.Army == order.Army && p.LeaderHero != null && Controls(p.LeaderHero.Clan) &&
-                            p.MapEvent == null && p.SiegeEvent == null && order.Army.AiBehaviorObject == order.Target)
-                            order.Army.FinishArmyObjective();
-                        Notice("已撤回军令。");
-                    });
-                });
+            Confirm("撤回军令", $"停止向 {order.Target.Name} 进军并交还指挥权？已支付的影响力不会退还。", () => {
+                if (!orders.Remove(order)) return;
+                var p = order.Army.LeaderParty;
+                if (p?.Army == order.Army && p.LeaderHero != null && Controls(p.LeaderHero.Clan) &&
+                    p.MapEvent == null && p.SiegeEvent == null && order.Army.AiBehaviorObject == order.Target)
+                    order.Army.FinishArmyObjective();
+                Notice("已撤回军令。");
+            });
         }
 
         private void Families()

@@ -1,9 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <GenerateAssemblyVersionAttribute>false</GenerateAssemblyVersionAttribute>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../src/Rules.cs" Link="Rules.cs" />
+    <Compile Include="../src/Entry.cs" Link="Entry.cs" />
+    <Compile Include="../src/Intel.cs" Link="Intel.cs" />
+    <Compile Include="../src/LedgerVM.cs" Link="LedgerVM.cs" />
+    <Compile Include="../src/IntrigueRules.cs" Link="IntrigueRules.cs" />
+    <Compile Include="../src/Intrigue.cs" Link="Intrigue.cs" />
   </ItemGroup>
 </Project>

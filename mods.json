@@ -15,7 +15,7 @@
       "id": "MilitaryIntel",
       "name": "军事情报",
       "category": "战争与情报",
-      "summary": "在百科中查阅各国兵力、军团、城镇城堡数据及人物位置",
+      "summary": "独立旧版，王权与军令 v0.3.0 已内置全部情报功能",
       "version": "0.1.0",
       "status": "beta",
       "dependencies": [],
@@ -27,10 +27,13 @@
       "id": "RoyalAuthority",
       "name": "王权与军令",
       "category": "王国管理",
-      "summary": "授地候选优先、远程雇佣军转签、委任攻城与家族招兵规则",
-      "version": "0.1.0",
+      "summary": "军事情报、委任攻城、远程雇佣、城市策反、招兵与授地设置",
+      "version": "0.3.0",
       "status": "alpha",
-      "dependencies": []
+      "dependencies": [],
+      "resources": [
+        "GUI/Prefabs/RoyalAuthorityPanel.xml"
+      ]
     }
   ]
 }

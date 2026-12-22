@@ -52,6 +52,8 @@ namespace RoyalAuthority
             Check(loaded.Clans.Count == 1 && loaded.For("z").Minimum == 4, "malformed settings");
             loaded.Decode(null);
             Check(loaded.Clans.Count == 0, "empty save");
+            PanelTests.Run();
+            Authority.CheckIntrigue(Check);
             Console.WriteLine($"RoyalAuthority: {count} offline policy checks passed.");
         }
     }
