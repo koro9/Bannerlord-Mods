@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>RoyalAuthority</AssemblyName>
+    <BannerlordBuild>1.5.7.125802</BannerlordBuild>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <Import Project="../../../Shared/Bannerlord.props" />
+  <ItemGroup>
+    <PackageReference Include="Lib.Harmony" Version="[2.3.6]" />
+  </ItemGroup>
+</Project>

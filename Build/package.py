@@ -15,6 +15,10 @@ def package(mod, output):
         prefix + "README.md": path / "README.md",
         prefix + "README.en.md": path / "README.en.md",
     }
+    if key == "RoyalAuthority":
+        harmony = dll.with_name("0Harmony.dll")
+        files[prefix + "bin/" + mod["platform"] + "/0Harmony.dll"] = harmony
+        files[prefix + "Harmony.LICENSE.txt"] = path / "Harmony.LICENSE.txt"
     for resource in mod.get("resources", []):
         files[prefix + resource] = path / resource
     output.mkdir(exist_ok=True, parents=True)
@@ -22,7 +26,13 @@ def package(mod, output):
     with ZipFile(out, "w") as z:
         for name, file in files.items():
             content = file.read_bytes()
-            check(not any(x in content for x in (b"/Users/", b"/private/tmp/", b"/home/", b"C:\\Users\\")), "Local path in " + name)
+            if key == "RoyalAuthority" and file == harmony:
+                # The upstream binary contains its own build path. Require the exact NuGet bytes.
+                check(hashlib.sha256(content).hexdigest() ==
+                      "339c3f53f0873b2385638fe15743e1a8e04123d5d93b063d8118c59cf16bbec8",
+                      "Expected Lib.Harmony 2.3.6 net472")
+            else:
+                check(not any(x in content for x in (b"/Users/", b"/private/tmp/", b"/home/", b"C:\\Users\\")), "Local path in " + name)
             info = ZipInfo(name, date_time=(2026, 12, 18, 0, 0, 0))
             info.create_system = 3
             info.external_attr = 0o100644 << 16

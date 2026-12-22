@@ -22,6 +22,15 @@
       "resources": [
         "GUI/Prefabs/MilitaryIntelPanel.xml"
       ]
+    },
+    {
+      "id": "RoyalAuthority",
+      "name": "王权与军令",
+      "category": "王国管理",
+      "summary": "授地候选优先、远程雇佣军转签、委任攻城与家族招兵规则",
+      "version": "0.1.0",
+      "status": "alpha",
+      "dependencies": []
     }
   ]
 }
