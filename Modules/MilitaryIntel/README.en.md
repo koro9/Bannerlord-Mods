@@ -17,6 +17,8 @@ To find lightly defended castles, open **城镇与城堡**. Use the controls bel
 
 ## Installation
 
+> **v0.1.0 launcher fix**　If the original ZIP shows missing characters or negative dependency versions, close the launcher, back up `Modules/MilitaryIntel/SubModule.xml` and replace it with the [corrected manifest](SubModule.xml). The launcher displays **Military Intelligence**. The in-game interface remains in Simplified Chinese.
+
 1. Exit the game. Copy the complete `Modules/MilitaryIntel` folder from the release ZIP into the game's `Modules` folder, including `GUI` and `bin`.
 2. Enable it after Native, SandBoxCore and Sandbox in the single-player launcher. No third-party prerequisites or Dynasty Branches required.
 3. Open the encyclopedia on a copy of a regular save. Check the original pages, search, return button and map controls after closing. If the tab is missing, check the game build and installation path.

@@ -17,6 +17,8 @@
 
 ## 安装
 
+> **v0.1.0 启动器修复**　如果原版 ZIP 安装后显示方框或负数依赖版本，请关闭启动器，备份 `Modules/MilitaryIntel/SubModule.xml`，再用[修正后的清单](SubModule.xml)替换它。启动器显示 **Military Intelligence**，游戏内保留中文。
+
 1. 退出游戏，解压发布包，将其中的 `Modules/MilitaryIntel` 整个文件夹复制到游戏的 `Modules` 下，保留 `GUI` 和 `bin` 两个子目录。
 2. 单人启动器中将本模组排在 Native、SandBoxCore、Sandbox 之后。无需宗族分封或其他第三方前置。
 3. 先用普通存档副本打开百科，检查原版页面、搜索、返回及关闭后的输入。若入口缺失，请检查游戏构建号和安装层级。

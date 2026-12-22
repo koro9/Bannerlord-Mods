@@ -16,6 +16,7 @@ $expected = @{
     }
     MilitaryIntel = @{
         Version = 'v0.1.0'
+        FixedManifest = '5dc38ea911318888b00ac8789e1b7603589dacf34da085bc3511a456da89597f'
         Files = @{
             'SubModule.xml' = '0589c0bf98350d0bff81dfba0a2272e0fed8e1516831f600f86c500028d25104'
             'bin/Win64_Shipping_Client/MilitaryIntel.dll' = 'd4a40f091596c9987476d4e603747505adb813af099d05c09378c923f9dac9d2'
@@ -71,6 +72,9 @@ function Test-ModuleFiles([string]$Modules, [string]$Id) {
         try {
             $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash
             if ($hash -eq $release.Files[$name]) { "[$Id] MATCH $name" }
+            elseif ($name -eq 'SubModule.xml' -and $hash -eq $release.FixedManifest) {
+                "[$Id] MATCH_LAUNCHER_FIX $name"
+            }
             else { "[$Id] DIFFERENT_FROM_REFERENCE $name" }
             if ($windowsHost -and $name.EndsWith('.dll')) {
                 $streams = @(Get-Item -LiteralPath $file -Stream '*' -ErrorAction Stop)

@@ -19,16 +19,19 @@ class CatalogTests(unittest.TestCase):
             shutil.copyfile(ROOT / name, self.root / name)
         shutil.copytree(ROOT / "Modules", self.root / "Modules", ignore=shutil.ignore_patterns("bin", "obj"))
 
-    def test_dynasty_launcher_manifest(self):
-        mod = catalog(self.root)["DynastyBranches"]
-        xml = ET.parse(mod["path"] / "SubModule.xml")
-        # The Windows launcher font cannot display the Chinese title.
-        self.assertEqual(xml.find("Name").get("value"), "Dynasty Branches")
-        deps = xml.findall("./DependedModules/DependedModule")
-        self.assertCountEqual([d.get("Id") for d in deps], ["Native", "SandBoxCore", "Sandbox"])
-        for dep in deps:
-            self.assertEqual(dep.get("DependentVersion"), "v" + mod["patch"])
-            self.assertEqual(dep.get("Optional"), "false")
+    def test_launcher_manifests(self):
+        mods = catalog(self.root)
+        for key, title in (("DynastyBranches", "Dynasty Branches"), ("MilitaryIntel", "Military Intelligence")):
+            with self.subTest(module=key):
+                mod = mods[key]
+                xml = ET.parse(mod["path"] / "SubModule.xml")
+                # The Windows launcher font cannot display the Chinese title.
+                self.assertEqual(xml.find("Name").get("value"), title)
+                deps = xml.findall("./DependedModules/DependedModule")
+                self.assertCountEqual([d.get("Id") for d in deps], ["Native", "SandBoxCore", "Sandbox"])
+                for dep in deps:
+                    self.assertEqual(dep.get("DependentVersion"), "v" + mod["patch"])
+                    self.assertEqual(dep.get("Optional"), "false")
 
     def test_release_channel_and_game_patch_in_catalog(self):
         mod = catalog(self.root)["DynastyBranches"]

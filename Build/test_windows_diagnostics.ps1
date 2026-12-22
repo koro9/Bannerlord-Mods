@@ -36,6 +36,9 @@ Assert-Report $report '0x80131515'
 Assert-Report $report 'MissingMethodException'
 if ($report -match 'not-for-report' -or ([regex]::Matches($report, '\] MATCH ')).Count -ne 5) { throw $report }
 $ml = Join-Path $install 'Modules/MilitaryIntel'
+$fixedManifest = [IO.File]::ReadAllText((Join-Path $PSScriptRoot '../Modules/MilitaryIntel/SubModule.xml')).Replace("`r`n", "`n")
+[IO.File]::WriteAllText((Join-Path $ml 'SubModule.xml'), $fixedManifest, [Text.UTF8Encoding]::new($false))
+Assert-Report (Get-Report) 'MATCH_LAUNCHER_FIX SubModule.xml'
 Move-Item -LiteralPath (Join-Path $ml 'GUI/Prefabs/MilitaryIntelPanel.xml') -Destination $testRoot
 # Use a dummy fixture for the alternate data stream test, never mark a real DLL.
 $dll = Join-Path $ml 'bin/Win64_Shipping_Client/MilitaryIntel.dll'
