@@ -2,6 +2,8 @@
 
 [简体中文](README.md) · koro · v0.1.0 alpha · Windows Steam single player v1.5.7.125802
 
+**Initial playtest passed.** With Dynasty Branches and Military Intelligence enabled alongside Royal Authority, the game started and an existing save loaded into the campaign map.
+
 ## Features
 
 Press **Left Ctrl + F9** on an idle campaign map. Menus are in Simplified Chinese. Optional rules start disabled and are saved per campaign.
@@ -17,4 +19,4 @@ Close the game and copy the complete test build folder under `Modules/RoyalAutho
 
 ## Important notes
 
-Live play, save reload and removal are unverified. Test on a separate save. Contracts and influence changes persist even after removal. Orders expire in 14 game days and stop on siege, peace, loss of command or disbandment. Recall hands control to the game without a refund. Low supplies can delay movement and a high minimum tier can prevent replenishment.
+Individual features, reloading a save made with the mod, long campaigns and removal still need testing. Test on a separate save. Contracts and influence changes persist even after removal. Orders expire in 14 game days and stop on siege, peace, loss of command or disbandment. Recall hands control to the game without a refund. Low supplies can delay movement and a high minimum tier can prevent replenishment.

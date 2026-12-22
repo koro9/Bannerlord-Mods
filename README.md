@@ -19,7 +19,7 @@ Dynasty Branches is now available on the [Steam Workshop](https://steamcommunity
 | --- | --- | --- | --- | --- | --- |
 | [宗族分封](Modules/DynastyBranches/README.md) · [English](Modules/DynastyBranches/README.en.md) | 分封亲属或同伴，自定义名称和旗帜，查看家族介绍与联姻资格 | v0.3.1<br>正式版 | v1.5.7 | 旧档载入通过 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534)<br>[下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/DynastyBranches-v0.3.1-bl1.5.7/DynastyBranches-v0.3.1-BL1.5.7.zip) |
 | [军事情报](Modules/MilitaryIntel/README.md) · [English](Modules/MilitaryIntel/README.en.md) | 在百科中查阅各国兵力、军团、城镇城堡数据及人物位置 | v0.1.0<br>测试版 | v1.5.7 | 待实测 | [下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/MilitaryIntel-v0.1.0-bl1.5.7/MilitaryIntel-v0.1.0-BL1.5.7.zip) |
-| [王权与军令](Modules/RoyalAuthority/README.md) · [English](Modules/RoyalAuthority/README.en.md) | 授地候选优先、远程雇佣军转签、委任攻城与家族招兵规则 | v0.1.0<br>预览版 | v1.5.7 | 待实测 | 待发布 |
+| [王权与军令](Modules/RoyalAuthority/README.md) · [English](Modules/RoyalAuthority/README.en.md) | 授地候选优先、远程雇佣军转签、委任攻城与家族招兵规则 | v0.1.0<br>预览版 | v1.5.7 | 旧档载入通过 | 待发布 |
 <!-- mods:end -->
 
 **分封前请先复制存档。** 宗族分封 v0.3.1 已在 Windows Steam 版实测启动、读档进入大地图和亲属分封。分封后另存重载、长期运行及安全卸载仍待验证。
