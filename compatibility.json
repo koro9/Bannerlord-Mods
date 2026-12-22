@@ -29,11 +29,12 @@
       "platform": "Win64_Shipping_Client",
       "save": {
         "grade": "unverified",
-        "existingSave": "pending_test",
+        "existingSave": "load_passed",
         "safeUninstall": "pending_test",
         "newGameRequired": false
       },
-      "runtime": "pending_test",
+      "runtime": "startup_and_map_passed",
+      "testedVersion": "0.3.0",
       "previousTest": {
         "version": "0.1.0",
         "runtime": "startup_and_map_passed",

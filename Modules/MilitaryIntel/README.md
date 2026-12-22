@@ -1,5 +1,7 @@
 # 军事情报 · Military Intelligence
 
+**独立旧版。** [王权与军令](../RoyalAuthority/README.md) 从 v0.3.0 起已内置军事情报。使用合并版时请在启动器中停用 Military Intelligence。
+
 [English](README.en.md) · 测试版 v0.1.0 · 《骑马与砍杀 II：霸主》Windows 单人正式版 v1.5.7.125802
 
 ## 功能介绍

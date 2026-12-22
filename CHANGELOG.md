@@ -1,5 +1,10 @@
 # 项目更新记录
 
+## 王权与军令 v0.3.0 · 霸主 v1.5.7.125802 · 合并预览版
+
+- [王权与军令](Modules/RoyalAuthority/README.md) 已内置军事情报，支持在情报详情中签约、调度军团和资助城市叛乱。升级时请停用独立的 Military Intelligence。
+- Windows Steam 版实测已通过启动和旧档载入，成功进入大地图。城市策反、另存重载、长期运行及卸载仍待验证。
+
 ## 宗族分封 v0.3.1 · 霸主 v1.5.7.125802 · 正式版
 
 - 已正式上线 [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534)，保留 GitHub ZIP 下载。订阅版和手动安装版请二选一。

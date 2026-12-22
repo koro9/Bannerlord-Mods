@@ -48,6 +48,26 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("[下载 ZIP]", row)
         self.assertNotIn("steamcommunity.com", table({"MilitaryIntel": mods["MilitaryIntel"]}))
 
+    def test_merged_module_keeps_legacy_build_out_of_current_table(self):
+        mods = catalog(self.root)
+        mods["RoyalAuthority"]["release"] = None
+        rows = table(mods)
+        self.assertNotIn("Modules/MilitaryIntel/", rows)
+        self.assertIn("Modules/RoyalAuthority/README.md", rows)
+        self.assertIn("Modules/RoyalAuthority/src", rows)
+        self.assertIn("[下载 ZIP]", table({"MilitaryIntel": mods["MilitaryIntel"]}))
+
+    def test_invalid_replacement_cannot_hide_a_module(self):
+        path = self.root / "mods.json"
+        db = json.loads(path.read_text(encoding="utf8"))
+        legacy = next(m for m in db["mods"] if m["id"] == "MilitaryIntel")
+        for replacement in ("Missing", "MilitaryIntel"):
+            with self.subTest(replacement=replacement):
+                legacy["supersededBy"] = replacement
+                path.write_text(json.dumps(db), encoding="utf8")
+                with self.assertRaisesRegex(ValueError, "invalid replacement"):
+                    catalog(self.root)
+
     def test_save_loading_does_not_imply_a_compatibility_grade(self):
         mod = catalog(self.root)["DynastyBranches"]
         mod["save"].update(grade="unverified", existingSave="load_passed")

@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · koro · v0.3.0 alpha · Windows Steam single player v1.5.7.125802
 
-**Integrated preview, awaiting in-game tests.** The earlier startup and save-loading checks apply to v0.1.0 only.
+**The v0.3.0 preview includes Military Intelligence and passed startup and save loading on Windows Steam.** An existing save reached the campaign map with Dynasty Branches enabled and standalone Military Intelligence disabled. Rebellions and reloading a new save still need testing. Back up your original save before upgrading.
 
 ## Features
 

@@ -1,5 +1,7 @@
 # Military Intelligence · 军事情报
 
+**Legacy standalone version.** [Royal Authority](../RoyalAuthority/README.en.md) includes Military Intelligence starting with v0.3.0. Disable the standalone module in the launcher when using the integrated version.
+
 [简体中文](README.md) · Beta v0.1.0 · Mount & Blade II Bannerlord v1.5.7.125802 · Windows single player, release branch
 
 ## Features

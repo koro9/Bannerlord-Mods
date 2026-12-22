@@ -49,6 +49,10 @@ def catalog(root=ROOT):
         check(re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", key), "Invalid mod ID")
         check(re.fullmatch(SEMVER, mod["version"]), f"{key}: invalid version")
         check(mod["status"] in ("alpha", "beta", "stable"), f"{key}: invalid status")
+        if "supersededBy" in mod:
+            replacement = mod["supersededBy"]
+            check(isinstance(replacement, str) and replacement in mods and "supersededBy" not in mods[replacement],
+                  f"{key}: invalid replacement")
         if "workshopId" in mod:
             check(re.fullmatch(r"[1-9][0-9]*", mod["workshopId"]), f"{key}: invalid Workshop ID")
         check(key not in mod["dependencies"] and set(mod["dependencies"]) <= set(mods), f"{key}: invalid dependencies")
@@ -102,13 +106,15 @@ def table(mods):
     rows = ["| 模组 | 功能 | 模组版本 | 游戏版本 | 旧档验证 | 获取方式 |",
             "| --- | --- | --- | --- | --- | --- |"]
     for m in mods.values():
+        if m.get("supersededBy") in mods:
+            continue
         links = []
         if m.get("workshopId"):
             links.append(f"[Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id={m['workshopId']})")
         if m["release"]:
             url = REPO + "/releases/download/" + m["release"]["tag"] + "/" + archive(m)
             links.append(f"[下载 ZIP]({url})")
-        download = "<br>".join(links) or "待发布"
+        download = "<br>".join(links) or f"[查看源码](Modules/{m['id']}/src)"
         grade = m["save"]["grade"]
         status = {"beta":"测试版", "alpha":"预览版", "stable":"正式版"}[m["status"]]
         save = "待实测" if grade == "unverified" else grade + " 级"

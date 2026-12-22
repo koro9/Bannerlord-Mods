@@ -12,15 +12,16 @@ Dynasty Branches is now available on the [Steam Workshop](https://steamcommunity
 
 ## 模组目录
 
-**王权与军令 v0.3.0 预览版已整合军事情报。** 在大地图按 **左 Ctrl + F9**，或按 **N** 打开百科，点击右侧「军事情报」。使用合并版时只勾选 Royal Authority，取消勾选独立的 Military Intelligence。宗族分封可按需保留。
+**《王权与军令》v0.3.0 预览版已整合军事情报。** 在大地图按 **左 Ctrl + F9**，或按 **N** 打开百科，点击右侧「军事情报」。升级时勾选 **Royal Authority**，取消勾选 **Military Intelligence**。[独立旧版说明](Modules/MilitaryIntel/README.md) 供旧档玩家查阅。
 
 <!-- mods:start -->
 | 模组 | 功能 | 模组版本 | 游戏版本 | 旧档验证 | 获取方式 |
 | --- | --- | --- | --- | --- | --- |
 | [宗族分封](Modules/DynastyBranches/README.md) · [English](Modules/DynastyBranches/README.en.md) | 分封亲属或同伴，自定义名称和旗帜，查看家族介绍与联姻资格 | v0.3.1<br>正式版 | v1.5.7 | 旧档载入通过 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534)<br>[下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/DynastyBranches-v0.3.1-bl1.5.7/DynastyBranches-v0.3.1-BL1.5.7.zip) |
-| [军事情报](Modules/MilitaryIntel/README.md) · [English](Modules/MilitaryIntel/README.en.md) | 独立旧版，王权与军令 v0.3.0 已内置全部情报功能 | v0.1.0<br>测试版 | v1.5.7 | 待实测 | [下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/MilitaryIntel-v0.1.0-bl1.5.7/MilitaryIntel-v0.1.0-BL1.5.7.zip) |
-| [王权与军令](Modules/RoyalAuthority/README.md) · [English](Modules/RoyalAuthority/README.en.md) | 军事情报、委任攻城、远程雇佣、城市策反、招兵与授地设置 | v0.3.0<br>预览版 | v1.5.7 | 待实测 | 待发布 |
+| [王权与军令](Modules/RoyalAuthority/README.md) · [English](Modules/RoyalAuthority/README.en.md) | 军事情报、委任攻城、远程雇佣、城市策反、招兵与授地设置 | v0.3.0<br>预览版 | v1.5.7 | 旧档载入通过 | [查看源码](Modules/RoyalAuthority/src) |
 <!-- mods:end -->
+
+**王权与军令** 已与宗族分封一起在 Windows Steam 版通过启动和旧档载入测试，成功进入大地图。城市策反、另存重载和安全卸载仍待验证。预览版尚未发布正式安装包，可查看[合并版源码](Modules/RoyalAuthority/src)和[自动构建记录](https://github.com/koro9/Bannerlord-Mods/actions/workflows/modules.yml)。
 
 **分封前请先复制存档。** 宗族分封 v0.3.1 已在 Windows Steam 版实测启动、读档进入大地图和亲属分封。分封后另存重载、长期运行及安全卸载仍待验证。
 
