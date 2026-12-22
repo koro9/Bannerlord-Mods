@@ -99,9 +99,9 @@ namespace MilitaryIntel
                     case Section.Kingdoms:
                         source = data.Balance().Select(r => new Record {
                             Title = $"{r.Kingdom.Name} · {r.Total:N0} 人 · {r.Armies.Length} 军团",
-                            Detail = $"{r.Kingdom.Name}\n总人数 {r.Total:N0}　军团 {r.Armies.Length}\n" +
-                                $"野战 {r.Field:N0}　含伤员 {r.Wounded:N0}\n领主部队 {r.Parties} 支\n" +
-                                $"驻军 {r.Garrison:N0}　民兵 {r.Militia:N0}\n游戏战力 {r.Kingdom.CurrentTotalStrength:N0}\n\n在军团动向中搜索国名可查各军团。"
+                            Detail = $"{r.Kingdom.Name}\n总人数 {r.Total:N0}  军团 {r.Armies.Length}\n" +
+                                $"野战 {r.Field:N0}  含伤员 {r.Wounded:N0}\n领主部队 {r.Parties} 支\n" +
+                                $"驻军 {r.Garrison:N0}  民兵 {r.Militia:N0}\n游戏战力 {r.Kingdom.CurrentTotalStrength:N0}\n\n在军团动向中搜索国名可查各军团。"
                         }).ToList();
                         break;
                     case Section.Armies:

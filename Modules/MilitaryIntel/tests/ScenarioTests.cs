@@ -161,6 +161,7 @@ namespace MilitaryIntel
             vm.ExecuteWanderers();
             vm.Search = "乙堡";
             Check(vm.Detail.Contains("酒客"), "wanderer location search");
+            Check(vm.Detail.Contains("酒客  流浪者"), "separate name and role with supported spaces");
             vm.ExecuteClose();
             Check(!modal && vm.TabVisible && vm.Line0 == "", "release input and results");
             lead.MemberRoster.TotalManCount++;
@@ -169,6 +170,11 @@ namespace MilitaryIntel
 
             var xml = XDocument.Load(System.IO.Path.Combine(AppContext.BaseDirectory, "../../../../GUI/Prefabs/MilitaryIntelPanel.xml"));
             var overlay = xml.Root.Element("Window").Element("Widget");
+            var labels = overlay.Descendants().Where(w => w.Name == "TextWidget" || w.Name == "EditableTextWidget");
+            Check(labels.Any() && labels.All(w => (string)w.Attribute("Brush") == "RundownTooltip.MoreInfo.Text"),
+                "use native shadow-free text on every label and search input");
+            Check(overlay.Descendants("ButtonWidget").All(w => w.Attribute("Brush.Color") != null),
+                "apply button backgrounds to the rendered brush");
             Check((string)overlay.Attribute("DoNotAcceptEvents") == "true" &&
                 (string)overlay.Attribute("DoNotPassEventsToChildren") != "true", "overlay passes through clicks outside the tab");
             var tab = overlay.Descendants("Widget").Single(w => (string)w.Attribute("IsVisible") == "@TabVisible");

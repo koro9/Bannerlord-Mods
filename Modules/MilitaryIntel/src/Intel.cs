@@ -143,7 +143,7 @@ namespace MilitaryIntel
             return new Record {
                 Title = $"{h.Name} · {place.Label}",
                 Tags = $"{clan} {faction} {role} {party}",
-                Detail = $"{h.Name}　{role}\n{faction} · {clan}\n" +
+                Detail = $"{h.Name}  {role}\n{faction} · {clan}\n" +
                     (party == null ? "" : (h.IsPrisoner ? "拘押方：" : "所在部队：") + party + "\n") + place.Label,
                 Location = place
             };
@@ -165,9 +165,9 @@ namespace MilitaryIntel
             return new Record {
                 Title = $"{s.Name} · {Metrics[metric]} {values[metric]:0.#} · {Faction(s)}",
                 Tags = $"{owner} {Kind(s)} {siege}", Sort = values[metric], Location = place,
-                Detail = $"{s.Name}　{Kind(s)} · {siege}{Faction(s)}\n领主家族：{owner}\n" +
-                    $"忠诚度 {town.Loyalty:0.0}　治安 {town.Security:0.0}\n驻军 {soldiers}　民兵 {militia}　合计 {soldiers + militia}\n" +
-                    $"繁荣度 {town.Prosperity:0.0}　粮食 {town.FoodStocks:0.0} / {town.FoodStocksUpperLimit()}\n" +
+                Detail = $"{s.Name}  {Kind(s)} · {siege}{Faction(s)}\n领主家族：{owner}\n" +
+                    $"忠诚度 {town.Loyalty:0.0}  治安 {town.Security:0.0}\n驻军 {soldiers}  民兵 {militia}  合计 {soldiers + militia}\n" +
+                    $"繁荣度 {town.Prosperity:0.0}  粮食 {town.FoodStocks:0.0} / {town.FoodStocksUpperLimit()}\n" +
                     $"每日粮食变化 {town.FoodChange:+0.0;-0.0;0.0}"
             };
         }
@@ -182,8 +182,8 @@ namespace MilitaryIntel
             return new Record {
                 Title = $"{leader} · {army.TotalManCount} 人 · {place.Label}",
                 Tags = $"{faction} {army.Name}", Sort = army.TotalManCount, Location = place,
-                Detail = $"{army.Name}　{faction}\n统帅：{leader}\n军团人数 {army.TotalManCount}　已集结 {together}\n" +
-                    $"编入部队 {parties.Count}　凝聚力 {army.Cohesion:0.0}\n统帅位置：{place.Label}"
+                Detail = $"{army.Name}  {faction}\n统帅：{leader}\n军团人数 {army.TotalManCount}  已集结 {together}\n" +
+                    $"编入部队 {parties.Count}  凝聚力 {army.Cohesion:0.0}\n统帅位置：{place.Label}"
             };
         }
     }
