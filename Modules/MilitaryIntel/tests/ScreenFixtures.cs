@@ -28,7 +28,8 @@ namespace TaleWorlds.Core
 }
 namespace TaleWorlds.Library
 {
-    public enum InputUsageMask { All }
+    [System.Flags]
+    public enum InputUsageMask { Invalid = 0, MouseButtons = 1, All = 7 }
     public class InformationMessage { public InformationMessage(string message) { } }
     public static class InformationManager
     {
@@ -65,9 +66,9 @@ namespace TaleWorlds.Engine.GauntletUI
     public class GauntletMovieIdentifier { }
     public class Restrictions
     {
-        public bool Blocked;
-        public void SetInputRestrictions(bool mouse, InputUsageMask mask) => Blocked = true;
-        public void ResetInputRestrictions() => Blocked = false;
+        public InputUsageMask Mask;
+        public void SetInputRestrictions(bool mouse, InputUsageMask mask) => Mask = mask;
+        public void ResetInputRestrictions() => Mask = InputUsageMask.Invalid;
     }
     public class GauntletLayer
     {
@@ -76,6 +77,10 @@ namespace TaleWorlds.Engine.GauntletUI
         public Restrictions InputRestrictions = new();
         public MilitaryIntel.LedgerVM Ledger;
         public GauntletLayer(string name, int order) { }
+        public void Click(System.Action command)
+        {
+            if ((InputRestrictions.Mask & InputUsageMask.MouseButtons) != 0) command();
+        }
         public GauntletMovieIdentifier LoadMovie(string name, MilitaryIntel.LedgerVM vm)
         {
             Ledger = vm;

@@ -1,5 +1,6 @@
 using SandBox.View.Map;
 using TaleWorlds.Engine.GauntletUI;
+using TaleWorlds.Library;
 using TaleWorlds.ScreenSystem;
 using System;
 using System.Linq;
@@ -34,21 +35,24 @@ namespace MilitaryIntel
             entry.Tick();
             entry.Tick();
             var tab = map.Layer;
-            Check(map.Adds == 1 && !tab.InputRestrictions.Blocked && ScreenManager.Focus == null, "single nonmodal tab");
-            tab.Ledger.ExecuteOpen();
-            Check(ScreenManager.Focus == tab && tab.InputRestrictions.Blocked, "reading captures input");
-            tab.Ledger.ExecuteClose();
-            Check(ScreenManager.Focus == null && !tab.InputRestrictions.Blocked && map.HasLayer(tab), "return to encyclopedia");
-            tab.Ledger.ExecuteOpen();
+            Check(map.Adds == 1 && tab.Ledger.TabVisible && ScreenManager.Focus == null, "single nonmodal tab");
+            tab.Click(tab.Ledger.ExecuteOpen);
+            Check(tab.Ledger.Reading && ScreenManager.Focus == tab && tab.InputRestrictions.Mask == InputUsageMask.All, "click opens reader and captures input");
+            tab.Click(tab.Ledger.ExecuteClose);
+            Check(tab.Ledger.TabVisible && ScreenManager.Focus == null && map.HasLayer(tab) &&
+                tab.InputRestrictions.Mask == InputUsageMask.MouseButtons, "return to clickable tab without keyboard capture");
+            tab.Click(tab.Ledger.ExecuteOpen);
+            Check(tab.Ledger.Reading && ScreenManager.Focus == tab, "second click reopens reader");
             map.EncyclopediaScreenManager.IsEncyclopediaOpen = false;
             entry.Tick();
-            Check(map.Layer == null && tab.Released && ScreenManager.Focus == null && !tab.InputRestrictions.Blocked, "close while reading");
+            Check(map.Layer == null && tab.Released && ScreenManager.Focus == null && tab.InputRestrictions.Mask == InputUsageMask.Invalid, "close while reading");
             map.EncyclopediaScreenManager.IsEncyclopediaOpen = true;
             entry.Tick();
-            Check(map.Layer != tab && map.Layer.Ledger.TabVisible, "reopen clean");
+            var reopened = map.Layer;
+            Check(reopened != tab && reopened.Ledger.TabVisible && reopened.InputRestrictions.Mask == InputUsageMask.MouseButtons, "reopen clean");
             Campaign.Current = new Campaign();
             entry.Tick();
-            Check(map.Adds == 3, "loaded another campaign");
+            Check(map.Adds == 3 && reopened.InputRestrictions.Mask == InputUsageMask.Invalid, "loaded another campaign and released previous tab");
             ScreenManager.TopScreen = null;
             entry.Tick();
             Check(map.Layer == null, "leave campaign screen");
@@ -164,6 +168,15 @@ namespace MilitaryIntel
             Check(vm.Detail.Contains("159"), "fresh data after reopening");
 
             var xml = XDocument.Load(System.IO.Path.Combine(AppContext.BaseDirectory, "../../../../GUI/Prefabs/MilitaryIntelPanel.xml"));
+            var overlay = xml.Root.Element("Window").Element("Widget");
+            Check((string)overlay.Attribute("DoNotAcceptEvents") == "true" &&
+                (string)overlay.Attribute("DoNotPassEventsToChildren") != "true", "overlay passes through clicks outside the tab");
+            var tab = overlay.Descendants("Widget").Single(w => (string)w.Attribute("IsVisible") == "@TabVisible");
+            var open = tab.Descendants("ButtonWidget").Single();
+            Check((string)open.Attribute("Command.Click") == nameof(LedgerVM.ExecuteOpen) &&
+                (string)open.Attribute("DoNotAcceptEvents") != "true" &&
+                open.Descendants("TextWidget").All(t => (string)t.Attribute("DoNotAcceptEvents") == "true"),
+                "clicking the tab label reaches the open command");
             foreach (var attr in xml.Descendants().Attributes())
             {
                 if (attr.Name == "Command.Click")

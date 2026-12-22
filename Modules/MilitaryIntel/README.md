@@ -17,6 +17,8 @@
 
 ## 安装
 
+> **百科入口点击修复**　原版 v0.1.0 ZIP 中的「军事情报」可能显示却无法点击。修复已提交到主分支，需要更新 `MilitaryIntel.dll`。仅替换启动器清单无法解决点击问题。
+
 > **v0.1.0 启动器修复**　如果原版 ZIP 安装后显示方框或负数依赖版本，请关闭启动器，备份 `Modules/MilitaryIntel/SubModule.xml`，再用[修正后的清单](SubModule.xml)替换它。启动器显示 **Military Intelligence**，游戏内保留中文。
 
 1. 退出游戏，解压发布包，将其中的 `Modules/MilitaryIntel` 整个文件夹复制到游戏的 `Modules` 下，保留 `GUI` 和 `bin` 两个子目录。

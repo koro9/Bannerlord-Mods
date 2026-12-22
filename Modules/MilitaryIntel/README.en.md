@@ -17,6 +17,8 @@ To find lightly defended castles, open **城镇与城堡**. Use the controls bel
 
 ## Installation
 
+> **Encyclopedia tab fix**　In the original v0.1.0 ZIP, the tab may appear without responding to clicks. The fix on the main branch requires an updated `MilitaryIntel.dll`. Replacing the launcher manifest alone will leave the tab unresponsive.
+
 > **v0.1.0 launcher fix**　If the original ZIP shows missing characters or negative dependency versions, close the launcher, back up `Modules/MilitaryIntel/SubModule.xml` and replace it with the [corrected manifest](SubModule.xml). The launcher displays **Military Intelligence**. The in-game interface remains in Simplified Chinese.
 
 1. Exit the game. Copy the complete `Modules/MilitaryIntel` folder from the release ZIP into the game's `Modules` folder, including `GUI` and `bin`.

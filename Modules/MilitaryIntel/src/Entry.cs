@@ -44,6 +44,7 @@ namespace MilitaryIntel
                 ledger = new LedgerVM(SetModal);
                 movie = layer.LoadMovie("MilitaryIntelPanel", ledger);
                 if (movie == null) throw new InvalidOperationException("MilitaryIntelPanel");
+                EnableTabInput();
                 host.AddLayer(layer);
             }
             catch (Exception ex)
@@ -52,6 +53,12 @@ namespace MilitaryIntel
                 Detach();
                 InformationManager.DisplayMessage(new InformationMessage("军事情报加载失败 · " + ex.Message));
             }
+        }
+
+        private void EnableTabInput()
+        {
+            // A reset layer renders but receives no clicks, even when the tab is hit.
+            layer.InputRestrictions.SetInputRestrictions(true, InputUsageMask.MouseButtons);
         }
 
         private void SetModal(bool active)
@@ -65,7 +72,7 @@ namespace MilitaryIntel
             }
             else
             {
-                layer.InputRestrictions.ResetInputRestrictions();
+                EnableTabInput();
                 ScreenManager.TryLoseFocus(layer);
             }
         }
@@ -78,7 +85,12 @@ namespace MilitaryIntel
             {
                 if (!old.IsFinalized)
                 {
-                    if (old.IsFocusLayer) SetModal(false);
+                    old.InputRestrictions.ResetInputRestrictions();
+                    if (old.IsFocusLayer)
+                    {
+                        old.IsFocusLayer = false;
+                        ScreenManager.TryLoseFocus(old);
+                    }
                     if (movie != null) old.ReleaseMovie(movie);
                 }
             }
