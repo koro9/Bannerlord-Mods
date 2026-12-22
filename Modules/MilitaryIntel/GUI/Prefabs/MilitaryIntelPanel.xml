@@ -1,162 +1,237 @@
 <Prefab>
   <Window>
-    <!-- Native Tooltip.xml supplies plain text with zero shadow, outline, glow and blur. -->
+    <!-- Native Tooltip.xml provides text with zero shadow, outline, glow and blur. -->
     <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" DoNotAcceptEvents="true">
       <Children>
-        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="70" SuggestedHeight="202" Sprite="BlankWhiteSquare_9" Color="#C6A365FF" HorizontalAlignment="Right" VerticalAlignment="Center" IsVisible="@TabVisible">
+        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="70" SuggestedHeight="220" HorizontalAlignment="Right" VerticalAlignment="Center" IsVisible="@TabVisible">
           <Children>
-            <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="66" SuggestedHeight="198" MarginLeft="2" MarginTop="2" Sprite="BlankWhiteSquare_9" Brush.Color="#213639FF" Command.Click="ExecuteOpen">
+            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="70" SuggestedHeight="220" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#271C13FA" />
+            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="70" SuggestedHeight="220" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
+            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="3" SuggestedHeight="190" MarginLeft="4" MarginTop="15" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#C9934EFF" />
+            <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="70" SuggestedHeight="220" Brush="Encyclopedia.ListButton" Command.Click="ExecuteOpen">
               <Children>
-                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="46" SuggestedHeight="198" MarginLeft="10" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="27" Brush.FontColor="#FFF2D2FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="军&#10;事&#10;情&#10;报" DoNotAcceptEvents="true" />
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="50" SuggestedHeight="220" MarginLeft="10" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="27" Brush.FontColor="#F1C57DFF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="军&#10;事&#10;情&#10;报" DoNotAcceptEvents="true" />
               </Children>
             </ButtonWidget>
           </Children>
         </Widget>
-        <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#0F191CEB" IsVisible="@Reading">
+        <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#090706DA" IsVisible="@Reading">
           <Children>
-            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1480" SuggestedHeight="850" Sprite="BlankWhiteSquare_9" Color="#B5955DFF" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <BrushWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1500" SuggestedHeight="960" HorizontalAlignment="Center" VerticalAlignment="Center" Brush="Encyclopedia.Frame">
               <Children>
-                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1474" SuggestedHeight="844" MarginLeft="3" MarginTop="3" Sprite="BlankWhiteSquare_9" Color="#182B30FF">
+                <!-- Title, return action and search -->
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1472" SuggestedHeight="932" MarginLeft="14" MarginTop="14" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#140F0B54" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="576" SuggestedHeight="150" MarginLeft="462" Sprite="StdAssets\tabbar_popup" DoNotAcceptEvents="true" PositionYOffset="-17" />
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="430" SuggestedHeight="78" MarginLeft="535" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="41" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="军事情报" DoNotAcceptEvents="true" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="166" SuggestedHeight="52" MarginLeft="50" MarginTop="28">
                   <Children>
-                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1440" SuggestedHeight="810" MarginLeft="17" MarginTop="17" Sprite="BlankWhiteSquare_9" Color="#B5955DFF" DoNotAcceptEvents="true" />
-                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1438" SuggestedHeight="808" MarginLeft="18" MarginTop="18" Sprite="BlankWhiteSquare_9" Color="#203337FF">
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="166" SuggestedHeight="52" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#231A13DF" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="166" SuggestedHeight="52" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
+                    <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="166" SuggestedHeight="52" Brush="Encyclopedia.ListButton" Command.Click="ExecuteClose">
                       <Children>
-                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="256" SuggestedHeight="67" MarginLeft="34" MarginTop="14" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="39" Brush.FontColor="#ECD9AFFF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="军事情报" DoNotAcceptEvents="true" />
-                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="320" SuggestedHeight="66" MarginLeft="312" MarginTop="15" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="31" Brush.FontColor="#ECD9AFFF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="@Heading" DoNotAcceptEvents="true" />
-                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="512" SuggestedHeight="66" MarginLeft="659" MarginTop="16" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="21" Brush.FontColor="#D1DBD2FF" Brush.TextHorizontalAlignment="Right" Brush.TextVerticalAlignment="Center" Text="查询范围  ·  当前战役" DoNotAcceptEvents="true" />
-                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="196" SuggestedHeight="58" MarginLeft="1212" MarginTop="17" Sprite="BlankWhiteSquare_9" Brush.Color="#674428FF" Command.Click="ExecuteClose">
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="152" SuggestedHeight="52" MarginLeft="7" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="24" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="返回百科" DoNotAcceptEvents="true" />
+                      </Children>
+                    </ButtonWidget>
+                  </Children>
+                </Widget>
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="343" SuggestedHeight="52" MarginLeft="1006" MarginTop="28" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#150F0CE0" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="343" SuggestedHeight="52" MarginLeft="1006" MarginTop="28" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="25" SuggestedHeight="24" MarginLeft="1023" MarginTop="42" Sprite="Encyclopedia\icon_search" DoNotAcceptEvents="true" />
+                <EditableTextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="277" SuggestedHeight="50" MarginLeft="1062" MarginTop="29" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="21" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="*Search" MaxLength="48" DefaultSearchText="搜索名称、家族或地点" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="90" SuggestedHeight="52" MarginLeft="1360" MarginTop="28">
+                  <Children>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="90" SuggestedHeight="52" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#231A13DF" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="90" SuggestedHeight="52" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
+                    <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="90" SuggestedHeight="52" Brush="Encyclopedia.ListButton" Command.Click="ExecuteClear">
+                      <Children>
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="76" SuggestedHeight="52" MarginLeft="7" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="21" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="清除" DoNotAcceptEvents="true" />
+                      </Children>
+                    </ButtonWidget>
+                  </Children>
+                </Widget>
+                <!-- Category artwork uses the encyclopedia resources already loaded on the map. -->
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="268" SuggestedHeight="122" MarginLeft="52" MarginTop="104">
+                  <Children>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="268" SuggestedHeight="122" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#21170FFF" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="264" SuggestedHeight="118" MarginLeft="2" MarginTop="2" Sprite="Encyclopedia\kingdom" DoNotAcceptEvents="true" ClipContents="true" ImageFit.Type="Cover" ImageFit.HorizontalAlignment="Center" ImageFit.VerticalAlignment="Center" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="264" SuggestedHeight="118" MarginLeft="2" MarginTop="2" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#110E093D" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="264" SuggestedHeight="53" MarginLeft="2" MarginTop="67" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#100B08D9" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="264" SuggestedHeight="53" MarginLeft="2" MarginTop="67" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowKingdoms" Color="#74491BF5" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="268" SuggestedHeight="122" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
+                    <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="268" SuggestedHeight="122" Brush="Encyclopedia.ListButton" Command.Click="ExecuteKingdoms">
+                      <Children>
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="252" SuggestedHeight="50" MarginLeft="8" MarginTop="67" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="25" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="王国兵力" DoNotAcceptEvents="true" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="256" SuggestedHeight="4" MarginLeft="6" MarginTop="116" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowKingdoms" Color="#FFCE76FF" />
+                      </Children>
+                    </ButtonWidget>
+                  </Children>
+                </Widget>
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="268" SuggestedHeight="122" MarginLeft="334" MarginTop="104">
+                  <Children>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="268" SuggestedHeight="122" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#21170FFF" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="264" SuggestedHeight="118" MarginLeft="2" MarginTop="2" Sprite="Encyclopedia\units" DoNotAcceptEvents="true" ClipContents="true" ImageFit.Type="Cover" ImageFit.HorizontalAlignment="Center" ImageFit.VerticalAlignment="Center" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="264" SuggestedHeight="118" MarginLeft="2" MarginTop="2" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#110E093D" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="264" SuggestedHeight="53" MarginLeft="2" MarginTop="67" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#100B08D9" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="264" SuggestedHeight="53" MarginLeft="2" MarginTop="67" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowArmies" Color="#74491BF5" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="268" SuggestedHeight="122" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
+                    <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="268" SuggestedHeight="122" Brush="Encyclopedia.ListButton" Command.Click="ExecuteArmies">
+                      <Children>
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="252" SuggestedHeight="50" MarginLeft="8" MarginTop="67" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="25" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="军团动向" DoNotAcceptEvents="true" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="256" SuggestedHeight="4" MarginLeft="6" MarginTop="116" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowArmies" Color="#FFCE76FF" />
+                      </Children>
+                    </ButtonWidget>
+                  </Children>
+                </Widget>
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="268" SuggestedHeight="122" MarginLeft="616" MarginTop="104">
+                  <Children>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="268" SuggestedHeight="122" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#21170FFF" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="264" SuggestedHeight="118" MarginLeft="2" MarginTop="2" Sprite="Encyclopedia\settlements" DoNotAcceptEvents="true" ClipContents="true" ImageFit.Type="Cover" ImageFit.HorizontalAlignment="Center" ImageFit.VerticalAlignment="Center" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="264" SuggestedHeight="118" MarginLeft="2" MarginTop="2" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#110E093D" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="264" SuggestedHeight="53" MarginLeft="2" MarginTop="67" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#100B08D9" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="264" SuggestedHeight="53" MarginLeft="2" MarginTop="67" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowMetrics" Color="#74491BF5" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="268" SuggestedHeight="122" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
+                    <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="268" SuggestedHeight="122" Brush="Encyclopedia.ListButton" Command.Click="ExecuteForts">
+                      <Children>
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="252" SuggestedHeight="50" MarginLeft="8" MarginTop="67" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="25" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="城镇与城堡" DoNotAcceptEvents="true" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="256" SuggestedHeight="4" MarginLeft="6" MarginTop="116" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowMetrics" Color="#FFCE76FF" />
+                      </Children>
+                    </ButtonWidget>
+                  </Children>
+                </Widget>
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="268" SuggestedHeight="122" MarginLeft="898" MarginTop="104">
+                  <Children>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="268" SuggestedHeight="122" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#21170FFF" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="264" SuggestedHeight="118" MarginLeft="2" MarginTop="2" Sprite="Encyclopedia\clan" DoNotAcceptEvents="true" ClipContents="true" ImageFit.Type="Cover" ImageFit.HorizontalAlignment="Center" ImageFit.VerticalAlignment="Center" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="264" SuggestedHeight="118" MarginLeft="2" MarginTop="2" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#110E093D" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="264" SuggestedHeight="53" MarginLeft="2" MarginTop="67" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#100B08D9" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="264" SuggestedHeight="53" MarginLeft="2" MarginTop="67" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowLords" Color="#74491BF5" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="268" SuggestedHeight="122" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
+                    <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="268" SuggestedHeight="122" Brush="Encyclopedia.ListButton" Command.Click="ExecuteLords">
+                      <Children>
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="252" SuggestedHeight="50" MarginLeft="8" MarginTop="67" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="25" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="贵族" DoNotAcceptEvents="true" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="256" SuggestedHeight="4" MarginLeft="6" MarginTop="116" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowLords" Color="#FFCE76FF" />
+                      </Children>
+                    </ButtonWidget>
+                  </Children>
+                </Widget>
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="268" SuggestedHeight="122" MarginLeft="1180" MarginTop="104">
+                  <Children>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="268" SuggestedHeight="122" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#21170FFF" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="264" SuggestedHeight="118" MarginLeft="2" MarginTop="2" Sprite="Encyclopedia\hero" DoNotAcceptEvents="true" ClipContents="true" ImageFit.Type="Cover" ImageFit.HorizontalAlignment="Center" ImageFit.VerticalAlignment="Center" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="264" SuggestedHeight="118" MarginLeft="2" MarginTop="2" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#110E093D" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="264" SuggestedHeight="53" MarginLeft="2" MarginTop="67" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#100B08D9" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="264" SuggestedHeight="53" MarginLeft="2" MarginTop="67" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowWanderers" Color="#74491BF5" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="268" SuggestedHeight="122" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
+                    <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="268" SuggestedHeight="122" Brush="Encyclopedia.ListButton" Command.Click="ExecuteWanderers">
+                      <Children>
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="252" SuggestedHeight="50" MarginLeft="8" MarginTop="67" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="25" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="流浪者与同伴" DoNotAcceptEvents="true" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="256" SuggestedHeight="4" MarginLeft="6" MarginTop="116" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowWanderers" Color="#FFCE76FF" />
+                      </Children>
+                    </ButtonWidget>
+                  </Children>
+                </Widget>
+                <!-- Results and pagination -->
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="826" SuggestedHeight="594" MarginLeft="51" MarginTop="248" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#100D0B83" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="826" SuggestedHeight="52" MarginLeft="51" MarginTop="248" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#6546267C" />
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="372" SuggestedHeight="52" MarginLeft="77" MarginTop="248" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#F1C57DFF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="@LeftHeader" DoNotAcceptEvents="true" />
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="382" SuggestedHeight="52" MarginLeft="468" MarginTop="248" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#F1C57DFF" Brush.TextHorizontalAlignment="Right" Brush.TextVerticalAlignment="Center" Text="@RightHeader" DoNotAcceptEvents="true" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="826" SuggestedHeight="2" MarginLeft="51" MarginTop="299" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#CB9D61BF" />
+                <ListPanel WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="826" SuggestedHeight="540" MarginLeft="51" MarginTop="302" DataSource="{Entries}" StackLayout.LayoutMethod="VerticalTopToBottom">
+                  <ItemTemplate>
+                    <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="826" SuggestedHeight="60" Brush="Encyclopedia.ListButton" Command.Click="ExecutePick">
+                      <Children>
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="826" SuggestedHeight="59" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@Highlighted" Color="#95672D69" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="5" SuggestedHeight="51" MarginTop="4" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@Highlighted" Color="#FFCC71FF" />
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="362" SuggestedHeight="59" MarginLeft="26" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="@Title" DoNotAcceptEvents="true" />
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="395" SuggestedHeight="59" MarginLeft="404" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#E3D5BBFF" Brush.TextHorizontalAlignment="Right" Brush.TextVerticalAlignment="Center" Text="@Summary" DoNotAcceptEvents="true" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="800" SuggestedHeight="1" MarginLeft="13" MarginTop="59" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#BF98675B" />
+                      </Children>
+                    </ButtonWidget>
+                  </ItemTemplate>
+                </ListPanel>
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="675" SuggestedHeight="76" MarginLeft="126" MarginTop="475" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="24" Brush.FontColor="#CEBDA1FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="没有匹配的情报，试试其他名称" DoNotAcceptEvents="true" IsVisible="@Empty" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="144" SuggestedHeight="52" MarginLeft="51" MarginTop="862" IsVisible="@HasPrevious">
+                  <Children>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="144" SuggestedHeight="52" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#231A13DF" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="144" SuggestedHeight="52" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
+                    <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="144" SuggestedHeight="52" Brush="Encyclopedia.ListButton" Command.Click="ExecutePrevious">
+                      <Children>
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="130" SuggestedHeight="52" MarginLeft="7" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="上一页" DoNotAcceptEvents="true" />
+                      </Children>
+                    </ButtonWidget>
+                  </Children>
+                </Widget>
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="518" SuggestedHeight="52" MarginLeft="205" MarginTop="862" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#E3D5BBFF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="@PageText" DoNotAcceptEvents="true" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="144" SuggestedHeight="52" MarginLeft="733" MarginTop="862" IsVisible="@HasNext">
+                  <Children>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="144" SuggestedHeight="52" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#231A13DF" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="144" SuggestedHeight="52" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
+                    <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="144" SuggestedHeight="52" Brush="Encyclopedia.ListButton" Command.Click="ExecuteNext">
+                      <Children>
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="130" SuggestedHeight="52" MarginLeft="7" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="下一页" DoNotAcceptEvents="true" />
+                      </Children>
+                    </ButtonWidget>
+                  </Children>
+                </Widget>
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="2" SuggestedHeight="670" MarginLeft="898" MarginTop="246" Sprite="Encyclopedia\divider_vertical" DoNotAcceptEvents="true" />
+                <!-- Selected entry, with one aligned line per field -->
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="528" SuggestedHeight="666" MarginLeft="922" MarginTop="248" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#160F0AA6" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="528" SuggestedHeight="666" MarginLeft="922" MarginTop="248" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="508" SuggestedHeight="111" MarginLeft="932" MarginTop="257" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#5F402337" />
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="476" SuggestedHeight="55" MarginLeft="948" MarginTop="265" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="31" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="@DetailName" DoNotAcceptEvents="true" />
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="476" SuggestedHeight="39" MarginLeft="948" MarginTop="320" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#F1C57DFF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="@Subtitle" DoNotAcceptEvents="true" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="470" SuggestedHeight="2" MarginLeft="951" MarginTop="370" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#CA9C61B0" />
+                <ListPanel WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="468" SuggestedHeight="392" MarginLeft="952" MarginTop="381" DataSource="{Facts}" StackLayout.LayoutMethod="VerticalTopToBottom">
+                  <ItemTemplate>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="468" SuggestedHeight="56" DoNotAcceptEvents="true">
+                      <Children>
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="135" SuggestedHeight="55" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="21" Brush.FontColor="#CEBDA1FF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="@Label" DoNotAcceptEvents="true" />
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="324" SuggestedHeight="55" MarginLeft="144" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Right" Brush.TextVerticalAlignment="Center" Text="@Value" DoNotAcceptEvents="true" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="468" SuggestedHeight="1" MarginTop="55" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#BF98675B" />
+                      </Children>
+                    </Widget>
+                  </ItemTemplate>
+                </ListPanel>
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="448" SuggestedHeight="94" MarginLeft="962" MarginTop="795" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="20" Brush.FontColor="#CEBDA1FF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="@Note" DoNotAcceptEvents="true" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="472" SuggestedHeight="110" MarginLeft="950" MarginTop="786" IsVisible="@ShowMetrics">
+                  <Children>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="472" SuggestedHeight="48">
+                      <Children>
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="472" SuggestedHeight="48" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#231A13DF" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="472" SuggestedHeight="48" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
+                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="472" SuggestedHeight="48" Brush="Encyclopedia.ListButton" Command.Click="ExecuteKind">
                           <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="176" SuggestedHeight="58" MarginLeft="10" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#FFF2D2FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="返回百科" DoNotAcceptEvents="true" />
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="458" SuggestedHeight="48" MarginLeft="7" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="@Kind" DoNotAcceptEvents="true" />
                           </Children>
                         </ButtonWidget>
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1438" SuggestedHeight="2" MarginTop="93" Sprite="BlankWhiteSquare_9" Color="#BA9C67FF" />
-                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="210" SuggestedHeight="45" MarginLeft="34" MarginTop="120" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#E0C48CFF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="情报目录" DoNotAcceptEvents="true" />
-                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="235" SuggestedHeight="64" MarginLeft="28" MarginTop="180" Sprite="BlankWhiteSquare_9" Brush.Color="#314A4BFF" Command.Click="ExecuteKingdoms">
+                      </Children>
+                    </Widget>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="260" SuggestedHeight="48" MarginTop="59">
+                      <Children>
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="260" SuggestedHeight="48" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#231A13DF" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="260" SuggestedHeight="48" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
+                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="260" SuggestedHeight="48" Brush="Encyclopedia.ListButton" Command.Click="ExecuteMetric">
                           <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="215" SuggestedHeight="64" MarginLeft="10" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#FFF2D2FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="王国兵力" DoNotAcceptEvents="true" />
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="246" SuggestedHeight="48" MarginLeft="7" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="21" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="@Metric" DoNotAcceptEvents="true" />
                           </Children>
                         </ButtonWidget>
-                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="235" SuggestedHeight="64" MarginLeft="28" MarginTop="258" Sprite="BlankWhiteSquare_9" Brush.Color="#314A4BFF" Command.Click="ExecuteArmies">
+                      </Children>
+                    </Widget>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="200" SuggestedHeight="48" MarginLeft="272" MarginTop="59">
+                      <Children>
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="200" SuggestedHeight="48" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#231A13DF" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="200" SuggestedHeight="48" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
+                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="200" SuggestedHeight="48" Brush="Encyclopedia.ListButton" Command.Click="ExecuteDirection">
                           <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="215" SuggestedHeight="64" MarginLeft="10" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#FFF2D2FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="军团动向" DoNotAcceptEvents="true" />
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="186" SuggestedHeight="48" MarginLeft="7" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="21" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="@Direction" DoNotAcceptEvents="true" />
                           </Children>
                         </ButtonWidget>
-                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="235" SuggestedHeight="64" MarginLeft="28" MarginTop="336" Sprite="BlankWhiteSquare_9" Brush.Color="#314A4BFF" Command.Click="ExecuteForts">
-                          <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="215" SuggestedHeight="64" MarginLeft="10" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#FFF2D2FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="城镇与城堡" DoNotAcceptEvents="true" />
-                          </Children>
-                        </ButtonWidget>
-                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="235" SuggestedHeight="64" MarginLeft="28" MarginTop="414" Sprite="BlankWhiteSquare_9" Brush.Color="#314A4BFF" Command.Click="ExecuteLords">
-                          <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="215" SuggestedHeight="64" MarginLeft="10" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#FFF2D2FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="贵族" DoNotAcceptEvents="true" />
-                          </Children>
-                        </ButtonWidget>
-                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="235" SuggestedHeight="64" MarginLeft="28" MarginTop="492" Sprite="BlankWhiteSquare_9" Brush.Color="#314A4BFF" Command.Click="ExecuteWanderers">
-                          <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="215" SuggestedHeight="64" MarginLeft="10" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#FFF2D2FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="流浪者与同伴" DoNotAcceptEvents="true" />
-                          </Children>
-                        </ButtonWidget>
-                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="224" SuggestedHeight="128" MarginLeft="32" MarginTop="636" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="19" Brush.FontColor="#D1DBD2FF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="野外距离按直线计算。&#10;上次记录仅供参考。" DoNotAcceptEvents="true" />
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="2" SuggestedHeight="670" MarginLeft="287" MarginTop="116" Sprite="BlankWhiteSquare_9" Color="#89744DFF" />
-                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="64" SuggestedHeight="54" MarginLeft="315" MarginTop="113" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="21" Brush.FontColor="#ECD9AFFF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="搜索" DoNotAcceptEvents="true" />
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="455" SuggestedHeight="52" MarginLeft="381" MarginTop="114" Sprite="BlankWhiteSquare_9" Color="#F2E3BEFF">
-                          <Children>
-                            <EditableTextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="435" SuggestedHeight="52" MarginLeft="10" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#282522FF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="*Search" MaxLength="48" DefaultSearchText="名称、家族、王国或地点" />
-                          </Children>
-                        </Widget>
-                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="94" SuggestedHeight="52" MarginLeft="847" MarginTop="114" Sprite="BlankWhiteSquare_9" Brush.Color="#314A4BFF" Command.Click="ExecuteClear">
-                          <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="74" SuggestedHeight="52" MarginLeft="10" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="21" Brush.FontColor="#FFF2D2FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="清除" DoNotAcceptEvents="true" />
-                          </Children>
-                        </ButtonWidget>
-                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="626" SuggestedHeight="55" MarginLeft="315" MarginTop="181" Sprite="BlankWhiteSquare_9" Brush.Color="#F4E8CBFF" Command.Click="ExecutePick0">
-                          <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="606" SuggestedHeight="55" MarginLeft="10" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#201D19FF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="@Line0" DoNotAcceptEvents="true" />
-                          </Children>
-                        </ButtonWidget>
-                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="626" SuggestedHeight="55" MarginLeft="315" MarginTop="240" Sprite="BlankWhiteSquare_9" Brush.Color="#E8D7AFFF" Command.Click="ExecutePick1">
-                          <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="606" SuggestedHeight="55" MarginLeft="10" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#201D19FF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="@Line1" DoNotAcceptEvents="true" />
-                          </Children>
-                        </ButtonWidget>
-                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="626" SuggestedHeight="55" MarginLeft="315" MarginTop="299" Sprite="BlankWhiteSquare_9" Brush.Color="#F4E8CBFF" Command.Click="ExecutePick2">
-                          <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="606" SuggestedHeight="55" MarginLeft="10" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#201D19FF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="@Line2" DoNotAcceptEvents="true" />
-                          </Children>
-                        </ButtonWidget>
-                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="626" SuggestedHeight="55" MarginLeft="315" MarginTop="358" Sprite="BlankWhiteSquare_9" Brush.Color="#E8D7AFFF" Command.Click="ExecutePick3">
-                          <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="606" SuggestedHeight="55" MarginLeft="10" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#201D19FF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="@Line3" DoNotAcceptEvents="true" />
-                          </Children>
-                        </ButtonWidget>
-                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="626" SuggestedHeight="55" MarginLeft="315" MarginTop="417" Sprite="BlankWhiteSquare_9" Brush.Color="#F4E8CBFF" Command.Click="ExecutePick4">
-                          <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="606" SuggestedHeight="55" MarginLeft="10" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#201D19FF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="@Line4" DoNotAcceptEvents="true" />
-                          </Children>
-                        </ButtonWidget>
-                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="626" SuggestedHeight="55" MarginLeft="315" MarginTop="476" Sprite="BlankWhiteSquare_9" Brush.Color="#E8D7AFFF" Command.Click="ExecutePick5">
-                          <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="606" SuggestedHeight="55" MarginLeft="10" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#201D19FF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="@Line5" DoNotAcceptEvents="true" />
-                          </Children>
-                        </ButtonWidget>
-                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="626" SuggestedHeight="55" MarginLeft="315" MarginTop="535" Sprite="BlankWhiteSquare_9" Brush.Color="#F4E8CBFF" Command.Click="ExecutePick6">
-                          <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="606" SuggestedHeight="55" MarginLeft="10" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#201D19FF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="@Line6" DoNotAcceptEvents="true" />
-                          </Children>
-                        </ButtonWidget>
-                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="626" SuggestedHeight="55" MarginLeft="315" MarginTop="594" Sprite="BlankWhiteSquare_9" Brush.Color="#E8D7AFFF" Command.Click="ExecutePick7">
-                          <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="606" SuggestedHeight="55" MarginLeft="10" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#201D19FF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="@Line7" DoNotAcceptEvents="true" />
-                          </Children>
-                        </ButtonWidget>
-                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="626" SuggestedHeight="55" MarginLeft="315" MarginTop="653" Sprite="BlankWhiteSquare_9" Brush.Color="#F4E8CBFF" Command.Click="ExecutePick8">
-                          <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="606" SuggestedHeight="55" MarginLeft="10" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#201D19FF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="@Line8" DoNotAcceptEvents="true" />
-                          </Children>
-                        </ButtonWidget>
-                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="137" SuggestedHeight="52" MarginLeft="315" MarginTop="727" Sprite="BlankWhiteSquare_9" Brush.Color="#314A4BFF" Command.Click="ExecutePrevious">
-                          <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="117" SuggestedHeight="52" MarginLeft="10" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#FFF2D2FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="上一页" DoNotAcceptEvents="true" />
-                          </Children>
-                        </ButtonWidget>
-                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="344" SuggestedHeight="56" MarginLeft="456" MarginTop="725" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#D3C299FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="@PageText" DoNotAcceptEvents="true" />
-                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="137" SuggestedHeight="52" MarginLeft="804" MarginTop="727" Sprite="BlankWhiteSquare_9" Brush.Color="#314A4BFF" Command.Click="ExecuteNext">
-                          <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="117" SuggestedHeight="52" MarginLeft="10" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#FFF2D2FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="下一页" DoNotAcceptEvents="true" />
-                          </Children>
-                        </ButtonWidget>
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="444" SuggestedHeight="665" MarginLeft="966" MarginTop="114" Sprite="BlankWhiteSquare_9" Color="#F2E3BEFF" ClipContents="true">
-                          <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="396" SuggestedHeight="66" MarginLeft="25" MarginTop="12" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="29" Brush.FontColor="#563718FF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="情报详情" DoNotAcceptEvents="true" />
-                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="394" SuggestedHeight="2" MarginLeft="25" MarginTop="82" Sprite="BlankWhiteSquare_9" Color="#AC8B57FF" />
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="394" SuggestedHeight="377" MarginLeft="25" MarginTop="110" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#201D19FF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Top" Text="@Detail" DoNotAcceptEvents="true" />
-                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="404" SuggestedHeight="150" MarginLeft="20" MarginTop="498" IsVisible="@ShowMetrics">
-                              <Children>
-                                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="400" SuggestedHeight="55" MarginLeft="2" Sprite="BlankWhiteSquare_9" Brush.Color="#314A4BFF" Command.Click="ExecuteKind">
-                                  <Children>
-                                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="380" SuggestedHeight="55" MarginLeft="10" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#FFF2D2FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="@Kind" DoNotAcceptEvents="true" />
-                                  </Children>
-                                </ButtonWidget>
-                                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="227" SuggestedHeight="58" MarginLeft="2" MarginTop="68" Sprite="BlankWhiteSquare_9" Brush.Color="#314A4BFF" Command.Click="ExecuteMetric">
-                                  <Children>
-                                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="207" SuggestedHeight="58" MarginLeft="10" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#FFF2D2FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="@Metric" DoNotAcceptEvents="true" />
-                                  </Children>
-                                </ButtonWidget>
-                                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="163" SuggestedHeight="58" MarginLeft="239" MarginTop="68" Sprite="BlankWhiteSquare_9" Brush.Color="#314A4BFF" Command.Click="ExecuteDirection">
-                                  <Children>
-                                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="143" SuggestedHeight="58" MarginLeft="10" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="23" Brush.FontColor="#FFF2D2FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="@Direction" DoNotAcceptEvents="true" />
-                                  </Children>
-                                </ButtonWidget>
-                              </Children>
-                            </Widget>
-                          </Children>
-                        </Widget>
                       </Children>
                     </Widget>
                   </Children>
                 </Widget>
               </Children>
-            </Widget>
+            </BrushWidget>
           </Children>
         </Widget>
       </Children>

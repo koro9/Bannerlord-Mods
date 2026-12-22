@@ -7,6 +7,7 @@ using TaleWorlds.CampaignSystem.Settlements;
 namespace TaleWorlds.Library
 {
     public class DataSourceProperty : Attribute { }
+    public class MBBindingList<T> : List<T> { }
     public class ViewModel { public void OnFinalize() { } protected void OnPropertyChanged(string property) { } }
 }
 namespace TaleWorlds.CampaignSystem

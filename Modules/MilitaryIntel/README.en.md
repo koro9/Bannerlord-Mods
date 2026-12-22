@@ -4,7 +4,7 @@
 
 ## Features
 
-Open the encyclopedia on the campaign map with **N** by default. Select **军事情报** on the right edge. Pick a category on the left, search or select records in the middle and read details on the right. **返回百科** returns to the underlying encyclopedia. The in-game interface is in Simplified Chinese.
+Open the encyclopedia on the campaign map with **N** by default. Select **军事情报** on the right edge. Select a category along the top and search in the upper right. Choose a row in the left list to see the details on the right. A gold marker identifies the selected row. **返回百科** returns to the underlying encyclopedia. The in-game interface is in Simplified Chinese.
 
 | Section | Contents |
 | --- | --- |
@@ -17,7 +17,7 @@ To find lightly defended castles, open **城镇与城堡**. Use the controls bel
 
 ## Installation
 
-> **Encyclopedia tab fix**　In the original v0.1.0 ZIP, the tab may appear without responding to clicks. The fix on the main branch requires an updated `MilitaryIntel.dll`. Replacing the launcher manifest alone will leave the tab unresponsive.
+> **Encyclopedia tab fix**　In the original v0.1.0 ZIP, the tab may appear without responding to clicks. The fix on the main branch requires an updated `MilitaryIntel.dll`. The new layout also requires `GUI/Prefabs/MilitaryIntelPanel.xml` from the same build as the DLL.
 
 > **v0.1.0 launcher fix**　If the original ZIP shows missing characters or negative dependency versions, close the launcher, back up `Modules/MilitaryIntel/SubModule.xml` and replace it with the [corrected manifest](SubModule.xml). The launcher displays **Military Intelligence**. The in-game interface remains in Simplified Chinese.
 

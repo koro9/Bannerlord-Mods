@@ -5,15 +5,46 @@ using TaleWorlds.Library;
 
 namespace MilitaryIntel
 {
+    public sealed class IntelRowVM : ViewModel
+    {
+        private readonly Action select;
+        internal IntelRowVM(string title, string summary, Action select)
+        {
+            Title = title;
+            Summary = summary;
+            this.select = select;
+        }
+
+        [DataSourceProperty] public string Title { get; }
+        [DataSourceProperty] public string Summary { get; }
+        [DataSourceProperty] public bool Highlighted { get; private set; }
+        public void ExecutePick() => select();
+
+        internal void Highlight(bool active)
+        {
+            if (Highlighted == active) return;
+            Highlighted = active;
+            OnPropertyChanged(nameof(Highlighted));
+        }
+    }
+
+    public sealed class IntelFactVM : ViewModel
+    {
+        internal IntelFactVM(string label, string value) { Label = label; Value = value; }
+        [DataSourceProperty] public string Label { get; }
+        [DataSourceProperty] public string Value { get; }
+    }
+
     public sealed class LedgerVM : ViewModel
     {
         private enum Section { Kingdoms, Armies, Forts, Lords, Wanderers }
         private const int PageSize = 9;
-        private static readonly string[] Headings = { "王国兵力", "军团动向", "城镇与城堡", "贵族", "流浪者与同伴" };
+        private static readonly string[] LeftHeaders = { "王国", "统帅与兵力", "领地与王国", "贵族", "流浪者与同伴" };
+        private static readonly string[] RightHeaders = { "总兵力与军团", "统帅位置", "领地指标", "所在位置", "所在位置" };
         private readonly Action setOpen, setClosed;
         private List<Record> source = new List<Record>(), rows = new List<Record>();
         private Section section;
-        private int page, chosen, metric, kind;
+        private int page, metric, kind;
         private bool ascending;
         private string query = "";
 
@@ -26,12 +57,25 @@ namespace MilitaryIntel
         [DataSourceProperty] public bool Reading { get; private set; }
         [DataSourceProperty] public bool TabVisible => !Reading;
         [DataSourceProperty] public bool ShowMetrics => section == Section.Forts;
-        [DataSourceProperty] public string Heading => Headings[(int)section];
+        [DataSourceProperty] public bool ShowKingdoms => section == Section.Kingdoms;
+        [DataSourceProperty] public bool ShowArmies => section == Section.Armies;
+        [DataSourceProperty] public bool ShowLords => section == Section.Lords;
+        [DataSourceProperty] public bool ShowWanderers => section == Section.Wanderers;
+        [DataSourceProperty] public string LeftHeader => LeftHeaders[(int)section];
+        [DataSourceProperty] public string RightHeader => RightHeaders[(int)section];
+        [DataSourceProperty] public MBBindingList<IntelRowVM> Entries { get; } = new MBBindingList<IntelRowVM>();
+        [DataSourceProperty] public MBBindingList<IntelFactVM> Facts { get; } = new MBBindingList<IntelFactVM>();
+        [DataSourceProperty] public string DetailName { get; private set; } = "";
+        [DataSourceProperty] public string Subtitle { get; private set; } = "";
+        [DataSourceProperty] public bool Empty => rows.Count == 0;
+        [DataSourceProperty] public bool HasPrevious => page > 0;
+        [DataSourceProperty] public bool HasNext => page + 1 < Pages;
+        [DataSourceProperty] public string Note => ShowMetrics ? "" : ShowKingdoms ?
+            "总兵力含野战部队、驻军和民兵，军团人数不重复计算。" : "野外距离按直线计算。上次记录仅供参考。";
         [DataSourceProperty] public string Metric => "排序 · " + Intel.Metrics[metric];
         [DataSourceProperty] public string Direction => ascending ? "从低到高" : "从高到低";
         [DataSourceProperty] public string Kind => new[] { "全部领地", "只看城镇", "只看城堡", "围城中" }[kind];
         [DataSourceProperty] public string PageText => $"第 {page + 1} / {Pages} 页   ·   {rows.Count} 条";
-        [DataSourceProperty] public string Detail => rows.Count == 0 ? "没有符合条件的记录" : rows[chosen].Detail;
         [DataSourceProperty] public string Search
         {
             get => query;
@@ -60,6 +104,7 @@ namespace MilitaryIntel
             setClosed();
             source.Clear();
             rows.Clear();
+            Navigate(0);
             VisibilityChanged();
         }
 
@@ -98,10 +143,14 @@ namespace MilitaryIntel
                 {
                     case Section.Kingdoms:
                         source = data.Balance().Select(r => new Record {
-                            Title = $"{r.Kingdom.Name} · {r.Total:N0} 人 · {r.Armies.Length} 军团",
-                            Detail = $"{r.Kingdom.Name}\n总人数 {r.Total:N0}  军团 {r.Armies.Length}\n" +
-                                $"野战 {r.Field:N0}  含伤员 {r.Wounded:N0}\n领主部队 {r.Parties} 支\n" +
-                                $"驻军 {r.Garrison:N0}  民兵 {r.Militia:N0}\n游戏战力 {r.Kingdom.CurrentTotalStrength:N0}\n\n在军团动向中搜索国名可查各军团。"
+                            Title = $"{r.Kingdom.Name}", Summary = $"{r.Total:N0} 人 · {r.Armies.Length} 军团",
+                            Subtitle = $"总兵力 {r.Total:N0} 人",
+                            Facts = new[] {
+                                ("野战部队", $"{r.Field:N0} 人"), ("其中伤员", $"{r.Wounded:N0} 人"),
+                                ("领主部队", $"{r.Parties} 支"), ("军团", $"{r.Armies.Length} 支"),
+                                ("驻军", $"{r.Garrison:N0} 人"), ("民兵", $"{r.Militia:N0} 人"),
+                                ("游戏战力", $"{r.Kingdom.CurrentTotalStrength:N0}")
+                            }
                         }).ToList();
                         break;
                     case Section.Armies:
@@ -120,9 +169,11 @@ namespace MilitaryIntel
             }
             catch (Exception e)
             {
-                source = new List<Record> { new Record { Title = "暂时无法读取本栏", Detail = "请重新选择分类。\n" + e.GetType().Name } };
+                source = new List<Record> { new Record { Title = "暂时无法读取本栏", Subtitle = "请重新选择分类", Summary = e.GetType().Name } };
             }
-            foreach (var key in new[] { nameof(Heading), nameof(ShowMetrics), nameof(Metric), nameof(Direction), nameof(Kind) })
+            foreach (var key in new[] { nameof(LeftHeader), nameof(RightHeader), nameof(ShowKingdoms),
+                nameof(ShowArmies), nameof(ShowMetrics), nameof(ShowLords), nameof(ShowWanderers),
+                nameof(Note), nameof(Metric), nameof(Direction), nameof(Kind) })
                 OnPropertyChanged(key);
             Filter();
         }
@@ -137,43 +188,30 @@ namespace MilitaryIntel
         {
             if (number < 0 || number >= Pages) return;
             page = number;
-            chosen = page * PageSize;
+            Entries.Clear();
+            foreach (var row in rows.Skip(page * PageSize).Take(PageSize))
+            {
+                int index = Entries.Count;
+                Entries.Add(new IntelRowVM(row.Title, row.Summary, () => Pick(index)));
+            }
+            Pick(0);
             OnPropertyChanged(nameof(PageText));
-            Redraw();
+            OnPropertyChanged(nameof(Empty));
+            OnPropertyChanged(nameof(HasPrevious));
+            OnPropertyChanged(nameof(HasNext));
         }
+
         private void Pick(int index)
         {
-            if (page * PageSize + index >= rows.Count) return;
-            chosen = page * PageSize + index;
-            Redraw();
+            for (int i = 0; i < Entries.Count; i++) Entries[i].Highlight(i == index);
+            var item = Empty ? null : rows[page * PageSize + index];
+            DetailName = item?.Name ?? item?.Title ?? "没有符合条件的记录";
+            Subtitle = item?.Subtitle ?? "";
+            Facts.Clear();
+            if (item?.Facts != null)
+                foreach (var fact in item.Facts) Facts.Add(new IntelFactVM(fact.Label, fact.Value));
+            OnPropertyChanged(nameof(DetailName));
+            OnPropertyChanged(nameof(Subtitle));
         }
-        private void Redraw()
-        {
-            for (int i = 0; i < PageSize; i++) OnPropertyChanged("Line" + i);
-            OnPropertyChanged(nameof(Detail));
-        }
-        private string Line(int index)
-        {
-            int n = page * PageSize + index;
-            return n < rows.Count ? (n == chosen ? "◆  " : "     ") + rows[n].Title : "";
-        }
-        [DataSourceProperty] public string Line0 => Line(0);
-        public void ExecutePick0() => Pick(0);
-        [DataSourceProperty] public string Line1 => Line(1);
-        public void ExecutePick1() => Pick(1);
-        [DataSourceProperty] public string Line2 => Line(2);
-        public void ExecutePick2() => Pick(2);
-        [DataSourceProperty] public string Line3 => Line(3);
-        public void ExecutePick3() => Pick(3);
-        [DataSourceProperty] public string Line4 => Line(4);
-        public void ExecutePick4() => Pick(4);
-        [DataSourceProperty] public string Line5 => Line(5);
-        public void ExecutePick5() => Pick(5);
-        [DataSourceProperty] public string Line6 => Line(6);
-        public void ExecutePick6() => Pick(6);
-        [DataSourceProperty] public string Line7 => Line(7);
-        public void ExecutePick7() => Pick(7);
-        [DataSourceProperty] public string Line8 => Line(8);
-        public void ExecutePick8() => Pick(8);
     }
 }

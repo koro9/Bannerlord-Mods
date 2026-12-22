@@ -94,7 +94,7 @@ namespace MilitaryIntel
             Check(r.Field == 62 && r.Parties == 3 && r.Wounded == 7, "unique field forces including player");
             Check(r.Garrison == 40 && r.Militia == 56 && r.Total == 158, "headcount not combat score or army sum");
             Check(r.Armies.Length == 1 && realms[1].Total == 0, "no inactive/duplicate armies");
-            Check(data.Force(army).Detail.Contains("已集结 50") && data.Force(army).Sort == 62, "incoming vs assembled");
+            Check(data.Force(army).Facts.Contains(("已集结", "50 人")) && data.Force(army).Sort == 62, "incoming vs assembled");
             Check(data.Force(army).Matches("北方"), "army kingdom search");
             Check(data.Forts.Length == 3, "enemy and independent forts, no villages");
             Check(data.Fort(castle,2).Sort == 0 && data.Fort(castle,2).Matches("围城中"), "empty besieged castle");
@@ -133,47 +133,50 @@ namespace MilitaryIntel
             var vm = new LedgerVM(open => modal = open);
             Check(vm.TabVisible && !modal, "tab initially passive");
             vm.ExecuteOpen();
-            Check(modal && vm.Reading && vm.Detail.Contains("158"), "open kingdom details");
+            Check(modal && vm.Reading && vm.Subtitle.Contains("158") && vm.ShowKingdoms && vm.Facts.Count == 7, "open kingdom details");
+            Check(vm.Entries[0].Highlighted && !vm.HasPrevious && !vm.HasNext, "first kingdom selected");
             vm.ExecuteArmies();
             vm.Search = "北方";
-            Check(vm.Detail.Contains("北军"), "army list");
+            Check(vm.DetailName.Contains("北军"), "army list");
             vm.ExecuteForts();
-            Check(vm.ShowMetrics && vm.Search == "" && vm.Detail.Contains("甲城"), "switch clears search");
+            Check(vm.ShowMetrics && vm.Search == "" && vm.DetailName.Contains("甲城"), "switch clears search");
+            Check(vm.Facts.Count == 7 && vm.Facts.Single(f => f.Label == "守军合计").Value == "96 人", "fort details");
             vm.ExecuteDirection();
-            Check(vm.Detail.Contains("独立堡"), "ascending");
+            Check(vm.DetailName.Contains("独立堡"), "ascending");
             for (int i = 0; i < 3; i++) vm.ExecuteKind();
-            Check(vm.Detail.Contains("乙堡") && vm.PageText.Contains("1 条"), "siege filter");
+            Check(vm.DetailName.Contains("乙堡") && vm.PageText.Contains("1 条"), "siege filter");
             vm.ExecuteMetric();
             Check(vm.Metric.Contains("治安"), "sort column");
             for (int i = 0; i < 18; i++) Hero.AllAliveHeroes.Add(new Hero { IsLord = true, Name = $"L{i:D2}" });
             vm.ExecuteLords();
             vm.ExecuteNext();
-            vm.ExecutePick8();
-            Check(vm.PageText.Contains("2 / 3") && vm.Detail.Contains("L16"), "selection on second page");
+            Check(vm.ShowLords && vm.HasPrevious && vm.HasNext && vm.Entries.Count == 9, "full middle page");
+            vm.Entries[8].ExecutePick();
+            Check(vm.Entries.Single(item => item.Highlighted) == vm.Entries[8], "highlight moves to clicked row");
+            Check(vm.PageText.Contains("2 / 3") && vm.DetailName.Contains("L16"), "selection on second page");
             vm.ExecuteNext();
             vm.ExecuteNext();
-            vm.ExecutePick8();
-            Check(vm.Line1 == "" && vm.Detail.Contains("L17"), "partial page");
+            Check(vm.Entries.Count == 1 && !vm.HasNext && vm.DetailName.Contains("L17"), "partial page");
             vm.Search = "absent";
-            Check(vm.Line0 == "" && vm.Detail.Contains("没有") && vm.PageText.Contains("1 / 1"), "no stale results");
+            Check(vm.Entries.Count == 0 && vm.Facts.Count == 0 && vm.DetailName.Contains("没有") && vm.PageText.Contains("1 / 1"), "no stale results");
             vm.ExecuteClear();
-            Check(vm.Line0.Contains("Alda"), "clear filter");
+            Check(vm.Entries[0].Title.Contains("Alda"), "clear filter");
             vm.ExecuteWanderers();
             vm.Search = "乙堡";
-            Check(vm.Detail.Contains("酒客"), "wanderer location search");
-            Check(vm.Detail.Contains("酒客  流浪者"), "separate name and role with supported spaces");
+            Check(vm.DetailName.Contains("酒客"), "wanderer location search");
+            Check(vm.Subtitle == "流浪者" && vm.Facts.Last().Value == "乙堡", "separate role and location from the name");
             vm.ExecuteClose();
-            Check(!modal && vm.TabVisible && vm.Line0 == "", "release input and results");
+            Check(!modal && vm.TabVisible && vm.Entries.Count == 0 && vm.Facts.Count == 0, "release input and results");
             lead.MemberRoster.TotalManCount++;
             vm.ExecuteOpen();
-            Check(vm.Detail.Contains("159"), "fresh data after reopening");
+            Check(vm.Subtitle.Contains("159"), "fresh data after reopening");
 
             var xml = XDocument.Load(System.IO.Path.Combine(AppContext.BaseDirectory, "../../../../GUI/Prefabs/MilitaryIntelPanel.xml"));
             var overlay = xml.Root.Element("Window").Element("Widget");
             var labels = overlay.Descendants().Where(w => w.Name == "TextWidget" || w.Name == "EditableTextWidget");
             Check(labels.Any() && labels.All(w => (string)w.Attribute("Brush") == "RundownTooltip.MoreInfo.Text"),
                 "use native shadow-free text on every label and search input");
-            Check(overlay.Descendants("ButtonWidget").All(w => w.Attribute("Brush.Color") != null),
+            Check(overlay.Descendants("ButtonWidget").All(w => w.Attribute("Brush.Color") != null || (string)w.Attribute("Brush") == "Encyclopedia.ListButton"),
                 "apply button backgrounds to the rendered brush");
             Check((string)overlay.Attribute("DoNotAcceptEvents") == "true" &&
                 (string)overlay.Attribute("DoNotPassEventsToChildren") != "true", "overlay passes through clicks outside the tab");
@@ -185,11 +188,17 @@ namespace MilitaryIntel
                 "clicking the tab label reaches the open command");
             foreach (var attr in xml.Descendants().Attributes())
             {
+                var template = attr.Parent.AncestorsAndSelf("ItemTemplate").FirstOrDefault();
+                var source = (string)template?.Parent?.Attribute("DataSource");
+                var model = source == "{Entries}" ? typeof(IntelRowVM) : source == "{Facts}" ? typeof(IntelFactVM) : typeof(LedgerVM);
+                if (attr.Name == "DataSource")
+                    Check(typeof(LedgerVM).GetProperty(attr.Value.Trim('{','}'))?.PropertyType == typeof(MBBindingList<>).MakeGenericType(
+                        attr.Value == "{Entries}" ? typeof(IntelRowVM) : typeof(IntelFactVM)), attr.Value);
                 if (attr.Name == "Command.Click")
-                    Check(typeof(LedgerVM).GetMethod(attr.Value, Type.EmptyTypes) != null, attr.Value);
+                    Check(model.GetMethod(attr.Value, Type.EmptyTypes) != null, attr.Value);
                 if (attr.Value.StartsWith("@") || attr.Value.StartsWith("*"))
                 {
-                    var prop = typeof(LedgerVM).GetProperty(attr.Value.Substring(1));
+                    var prop = model.GetProperty(attr.Value.Substring(1));
                     Check(prop?.IsDefined(typeof(TaleWorlds.Library.DataSourceProperty), false) == true &&
                         (!attr.Value.StartsWith("*") || prop.SetMethod?.IsPublic == true), attr.Value);
                 }

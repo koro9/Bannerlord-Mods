@@ -17,11 +17,12 @@ namespace MilitaryIntel
 
     internal sealed class Record
     {
-        internal string Title, Detail, Tags;
+        internal string Title, Summary, Name, Subtitle, Tags;
+        internal (string Label, string Value)[] Facts;
         internal Place Location;
         internal double Sort;
         internal bool Matches(string term) => string.IsNullOrWhiteSpace(term) ||
-            (Title + " " + Tags + " " + Location?.Label).IndexOf(term.Trim(), StringComparison.OrdinalIgnoreCase) >= 0;
+            (Title + " " + Summary + " " + Tags + " " + Location?.Label).IndexOf(term.Trim(), StringComparison.OrdinalIgnoreCase) >= 0;
     }
 
     internal sealed class Realm
@@ -140,12 +141,12 @@ namespace MilitaryIntel
             string clan = h.Clan?.Name?.ToString() ?? "无家族";
             string faction = h.Clan?.Kingdom?.Name?.ToString() ?? "无王国";
             string party = h.IsPrisoner ? h.PartyBelongedToAsPrisoner?.Name?.ToString() : h.PartyBelongedTo?.Name?.ToString();
+            var facts = new List<(string, string)> { ("所属王国", faction), ("所属家族", clan) };
+            if (party != null) facts.Add((h.IsPrisoner ? "拘押方" : "所在部队", party));
+            facts.Add(("所在位置", place.Label));
             return new Record {
-                Title = $"{h.Name} · {place.Label}",
-                Tags = $"{clan} {faction} {role} {party}",
-                Detail = $"{h.Name}  {role}\n{faction} · {clan}\n" +
-                    (party == null ? "" : (h.IsPrisoner ? "拘押方：" : "所在部队：") + party + "\n") + place.Label,
-                Location = place
+                Title = $"{h.Name}", Summary = place.Label, Subtitle = role,
+                Tags = $"{clan} {faction} {role} {party}", Facts = facts.ToArray(), Location = place
             };
         }
 
@@ -163,12 +164,18 @@ namespace MilitaryIntel
             string owner = s.OwnerClan?.Name?.ToString() ?? "无家族";
             string siege = s.IsUnderSiege ? "围城中 · " : "";
             return new Record {
-                Title = $"{s.Name} · {Metrics[metric]} {values[metric]:0.#} · {Faction(s)}",
+                Title = $"{s.Name} · {Faction(s)}", Summary = $"{Metrics[metric]} {values[metric]:0.#}",
+                Name = $"{s.Name}", Subtitle = $"{Kind(s)} · {siege}{Faction(s)}",
                 Tags = $"{owner} {Kind(s)} {siege}", Sort = values[metric], Location = place,
-                Detail = $"{s.Name}  {Kind(s)} · {siege}{Faction(s)}\n领主家族：{owner}\n" +
-                    $"忠诚度 {town.Loyalty:0.0}  治安 {town.Security:0.0}\n驻军 {soldiers}  民兵 {militia}  合计 {soldiers + militia}\n" +
-                    $"繁荣度 {town.Prosperity:0.0}  粮食 {town.FoodStocks:0.0} / {town.FoodStocksUpperLimit()}\n" +
-                    $"每日粮食变化 {town.FoodChange:+0.0;-0.0;0.0}"
+                Facts = new[] {
+                    ("领主家族", owner),
+                    ("守军合计", $"{soldiers + militia} 人"),
+                    ("驻军 / 民兵", $"{soldiers} / {militia}"),
+                    ("忠诚 / 治安", $"{town.Loyalty:0.0} / {town.Security:0.0}"),
+                    ("繁荣度", $"{town.Prosperity:0.0}"),
+                    ("粮食储量", $"{town.FoodStocks:0.0} / {town.FoodStocksUpperLimit()}"),
+                    ("每日粮食", $"{town.FoodChange:+0.0;-0.0;0.0}")
+                }
             };
         }
 
@@ -180,10 +187,14 @@ namespace MilitaryIntel
             var parties = army.Parties.Concat(new[] { army.LeaderParty }).Where(p => p != null && p.IsActive).Distinct().ToList();
             var together = parties.Where(p => p == army.LeaderParty || p.AttachedTo == army.LeaderParty).Sum(Men);
             return new Record {
-                Title = $"{leader} · {army.TotalManCount} 人 · {place.Label}",
+                Title = $"{leader} · {army.TotalManCount} 人", Summary = place.Label,
+                Name = $"{army.Name}", Subtitle = faction,
                 Tags = $"{faction} {army.Name}", Sort = army.TotalManCount, Location = place,
-                Detail = $"{army.Name}  {faction}\n统帅：{leader}\n军团人数 {army.TotalManCount}  已集结 {together}\n" +
-                    $"编入部队 {parties.Count}  凝聚力 {army.Cohesion:0.0}\n统帅位置：{place.Label}"
+                Facts = new[] {
+                    ("统帅", leader), ("军团人数", $"{army.TotalManCount} 人"),
+                    ("已集结", $"{together} 人"), ("编入部队", $"{parties.Count} 支"),
+                    ("凝聚力", $"{army.Cohesion:0.0}"), ("统帅位置", place.Label)
+                }
             };
         }
     }
