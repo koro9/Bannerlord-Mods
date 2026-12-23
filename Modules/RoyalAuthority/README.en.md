@@ -1,8 +1,8 @@
 # Royal Authority
 
-[简体中文](README.md) · koro · v0.3.0 alpha · Windows Steam single player v1.5.7.125802
+[简体中文](README.md) · koro · v0.4.0 pending in-game testing · Windows Steam single player v1.5.7.125802
 
-**The v0.3.0 preview includes Military Intelligence and passed startup and save loading on Windows Steam.** An existing save reached the campaign map with Dynasty Branches enabled and standalone Military Intelligence disabled. Rebellions and reloading a new save still need testing. Back up your original save before upgrading.
+**Test the GitHub v0.4.0 package on a copy of your save.** The Steam Workshop still has v0.3.0. The v0.3.0 preview includes Military Intelligence and passed startup and save loading on Windows Steam. An existing save reached the campaign map with Dynasty Branches enabled and standalone Military Intelligence disabled. Rebellions and reloading a new save still need testing. Back up your original save before upgrading.
 
 [Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188) · [All 5 screenshots](../../Docs/Screenshots/RoyalAuthority/README.md) · [Source](src)
 
@@ -19,6 +19,18 @@ Press **Left Ctrl + F9** on the campaign map or **N** and select **军事情报*
 - Commission a family party leader or, as ruler, a vassal to gather an army and attack an enemy fortification. Pick the commander, target and supporting parties. The commander’s clan pays native influence costs. Same-clan calls can be free.
 - Set independent bandit and minimum-tier restrictions per controlled clan. Tier 3 includes tier 3. The rules cover automatic lord-party hiring, prisoner conversion and rescued soldiers. Existing rosters, player recruitment and garrisons are unchanged.
 
+## Area patrols
+
+Select a friendly town or castle, an available lord party and a term of 7, 15, 30 or 60 days. Your clan patrols for free and may serve indefinitely. Rulers can also assign non-mercenary vassals. The weekly rate is the native call cost with a minimum of one influence. Multiply by the term in days, divide by seven and round up. Approval charges your clan once. Early recall gives no refund.
+
+Patrols operate independently. Each game hour they yield to combat, flight and resupply, then prioritize raids on bound villages and nearby bandits of equal or lower estimated strength. Bandit pursuit is limited to 18 map units from both the party and a protected site. Naval targets require naval capability. Quiet patrols rotate between sites every eight hours. Orders persist in the save and end on recall, expiry, army membership, change of leader or loss of control.
+
+## Remote marriage
+
+Select an eligible relative and a specific candidate. Combine search terms with spaces. Review the clan leader, relation, skills and predicted clan before opening a remote conversation. Cancel or negotiate the specified match in the native barter screen. Native rules determine eligibility and settlement. The player character follows normal courtship.
+
+For testing, check both panel entry points and existing orders on a copied save. Save and reload an active patrol. Try two eligible siblings in one clan, cancel the first proposal and verify the second pair in barter and the resulting clan. Check ordinary conversations afterwards.
+
 ## Intrigue
 
 Sponsor an immediate independent rebellion in an eligible foreign town, including a peaceful kingdom, or a town owned by another clan in your kingdom. Castles, villages, your own towns, occupied rebel towns and ongoing sieges or battles are excluded. Leave the target town before acting. The mod sends the former ruling faction’s lord parties outside and leaves garrisons, militia and rebels to the native event. It does not reveal the sponsor or declare war for the player. Each town has a separate 30-day cooldown.
@@ -33,4 +45,4 @@ Enable Royal Authority after Native, SandBoxCore and Sandbox. Disable standalone
 
 ## Important notes
 
-Individual features, reloading a save made with the mod, long campaigns and removal still need testing. Test on a separate save. Contracts and influence changes persist even after removal. Orders expire in 14 game days and stop on siege, peace, loss of command or disbandment. Recall hands control to the game without a refund. Low supplies can delay movement and a high minimum tier can prevent replenishment.
+Individual features, reloading a save made with the mod, long campaigns and removal still need testing. Test on a separate save. Contracts and influence changes persist even after removal. Siege orders expire in 14 game days and stop on siege, peace, loss of command or disbandment. Recall hands control to the game without a refund. Low supplies can delay movement and a high minimum tier can prevent replenishment.

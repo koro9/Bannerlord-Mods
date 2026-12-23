@@ -1,5 +1,11 @@
 # 王权与军令
 
+## v0.4.0 · 霸主 v1.5.7.125802 · 待测试
+
+- 新增区域巡防。本家免费，君主可付影响力调遣封臣。独立部队救援附属村庄、清剿匪帮，军令可撤销并随战役保存。
+- 新增远程联姻。选择本家亲属与指定对象，联系对方族长，在原版交易界面商谈婚约。
+- 本次仅更新 GitHub，Steam 工坊保留 v0.3.0。启动、旧档、另存重载与实际战役行为均待 Windows 实测。
+
 ## v0.3.0 · 合并预览版
 
 - [Steam 创意工坊预览版](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188) 已公开，附 [5 张实机截图](../../Docs/Screenshots/RoyalAuthority/README.md)。

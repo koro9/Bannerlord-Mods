@@ -15,9 +15,9 @@ namespace TaleWorlds.MountAndBlade
 }
 namespace TaleWorlds.CampaignSystem
 {
-    public class CampaignGameStarter : TaleWorlds.Core.IGameStarter { public void AddBehavior(object item) { } }
+    public partial class CampaignGameStarter : TaleWorlds.Core.IGameStarter { public void AddBehavior(object item) { } }
     public enum CampaignTimeControlMode { Stop }
-    public class Campaign
+    public partial class Campaign
     {
         public static Campaign Current = new();
         public CampaignTimeControlMode TimeControlMode;
@@ -63,7 +63,7 @@ namespace SandBox.View.Map
         public void AddLayer(GauntletLayer layer) { Layer = layer; Adds++; }
         public void RemoveLayer(GauntletLayer layer) { if (HasLayer(layer)) Layer = null; }
     }
-    public class Encyclopedia { public bool IsEncyclopediaOpen; }
+    public class Encyclopedia { public void CloseEncyclopedia() => IsEncyclopediaOpen = false; public bool IsEncyclopediaOpen; }
 }
 namespace TaleWorlds.ScreenSystem
 {

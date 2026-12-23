@@ -16,6 +16,12 @@ namespace RoyalAuthority
         {
             switch (section)
             {
+                case Section.Patrol:
+                    foreach (var row in PatrolRows()) yield return row;
+                    break;
+                case Section.Marriage:
+                    foreach (var row in MarriageRows()) yield return row;
+                    break;
                 case Section.Command:
                     var data = new Intel();
                     foreach (var order in orders.Where(o => o.Army?.LeaderParty?.IsActive == true && o.Army.LeaderParty.Army == o.Army))

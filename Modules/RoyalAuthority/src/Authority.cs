@@ -29,11 +29,15 @@ namespace RoyalAuthority
         public override void RegisterEvents()
         {
             CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, Advance);
+            CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, AdvancePatrols);
+            CampaignEvents.OnSessionLaunchedEvent.AddNonSerializedListener(this, AddMarriageLines);
+            CampaignEvents.ConversationEnded.AddNonSerializedListener(this, _ => pendingMatch = null);
         }
 
         public override void SyncData(IDataStore data)
         {
             SyncRebellions(data);
+            SyncPatrols(data);
             data.SyncData("ra_candidate", ref Rules.Candidate);
             string filters = Rules.Encode();
             data.SyncData("ra_filters", ref filters);

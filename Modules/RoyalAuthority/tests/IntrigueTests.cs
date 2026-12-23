@@ -9,8 +9,8 @@ using TaleWorlds.Library;
 
 namespace TaleWorlds.CampaignSystem
 {
-    public class CampaignTime { public static CampaignTime Now = new(); public double ToDays; }
-    public class IDataStore
+    public class CampaignTime { public static CampaignTime Now = new(); public double ToDays; public double ToHours => ToDays * 24; }
+    public partial class IDataStore
     {
         public bool IsLoading;
         public string Value;
@@ -50,9 +50,9 @@ namespace RoyalAuthority
         internal static Authority Current => Compatibility.Supported ? Instance : null;
         private static Kingdom Realm => Clan.PlayerClan.Kingdom;
         internal static void Notice(string text) => InformationManager.Notices++;
-        private static object Row(object id, string label, Clan clan, string reason) => id;
-        private void Choose(string title, string help, IEnumerable<object> rows, Action<object> next) { }
-        private void Confirm(string title, string help, Action confirm) { }
+        private static object Row(object id, string label, Clan clan = null, string reason = null) => id;
+        private void Choose(string title, string help, IEnumerable<object> rows, Action<object> next) { Choices = rows.ToList(); Next = next; }
+        private void Confirm(string title, string help, Action confirm) { Accept = confirm; }
         internal static int Actions;
         internal void Perform(Action action) => action();
         string IPanelSource.Resources => "100";
@@ -66,6 +66,11 @@ namespace RoyalAuthority
         }
         IEnumerable<Record> IPanelSource.List(Section section, int sort, bool cooling)
         {
+            if (section == Section.Marriage || section == Section.Patrol)
+            {
+                foreach (var item in section == Section.Marriage ? MarriageRows() : PatrolRows()) yield return item;
+                yield break;
+            }
             yield return new Record { Title = "test", First = () => Actions++ };
         }
 

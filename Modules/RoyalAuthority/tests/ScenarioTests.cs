@@ -54,6 +54,8 @@ namespace RoyalAuthority
             Check(loaded.Clans.Count == 0, "empty save");
             PanelTests.Run();
             Authority.CheckIntrigue(Check);
+            Authority.CheckPatrol(Check);
+            Authority.CheckMarriage(Check);
             Console.WriteLine($"RoyalAuthority: {count} offline policy checks passed.");
         }
     }

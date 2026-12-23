@@ -11,5 +11,8 @@
     <Compile Include="../src/LedgerVM.cs" Link="LedgerVM.cs" />
     <Compile Include="../src/IntrigueRules.cs" Link="IntrigueRules.cs" />
     <Compile Include="../src/Intrigue.cs" Link="Intrigue.cs" />
+    <Compile Include="../src/Patrol.cs" Link="Patrol.cs" />
+    <Compile Include="../src/PatrolRules.cs" Link="PatrolRules.cs" />
+    <Compile Include="../src/Marriage.cs" Link="Marriage.cs" />
   </ItemGroup>
 </Project>

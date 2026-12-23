@@ -35,7 +35,7 @@ namespace RoyalAuthority
         [DataSourceProperty] public string Value { get; }
     }
 
-    internal enum Section { Kingdoms, Armies, Forts, Lords, Wanderers, Command, Contracts, Intrigue, Families, Settings }
+    internal enum Section { Kingdoms, Armies, Forts, Lords, Wanderers, Command, Contracts, Intrigue, Families, Settings, Patrol, Marriage }
 
     internal interface IPanelSource
     {
@@ -48,13 +48,13 @@ namespace RoyalAuthority
     {
         private readonly IPanelSource provider;
         private readonly Action<Action> dispatch;
-        private Record selected;
+        private Record selected, relative;
         private int sort;
         private bool cooling;
         private static readonly string[] SortNames = { "全额费用", "忠诚度", "所属国家" };
         private const int PageSize = 9;
-        private static readonly string[] LeftHeaders = { "王国", "统帅与兵力", "领地与王国", "贵族", "流浪者与同伴", "军团与统帅", "雇佣军家族", "城镇与王国", "家族", "王权设置" };
-        private static readonly string[] RightHeaders = { "总兵力与军团", "统帅位置", "领地指标", "所在位置", "所在位置", "军令与目标", "当前雇主", "全额金钱 / 冷却", "自动招募", "当前状态" };
+        private static readonly string[] LeftHeaders = { "王国", "统帅与兵力", "领地与王国", "贵族", "流浪者与同伴", "军团与统帅", "雇佣军家族", "城镇与王国", "家族", "王权设置", "巡防军令与领地", "适婚贵族" };
+        private static readonly string[] RightHeaders = { "总兵力与军团", "统帅位置", "领地指标", "所在位置", "所在位置", "军令与目标", "当前雇主", "全额金钱 / 冷却", "自动招募", "当前状态", "区域与期限", "家族与王国" };
         private readonly Action setOpen, setClosed;
         private List<Record> source = new List<Record>(), rows = new List<Record>();
         private Section section;
@@ -95,16 +95,22 @@ namespace RoyalAuthority
         [DataSourceProperty] public bool ShowIntrigue => section == Section.Intrigue;
         [DataSourceProperty] public bool ShowFamilies => section == Section.Families;
         [DataSourceProperty] public bool ShowSettings => section == Section.Settings;
+        [DataSourceProperty] public bool ShowPatrol => section == Section.Patrol;
+        [DataSourceProperty] public bool ShowMarriage => section == Section.Marriage;
+        [DataSourceProperty] public string MarriageHint => relative == null ? "选择一位本家亲属，再为其选择联姻对象。" :
+            $"正在为 {relative.Name} 选择对象。可用空格组合搜索姓名、年龄、家族、文化和王国。";
         [DataSourceProperty] public string SortText => "排序 · " + SortNames[sort];
         [DataSourceProperty] public string FilterText => cooling ? "范围 · 冷却中" : "范围 · 可策反";
         [DataSourceProperty] public string PrimaryText => selected?.Primary ?? "";
-        [DataSourceProperty] public string SecondaryText => selected?.Secondary ?? "";
-        [DataSourceProperty] public bool HasPrimary => selected?.First != null;
-        [DataSourceProperty] public bool HasSecondary => selected?.Second != null;
+        [DataSourceProperty] public string SecondaryText => relative != null ? "重选亲属" : selected?.Secondary ?? "";
+        [DataSourceProperty] public bool HasPrimary => selected?.Candidates != null || selected?.First != null;
+        [DataSourceProperty] public bool HasSecondary => relative != null || selected?.Second != null;
         [DataSourceProperty] public string Note => selected?.Hint ?? (ShowKingdoms ?
             "总兵力含野战部队、驻军和民兵，军团人数不重复计算。" :
             ShowIntel && !ShowMetrics ? "野外距离按直线计算。上次记录仅供参考。" : "");
         [DataSourceProperty] public string EmptyText => Search.Length > 0 ? "没有匹配的记录，请更换关键词" :
+            ShowMarriage ? (relative == null ? "暂无符合原版条件的本家亲属" : "暂无符合原版条件的对象") :
+            ShowPatrol ? "暂无可巡防的本国城镇或城堡" :
             ShowIntrigue && cooling ? "暂无冷却中的城镇" : ShowCommand ? "暂无可委任的统帅或军团" : "暂无符合条件的记录";
         [DataSourceProperty] public string Metric => "排序 · " + Intel.Metrics[metric];
         [DataSourceProperty] public string Direction => ascending ? "从低到高" : "从高到低";
@@ -136,6 +142,7 @@ namespace RoyalAuthority
             if (!Reading) return;
             Reading = false;
             setClosed();
+            relative = null;
             source.Clear();
             rows.Clear();
             Navigate(0);
@@ -160,8 +167,18 @@ namespace RoyalAuthority
         public void ExecuteSettings() => Select(Section.Settings);
         public void ExecuteSort() { sort = (sort + 1) % SortNames.Length; RefreshRows(); }
         public void ExecuteCooling() { cooling = !cooling; RefreshRows(); }
-        public void ExecutePrimary() => Run(selected?.First);
-        public void ExecuteSecondary() => Run(selected?.Second);
+        public void ExecutePatrol() => Select(Section.Patrol);
+        public void ExecuteMarriage() => Select(Section.Marriage);
+        public void ExecutePrimary()
+        {
+            if (Reading && selected?.Candidates != null) Select(Section.Marriage, selected);
+            else Run(selected?.First);
+        }
+        public void ExecuteSecondary()
+        {
+            if (relative != null) ExecuteMarriage();
+            else Run(selected?.Second);
+        }
         private void Run(Action command)
         {
             if (!Reading || command == null) return;
@@ -176,8 +193,9 @@ namespace RoyalAuthority
         public void ExecutePrevious() => Navigate(page - 1);
         public void ExecuteNext() => Navigate(page + 1);
 
-        private void Select(Section target)
+        private void Select(Section target, Record familyMember = null)
         {
+            relative = familyMember;
             section = target;
             query = "";
             OnPropertyChanged(nameof(Search));
@@ -216,6 +234,9 @@ namespace RoyalAuthority
                     case Section.Wanderers:
                         source = Intel.People(section == Section.Lords).OrderBy(h => h.Name?.ToString()).Select(data.Person).ToList();
                         break;
+                    case Section.Marriage when relative != null:
+                        source = relative.Candidates().ToList();
+                        break;
                     default:
                         source = provider.List(section, sort, cooling).ToList();
                         break;
@@ -228,7 +249,7 @@ namespace RoyalAuthority
             foreach (var key in new[] { nameof(LeftHeader), nameof(RightHeader), nameof(ShowKingdoms),
                 nameof(ShowArmies), nameof(ShowMetrics), nameof(ShowLords), nameof(ShowWanderers),
                 nameof(ShowIntel), nameof(ShowCommand), nameof(ShowContracts), nameof(ShowIntrigue),
-                nameof(ShowFamilies), nameof(ShowSettings), nameof(SortText), nameof(FilterText), nameof(Resources),
+                nameof(ShowFamilies), nameof(ShowSettings), nameof(ShowPatrol), nameof(ShowMarriage), nameof(MarriageHint), nameof(SortText), nameof(FilterText), nameof(Resources),
                 nameof(Note), nameof(Metric), nameof(Direction), nameof(Kind) })
                 OnPropertyChanged(key);
             Filter();
@@ -237,7 +258,8 @@ namespace RoyalAuthority
         private int Pages => Math.Max(1, (rows.Count + PageSize - 1) / PageSize);
         private void Filter()
         {
-            rows = source.Where(r => r.Matches(query)).ToList();
+            var terms = ShowMarriage ? query.Split(new[] { ' ', '　' }, StringSplitOptions.RemoveEmptyEntries) : new[] { query };
+            rows = source.Where(r => terms.All(r.Matches)).ToList();
             Navigate(0);
         }
         private void Navigate(int number)

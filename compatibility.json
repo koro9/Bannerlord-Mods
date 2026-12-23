@@ -18,17 +18,23 @@
       "platform": "Win64_Shipping_Client",
       "save": {
         "grade": "unverified",
-        "existingSave": "load_passed",
+        "existingSave": "pending_test",
         "safeUninstall": "pending_test",
         "newGameRequired": false
       },
-      "runtime": "startup_and_map_passed",
-      "testedVersion": "0.3.0",
-      "previousTest": {
-        "version": "0.1.0",
-        "runtime": "startup_and_map_passed",
-        "existingSave": "load_passed"
-      }
+      "runtime": "pending_test",
+      "previousTests": [
+        {
+          "version": "0.1.0",
+          "runtime": "startup_and_map_passed",
+          "existingSave": "load_passed"
+        },
+        {
+          "version": "0.3.0",
+          "runtime": "startup_and_map_passed",
+          "existingSave": "load_passed"
+        }
+      ]
     },
     "CustomEliteTroops": {
       "game": "1.5.7.125802",

@@ -14,10 +14,11 @@ namespace TaleWorlds.CampaignSystem
 {
     public record struct CampaignVec2(float X, float Y)
     {
+        public float DistanceSquared(CampaignVec2 b) => (X-b.X)*(X-b.X)+(Y-b.Y)*(Y-b.Y);
         public bool IsValid() => X != -1;
     }
     public class CultureObject { public string Name; public List<int> RebelliousHeroTemplates = new() { 1 }; }
-    public class Clan { public static Clan PlayerClan = new(); public float Influence; public CultureObject Culture; public bool IsRebelClan; public Kingdom Kingdom; public string Name; }
+    public partial class Clan { public static Clan PlayerClan = new(); public float Influence; public CultureObject Culture; public bool IsRebelClan; public Kingdom Kingdom; public string Name; }
     public class Kingdom
     {
         public static List<Kingdom> All = new();
@@ -37,7 +38,7 @@ namespace TaleWorlds.CampaignSystem
         public string Name;
         public float Cohesion;
     }
-    public class Hero
+    public partial class Hero
     {
         public static List<Hero> AllAliveHeroes = new();
         public static Hero MainHero;
@@ -54,7 +55,7 @@ namespace TaleWorlds.CampaignSystem
 }
 namespace TaleWorlds.CampaignSystem.Settlements
 {
-    public class Settlement
+    public partial class Settlement
     {
         public static List<Settlement> All = new();
         public static Settlement CurrentSettlement;
@@ -83,12 +84,12 @@ namespace TaleWorlds.CampaignSystem.Party
     {
         public string Name;
         public bool IsMobile, IsSettlement;
-        public object MapEvent, SiegeEvent;
+        public Raid MapEvent; public object SiegeEvent; public float EstimatedStrength;
         public Settlement Settlement;
         public MobileParty MobileParty;
     }
     public class Roster { public int TotalManCount, TotalWounded; }
-    public class MobileParty
+    public partial class MobileParty
     {
         public static List<MobileParty> All = new();
         public static MobileParty MainParty = new();

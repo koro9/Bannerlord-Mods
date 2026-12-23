@@ -15,8 +15,8 @@
       "id": "RoyalAuthority",
       "name": "王权与军令",
       "category": "王国管理",
-      "summary": "军事情报、委任攻城、远程雇佣、城市策反、招兵与授地设置",
-      "version": "0.3.0",
+      "summary": "区域巡防、远程联姻、军事情报、委任攻城、远程雇佣、城市策反、招兵与授地设置",
+      "version": "0.4.0",
       "status": "alpha",
       "dependencies": [],
       "resources": [
