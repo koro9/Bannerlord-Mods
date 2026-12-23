@@ -21,7 +21,8 @@ class CatalogTests(unittest.TestCase):
 
     def test_launcher_manifests(self):
         mods = catalog(self.root)
-        for key, title in (("DynastyBranches", "Dynasty Branches"), ("RoyalAuthority", "Royal Authority")):
+        for key, title in (("DynastyBranches", "Dynasty Branches"), ("RoyalAuthority", "Royal Authority"),
+                           ("CustomEliteTroops", "Custom Elite Troops")):
             with self.subTest(module=key):
                 mod = mods[key]
                 xml = ET.parse(mod["path"] / "SubModule.xml")
@@ -109,6 +110,43 @@ class CatalogTests(unittest.TestCase):
         db["mods"][0]["resources"] = ["GUI/Prefabs/../../SubModule.xml"]
         path.write_text(json.dumps(db), encoding="utf8")
         with self.assertRaisesRegex(ValueError, "invalid prefab path"):
+            catalog(self.root)
+
+    def test_elite_roster_and_archive(self):
+        mod = catalog(self.root)["CustomEliteTroops"]
+        folder = mod["path"]
+        manifest = ET.parse(folder / "SubModule.xml")
+        xml = manifest.find("./Xmls/XmlNode/XmlName")
+        self.assertEqual(xml.get("id"), "NPCCharacters")
+        roster = "ModuleData/" + xml.get("path") + ".xml"
+        self.assertIn(roster, mod["resources"])
+        soldiers = ET.parse(folder / roster).findall("NPCCharacter")
+        self.assertEqual(len(soldiers), 7)
+        self.assertEqual({e.get("id") for e in soldiers},
+                         {"cet_" + c for c in "empire vlandia battania khuzait aserai sturgia nord".split()})
+        for soldier in soldiers:
+            self.assertEqual(soldier.get("occupation"), "Soldier")
+            self.assertEqual(soldier.get("level"), "36")
+            self.assertIsNotNone(soldier.find("Equipments/EquipmentRoster/equipment"))
+            self.assertIsNone(soldier.find("upgrade_targets/upgrade_target"))
+        dll = folder / "src/bin/Release/net472/CustomEliteTroops.dll"
+        dll.parent.mkdir(parents=True)
+        dll.write_bytes(b"MZ-test-only")
+        package(mod, self.root)
+        prefix = "Modules/CustomEliteTroops/"
+        with ZipFile(self.root / archive(mod)) as z:
+            self.assertEqual(set(z.namelist()), {prefix + f for f in mod["resources"] + [
+                "README.md", "README.en.md", "SubModule.xml", "bin/Win64_Shipping_Client/CustomEliteTroops.dll"]})
+            for resource in mod["resources"]:
+                self.assertEqual(z.read(prefix + resource), (folder / resource).read_bytes())
+
+    def test_missing_elite_files_fail_validation(self):
+        path = self.root / "mods.json"
+        data = json.loads(path.read_text(encoding="utf8"))
+        mod = next(m for m in data["mods"] if m["id"] == "CustomEliteTroops")
+        mod["resources"].remove("ModuleData/cet_troops.xml")
+        path.write_text(json.dumps(data), encoding="utf8")
+        with self.assertRaisesRegex(ValueError, "incomplete resource list"):
             catalog(self.root)
 
     def test_independent_archive(self):

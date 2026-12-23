@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Set BonusSkillPoints to a multiple of ten from 0 to 1000. -->
+<CustomEliteTroops BonusSkillPoints="50" Preview3D="true" />

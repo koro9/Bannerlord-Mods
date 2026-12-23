@@ -33,7 +33,8 @@ def catalog(root=ROOT):
     db = load(root / "compatibility.json")
     mods = {item["id"]: item for item in records}
     check(mods and len({key.casefold() for key in mods}) == len(records), "Missing or duplicate mod ID")
-    on_disk = {p.name for p in (root / "Modules").iterdir() if p.is_dir() and not p.name.startswith(".")}
+    on_disk = {p.name for p in (root / "Modules").iterdir() if p.is_dir() and not p.name.startswith(".")
+               and not (p.name in db.get("retired", {}) and not (p / "SubModule.xml").exists())}
     check(on_disk == set(mods) == set(db["targets"]), "Module folders, mods.json and targets differ")
     retired = db.get("retired", {})
     for old, successor in retired.items():
@@ -73,11 +74,20 @@ def validate(m):
     key, path, version = m["id"], m["path"], m["version"]
     resources = m.get("resources", [])
     check(isinstance(resources, list) and len(resources) == len(set(resources)), f"{key}: invalid resources")
+    extra = {}
+    if key == "CustomEliteTroops":
+        extra = {"ModuleData/cet_troops.xml": "NPCCharacters", "Settings.xml": "CustomEliteTroops"}
+        required = set(extra) | {"GUI/Prefabs/EliteParty.xml", "GUI/Prefabs/EliteWorkshop.xml"}
+        check(required <= set(resources), f"{key}: incomplete resource list")
     for resource in resources:
-        check(re.fullmatch(r"GUI/Prefabs/[A-Za-z0-9_]+\.xml", resource), f"{key}: invalid prefab path")
+        check(resource in extra or re.fullmatch(r"GUI/Prefabs/[A-Za-z0-9_]+\.xml", resource), f"{key}: invalid prefab path")
         file = path / resource
-        check(file.is_file() and file.resolve() == path.resolve() / resource, f"{key}: missing or linked prefab")
-        check(ET.parse(file).find("./Window/Widget") is not None, f"{key}: invalid prefab")
+        check(file.is_file() and file.resolve() == path.resolve() / resource, f"{key}: missing or linked prefab or data file")
+        root = ET.parse(file).getroot()
+        if resource in extra:
+            check(root.tag == extra[resource], f"{key}: invalid data file")
+        else:
+            check(root.find("./Window/Widget") is not None, f"{key}: invalid prefab")
     src = path / "src"
     xml = ET.parse(path / "SubModule.xml")
     for selector, expected in [("Id", key), ("Version", "v" + version), (".//DLLName", key + ".dll"),

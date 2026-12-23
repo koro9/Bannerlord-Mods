@@ -29,6 +29,17 @@
         "runtime": "startup_and_map_passed",
         "existingSave": "load_passed"
       }
+    },
+    "CustomEliteTroops": {
+      "game": "1.5.7.125802",
+      "platform": "Win64_Shipping_Client",
+      "save": {
+        "grade": "unverified",
+        "existingSave": "pending_test",
+        "safeUninstall": "pending_test",
+        "newGameRequired": false
+      },
+      "runtime": "pending_test"
     }
   },
   "releases": [

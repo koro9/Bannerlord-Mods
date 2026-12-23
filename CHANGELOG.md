@@ -1,5 +1,10 @@
 # 项目更新记录
 
+## 自建禁军 v0.1.0 · 霸主 v1.5.7.125802 · 首次实测候选
+
+- 新增独立模组，支持六阶贵族兵付费晋升、装备与熟练度编辑、全员同步换装和名册还原。
+- 大地图按左 Ctrl + F10 打开。请使用普通战役副本，Windows 实测和卸载验证尚未完成。
+
 ## 王权与军令 v0.3.0 · 霸主 v1.5.7.125802 · 合并预览版
 
 - [Steam 创意工坊预览版](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188) 已公开。可查看[王权与军令实机截图](Docs/Screenshots/RoyalAuthority/README.md)和[宗族分封实机截图](Docs/Screenshots/DynastyBranches/README.md)。

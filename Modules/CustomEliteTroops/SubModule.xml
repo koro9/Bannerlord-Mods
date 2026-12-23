@@ -1,0 +1,34 @@
+<Module>
+  <Name value="Custom Elite Troops"/>
+  <Id value="CustomEliteTroops"/>
+  <Version value="v0.1.0"/>
+  <DefaultModule value="false"/>
+  <ModuleCategory value="Singleplayer"/>
+  <SingleplayerModule value="true"/>
+  <MultiplayerModule value="false"/>
+  <DependedModules>
+    <DependedModule Id="Native" DependentVersion="v1.5.7" Optional="false"/>
+    <DependedModule Id="SandBoxCore" DependentVersion="v1.5.7" Optional="false"/>
+    <DependedModule Id="Sandbox" DependentVersion="v1.5.7" Optional="false"/>
+  </DependedModules>
+  <SubModules>
+    <SubModule>
+      <Name value="Custom Elite Troops"/>
+      <DLLName value="CustomEliteTroops.dll"/>
+      <SubModuleClassType value="CustomEliteTroops.Entry"/>
+      <Tags>
+        <Tag key="DedicatedServerType" value="none"/>
+        <Tag key="IsNoRenderModeElement" value="false"/>
+      </Tags>
+    </SubModule>
+  </SubModules>
+  <Xmls>
+    <XmlNode>
+      <XmlName id="NPCCharacters" path="cet_troops" />
+      <IncludedGameTypes>
+        <GameType value="Campaign" />
+        <GameType value="CampaignStoryMode" />
+      </IncludedGameTypes>
+    </XmlNode>
+  </Xmls>
+</Module>

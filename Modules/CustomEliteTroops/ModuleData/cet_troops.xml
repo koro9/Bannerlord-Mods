@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<NPCCharacters>
+  <!-- Static, save-stable identities. Never attach these to the vanilla upgrade tree. -->
+  <NPCCharacter id="cet_empire" name="{=!}禁军 · empire" level="36" default_group="Infantry"
+                occupation="Soldier" culture="Culture.empire" is_hidden_encyclopedia="true">
+    <face><face_key_template value="BodyProperty.fighter_empire" /></face>
+    <skills>
+      <skill id="OneHanded" value="100" />
+      <skill id="Athletics" value="100" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster><equipment slot="Item0" id="Item.pugio" /></EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="cet_vlandia" name="{=!}禁军 · vlandia" level="36" default_group="Infantry"
+                occupation="Soldier" culture="Culture.vlandia" is_hidden_encyclopedia="true">
+    <face><face_key_template value="BodyProperty.fighter_empire" /></face>
+    <skills>
+      <skill id="OneHanded" value="100" />
+      <skill id="Athletics" value="100" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster><equipment slot="Item0" id="Item.pugio" /></EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="cet_battania" name="{=!}禁军 · battania" level="36" default_group="Infantry"
+                occupation="Soldier" culture="Culture.battania" is_hidden_encyclopedia="true">
+    <face><face_key_template value="BodyProperty.fighter_empire" /></face>
+    <skills>
+      <skill id="OneHanded" value="100" />
+      <skill id="Athletics" value="100" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster><equipment slot="Item0" id="Item.pugio" /></EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="cet_khuzait" name="{=!}禁军 · khuzait" level="36" default_group="Infantry"
+                occupation="Soldier" culture="Culture.khuzait" is_hidden_encyclopedia="true">
+    <face><face_key_template value="BodyProperty.fighter_empire" /></face>
+    <skills>
+      <skill id="OneHanded" value="100" />
+      <skill id="Athletics" value="100" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster><equipment slot="Item0" id="Item.pugio" /></EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="cet_aserai" name="{=!}禁军 · aserai" level="36" default_group="Infantry"
+                occupation="Soldier" culture="Culture.aserai" is_hidden_encyclopedia="true">
+    <face><face_key_template value="BodyProperty.fighter_empire" /></face>
+    <skills>
+      <skill id="OneHanded" value="100" />
+      <skill id="Athletics" value="100" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster><equipment slot="Item0" id="Item.pugio" /></EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <NPCCharacter id="cet_sturgia" name="{=!}禁军 · sturgia" level="36" default_group="Infantry"
+                occupation="Soldier" culture="Culture.sturgia" is_hidden_encyclopedia="true">
+    <face><face_key_template value="BodyProperty.fighter_empire" /></face>
+    <skills>
+      <skill id="OneHanded" value="100" />
+      <skill id="Athletics" value="100" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster><equipment slot="Item0" id="Item.pugio" /></EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+  <!-- No hard DLC dependency. The campaign binds this reserved slot only if Nord elites exist. -->
+  <NPCCharacter id="cet_nord" name="{=!}禁军 · nord" level="36" default_group="Infantry"
+                occupation="Soldier" culture="Culture.empire" is_hidden_encyclopedia="true">
+    <face><face_key_template value="BodyProperty.fighter_empire" /></face>
+    <skills>
+      <skill id="OneHanded" value="100" />
+      <skill id="Athletics" value="100" />
+    </skills>
+    <upgrade_targets />
+    <Equipments>
+      <EquipmentRoster><equipment slot="Item0" id="Item.pugio" /></EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+</NPCCharacters>

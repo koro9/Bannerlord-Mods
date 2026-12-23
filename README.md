@@ -17,7 +17,10 @@ Windows Steam 单人版 · 霸主 v1.5.7.125802 · 简体中文界面
 | --- | --- | --- | --- | --- | --- |
 | [宗族分封](Modules/DynastyBranches/README.md) · [English](Modules/DynastyBranches/README.en.md) | 分封亲属或同伴，自定义名称和旗帜，查看家族介绍与联姻资格 | v0.3.1<br>正式版 | v1.5.7 | 旧档载入通过 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534)<br>[下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/DynastyBranches-v0.3.1-bl1.5.7/DynastyBranches-v0.3.1-BL1.5.7.zip) |
 | [王权与军令](Modules/RoyalAuthority/README.md) · [English](Modules/RoyalAuthority/README.en.md) | 军事情报、委任攻城、远程雇佣、城市策反、招兵与授地设置 | v0.3.0<br>预览版 | v1.5.7 | 旧档载入通过 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188) |
+| [自建禁军](Modules/CustomEliteTroops/README.md) · [English](Modules/CustomEliteTroops/README.en.md) | 六阶贵族兵付费晋升，自定义装备、编队和熟练度，全员同步 | v0.1.0<br>预览版 | v1.5.7 | 待实测 | [查看源码](Modules/CustomEliteTroops/src) |
 <!-- mods:end -->
+
+**自建禁军** 首次测试请保留原档并使用副本。在空闲大地图按 **左 Ctrl + F10**，详见[安装与实测说明](Modules/CustomEliteTroops/README.md)。
 
 **王权与军令** 已与宗族分封一起在 Windows Steam 版通过启动和旧档载入测试，成功进入大地图。城市策反、另存重载和安全卸载仍待验证。预览版已在 Steam 创意工坊公开。
 
