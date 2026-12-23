@@ -1,5 +1,10 @@
 # 项目更新记录
 
+## 自建兵种 · Steam 创意工坊预览版
+
+- [自建兵种 | Custom Elite Troops](https://steamcommunity.com/sharedfiles/filedetails/?id=3861775213) 上架，包含兵名、装备属性、熟练度重分和晋升人数修复。模组 ID 与游戏内面板名称保持不变。
+- 新增[三张实机截图](Docs/Screenshots/CustomEliteTroops/README.md)，展示神机营、陷阵营和战场列阵。
+
 ## 王权与军令、自建禁军 · 源码更新
 
 - 王权与军令允许国王免费解散未交战、未围城的本国军团，保留撤回军令和更改目标。修复搜索框绑定。

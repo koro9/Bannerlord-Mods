@@ -26,7 +26,8 @@
     },
     {
       "id": "CustomEliteTroops",
-      "name": "自建禁军",
+      "name": "自建兵种",
+      "workshopId": "3861775213",
       "category": "战争与军事",
       "summary": "六阶贵族兵付费晋升，自定义装备、编队和熟练度，全员同步",
       "version": "0.1.0",

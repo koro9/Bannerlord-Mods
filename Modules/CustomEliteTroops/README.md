@@ -1,14 +1,20 @@
-# 自建禁军 · Custom Elite Troops
+# 自建兵种 · Custom Elite Troops
 
 [English](README.en.md) · koro · v0.1.0 · Windows Steam 单人正式版 v1.5.7.125802
 
 **v0.1.0 已在 Windows Steam 版实测启动、载入旧档进入大地图和打开装备面板。** 兵种会写入战役，请保留原档，使用普通战役副本测试。
 
-以下说明对应 main 最新源码。已发布的 v0.1.0 ZIP 不含本次熟练度重分、装备库和晋升人数修订。
+[Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3861775213) · [3 张实机截图](https://github.com/koro9/Bannerlord-Mods/tree/main/Docs/Screenshots/CustomEliteTroops) · [源码](src)
+
+[![神机营的兵种设计](../../Docs/Screenshots/CustomEliteTroops/01-Shenji.jpg)](https://github.com/koro9/Bannerlord-Mods/tree/main/Docs/Screenshots/CustomEliteTroops)
+
+工坊名称为「自建兵种」，游戏面板沿用「自建禁军」。以下说明对应工坊预览版。GitHub 早期同版本 ZIP 不含熟练度重分、装备属性和输入框修复，建议优先使用工坊版。
 
 ## 安装
 
-退出游戏，把 ZIP 内的 `Modules` 合并到游戏根目录。确认 `Modules/CustomEliteTroops/SubModule.xml` 只嵌套一层。在单人启动器勾选 **Custom Elite Troops**，排在 Native、SandBoxCore、Sandbox 后。独立使用，无需其他模组或额外的 Harmony。保留旧档原有依赖。
+退出游戏，订阅工坊条目并等待下载完成。在单人启动器中勾选 **Custom Elite Troops**，排在 Native、SandBoxCore、Sandbox 后。无需其他模组或额外安装 Harmony。保留旧档原有依赖。
+
+安装过手动版时，请先将原有的 `Modules/CustomEliteTroops` 备份到游戏目录外。选择手动安装时，解压 ZIP 并将 `Modules` 合并到游戏根目录。两种方式只用一种。
 
 ## 功能介绍
 

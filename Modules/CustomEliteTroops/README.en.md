@@ -1,14 +1,16 @@
-# Custom Elite Troops · 自建禁军
+# Custom Elite Troops · 自建兵种
 
 [简体中文](README.md) · koro · v0.1.0 · Windows Steam single-player release v1.5.7.125802
 
 **Windows Steam playtest of v0.1.0** confirmed startup, loading an existing save into the campaign map and opening the equipment editor. The interface is in Simplified Chinese. Keep your original save and test on a copy.
 
-This guide describes the latest source on main. The published v0.1.0 ZIP predates the skill redistribution, armory updates and promotion count fix. The changes passed offline tests. Reloading a newly saved campaign and long-term play still need verification.
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3861775213) · [3 gameplay screenshots](https://github.com/koro9/Bannerlord-Mods/tree/main/Docs/Screenshots/CustomEliteTroops) · [Source](src)
+
+The Workshop title is 自建兵种. The in-game panel still reads 自建禁军. This guide describes the Workshop preview. The older v0.1.0 ZIP predates skill redistribution, armory updates and input fixes. Reloading a new save and long-term play still need verification.
 
 ## Installation
 
-Exit the game and merge the ZIP's `Modules` folder into the game root. Check for `Modules/CustomEliteTroops/SubModule.xml`. Enable **Custom Elite Troops** after Native, SandBoxCore and Sandbox in the single-player launcher. No other mod or separate Harmony install is required. Keep your save's existing dependencies.
+Exit the game, subscribe on Steam and wait for the download. Enable **Custom Elite Troops** after Native, SandBoxCore and Sandbox. No other mod or separate Harmony install is required. Keep your save's existing dependencies. Back up any previous manual installation outside the game folder. For manual installation, merge the ZIP's `Modules` folder into the game root. Use only one installation method.
 
 ## Features
 
