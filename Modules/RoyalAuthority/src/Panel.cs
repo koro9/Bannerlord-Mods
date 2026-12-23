@@ -23,13 +23,8 @@ namespace RoyalAuthority
                     foreach (var row in MarriageRows()) yield return row;
                     break;
                 case Section.Command:
+                    foreach (var row in CommandArmies()) yield return row;
                     var data = new Intel();
-                    foreach (var order in orders.Where(o => o.Army?.LeaderParty?.IsActive == true && o.Army.LeaderParty.Army == o.Army))
-                    {
-                        var entry = data.Force(order.Army);
-                        entry.Summary = "攻城 · " + order.Target.Name;
-                        yield return entry;
-                    }
                     foreach (var p in MobileParty.All.Where(Commander).OrderByDescending(x => x.MemberRoster.TotalManCount))
                     {
                         var payer = p.LeaderHero.Clan;
@@ -108,6 +103,9 @@ namespace RoyalAuthority
             }
             else if (row.Subject is Army army)
             {
+                row.First = row.Second = null;
+                row.Hint = null;
+                OfferDisband(row, army);
                 var order = orders.FirstOrDefault(o => o.Army == army);
                 if (!CanDirect(army)) return;
                 row.Primary = order == null ? "指定攻城目标" : "更改目标";
@@ -116,7 +114,7 @@ namespace RoyalAuthority
                 {
                     row.Secondary = "撤回军令";
                     row.Second = () => Recall(order);
-                    row.Hint = $"进攻 {order.Target.Name}，剩余 {Math.Max(0, (order.Deadline - CampaignTime.Now.ToHours) / 24):0.#} 天。";
+                    row.Hint = row.Hint ?? $"进攻 {order.Target.Name}，剩余 {Math.Max(0, (order.Deadline - CampaignTime.Now.ToHours) / 24):0.#} 天。";
                 }
             }
         }

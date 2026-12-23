@@ -23,7 +23,7 @@ namespace RoyalAuthority
         internal double Sort;
         internal object Subject;
         internal string Hint, Primary, Secondary;
-        internal Action First, Second;
+        internal Action First, Second, Disband;
         internal Func<IEnumerable<Record>> Candidates { get; set; }
         internal bool Matches(string term) => string.IsNullOrWhiteSpace(term) ||
             (Title + " " + Summary + " " + Tags + " " + Location?.Label).IndexOf(term.Trim(), StringComparison.OrdinalIgnoreCase) >= 0;

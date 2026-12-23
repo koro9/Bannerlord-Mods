@@ -56,6 +56,7 @@ namespace RoyalAuthority
             Authority.CheckIntrigue(Check);
             Authority.CheckPatrol(Check);
             Authority.CheckMarriage(Check);
+            Authority.CheckDisband(Check);
             Console.WriteLine($"RoyalAuthority: {count} offline policy checks passed.");
         }
     }

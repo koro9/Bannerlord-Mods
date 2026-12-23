@@ -21,6 +21,14 @@ namespace CustomEliteTroops
             {
                 var xml=XDocument.Load(Path.Combine(AppContext.BaseDirectory,name+".xml"));
                 var model=name=="EliteParty"?typeof(PartyLinkVM):typeof(WorkshopVM);
+                if (name=="EliteWorkshop")
+                {
+                    // Gauntlet uses * for prefab parameters. Only @ binds to the view model.
+                    var fields=xml.Descendants("EditableTextWidget").ToArray();
+                    foreach(var key in new[]{"TroopName","Price","Amount","Search"})
+                        check(fields.Count(w=>(string)w.Attribute("RealText")=="@"+key && w.Attribute("Text")==null)==1 &&
+                            model.GetProperty(key)?.SetMethod?.IsPublic==true,"editable field must write back "+key);
+                }
                 foreach (var attr in xml.Descendants().Attributes())
                 {
                     var element=attr.Parent;
@@ -31,11 +39,10 @@ namespace CustomEliteTroops
                         check(model.GetProperty(attr.Value.Trim('{','}'))!=null,"missing property "+attr.Value);
                     if(attr.Name=="Command.Click")
                         check(row.GetMethod(attr.Value,Type.EmptyTypes)!=null,"missing command "+attr.Value);
-                    if(attr.Value.StartsWith("@")||attr.Value.StartsWith("*"))
+                    if(attr.Value.StartsWith("@"))
                     {
                         var prop=row.GetProperty(attr.Value.Substring(1));
-                        check(prop?.IsDefined(typeof(DataSourcePropertyAttribute),false)==true &&
-                            (attr.Value[0]!='*'||prop.SetMethod?.IsPublic==true),"bad binding "+attr.Value);
+                        check(prop?.IsDefined(typeof(DataSourcePropertyAttribute),false)==true,"bad binding "+attr.Value);
                     }
                 }
             }

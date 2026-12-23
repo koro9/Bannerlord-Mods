@@ -91,6 +91,8 @@ namespace CustomEliteTroops
             var w = item.PrimaryWeapon;
             string weight = $"{item.Weight:0.0#} kg";
             if (item.Type == Kind.HorseHarness) return $"马防 {Protection(item)}   ·   {weight}";
+            // Shield protection is stored on the weapon, not the wearable armor component.
+            if (item.Type == Kind.Shield && w != null) return $"防护 {w.BodyArmor}";
             if (a != null) return $"头 {a.HeadArmor}   身 {a.BodyArmor}   臂 {a.ArmArmor}   腿 {a.LegArmor}   ·   {weight}";
             if (h != null) return $"速度 {h.Speed} · 操控 {h.Maneuver}";
             if (w == null) return weight;

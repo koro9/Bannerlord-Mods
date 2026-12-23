@@ -103,6 +103,7 @@ namespace RoyalAuthority
         [DataSourceProperty] public string FilterText => cooling ? "范围 · 冷却中" : "范围 · 可策反";
         [DataSourceProperty] public string PrimaryText => selected?.Primary ?? "";
         [DataSourceProperty] public string SecondaryText => relative != null ? "重选亲属" : selected?.Secondary ?? "";
+        [DataSourceProperty] public bool HasDisband => selected?.Disband != null;
         [DataSourceProperty] public bool HasPrimary => selected?.Candidates != null || selected?.First != null;
         [DataSourceProperty] public bool HasSecondary => relative != null || selected?.Second != null;
         [DataSourceProperty] public string Note => selected?.Hint ?? (ShowKingdoms ?
@@ -174,6 +175,7 @@ namespace RoyalAuthority
             if (Reading && selected?.Candidates != null) Select(Section.Marriage, selected);
             else Run(selected?.First);
         }
+        public void ExecuteDisband() => Run(selected?.Disband);
         public void ExecuteSecondary()
         {
             if (relative != null) ExecuteMarriage();
@@ -289,9 +291,9 @@ namespace RoyalAuthority
             if (item?.Subject != null)
             {
                 try { provider.Decorate(item); }
-                catch (Exception ex) { item.First = item.Second = null; item.Hint = "操作不可用 · " + ex.GetType().Name; }
+                catch (Exception ex) { item.First = item.Second = item.Disband = null; item.Hint = "操作不可用 · " + ex.GetType().Name; }
             }
-            foreach (var key in new[] { nameof(PrimaryText), nameof(SecondaryText), nameof(HasPrimary), nameof(HasSecondary), nameof(Note) })
+            foreach (var key in new[] { nameof(PrimaryText), nameof(SecondaryText), nameof(HasPrimary), nameof(HasSecondary), nameof(HasDisband), nameof(Note) })
                 OnPropertyChanged(key);
             DetailName = item?.Name ?? item?.Title ?? "没有符合条件的记录";
             Subtitle = item?.Subtitle ?? "";

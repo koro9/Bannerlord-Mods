@@ -18,14 +18,6 @@ namespace RoyalAuthority
         internal static bool Controls(Clan clan) => clan != null && !clan.IsEliminated &&
             (clan == Clan.PlayerClan || (Ruler && clan.Kingdom == Realm && !clan.IsUnderMercenaryService && clan.IsNoble));
 
-        private sealed class Order
-        {
-            internal Army Army;
-            internal Settlement Target;
-            internal double Deadline;
-        }
-        private readonly List<Order> orders = new List<Order>();
-
         public override void RegisterEvents()
         {
             CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, Advance);

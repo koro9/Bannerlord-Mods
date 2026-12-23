@@ -38,7 +38,7 @@
                 <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="343" SuggestedHeight="52" MarginLeft="1006" MarginTop="28" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#150F0CE0" />
                 <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="343" SuggestedHeight="52" MarginLeft="1006" MarginTop="28" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
                 <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="25" SuggestedHeight="24" MarginLeft="1023" MarginTop="42" Sprite="Encyclopedia\icon_search" DoNotAcceptEvents="true" />
-                <EditableTextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="277" SuggestedHeight="50" MarginLeft="1062" MarginTop="29" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="21" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="*Search" MaxLength="48" DefaultSearchText="搜索名称、王国或地点" />
+                <EditableTextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="277" SuggestedHeight="50" MarginLeft="1062" MarginTop="29" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="21" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" RealText="@Search" MaxLength="48" DefaultSearchText="搜索名称、王国或地点" />
                 <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="90" SuggestedHeight="52" MarginLeft="1360" MarginTop="28">
                   <Children>
                     <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="90" SuggestedHeight="52" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#231A13DF" />
@@ -229,7 +229,7 @@
                     </Widget>
                   </Children>
                 </Widget>
-                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1360" SuggestedHeight="70" MarginLeft="70" MarginTop="165" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#E3D5BBFF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="选择统帅组建军团，或选中现有攻城军团调整目标。征召费用由统帅家族承担。" DoNotAcceptEvents="true" IsVisible="@ShowCommand" />
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1360" SuggestedHeight="70" MarginLeft="70" MarginTop="165" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#E3D5BBFF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="选择统帅组军，或调整攻城军令。仅国王可解散未交战、未围城的本国军团，不扣影响力或关系。" DoNotAcceptEvents="true" IsVisible="@ShowCommand" />
                 <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1360" SuggestedHeight="70" MarginLeft="70" MarginTop="165" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#E3D5BBFF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="选择城镇或城堡派遣巡防。已下达的军令排在前面，可查看进度或撤销。" DoNotAcceptEvents="true" IsVisible="@ShowPatrol" />
                 <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1360" SuggestedHeight="70" MarginLeft="70" MarginTop="165" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#E3D5BBFF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="@MarriageHint" DoNotAcceptEvents="true" IsVisible="@ShowMarriage" />
                 <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1360" SuggestedHeight="70" MarginLeft="70" MarginTop="165" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#E3D5BBFF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="选择雇佣军查看报酬与签约条件。非敌对国家的在约雇佣军也可转签。" DoNotAcceptEvents="true" IsVisible="@ShowContracts" />
@@ -325,6 +325,17 @@
                   </ItemTemplate>
                 </ListPanel>
                 <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="470" SuggestedHeight="85" MarginLeft="951" MarginTop="744" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="20" Brush.FontColor="#CEBDA1FF" Brush.TextHorizontalAlignment="Left" Brush.TextVerticalAlignment="Center" Text="@Note" DoNotAcceptEvents="true" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="471" SuggestedHeight="54" MarginLeft="948" MarginTop="686" IsVisible="@HasDisband">
+                  <Children>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="471" SuggestedHeight="54" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#59271DDD" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="471" SuggestedHeight="54" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
+                    <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="471" SuggestedHeight="54" Brush="Encyclopedia.ListButton" Command.Click="ExecuteDisband">
+                      <Children>
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="457" SuggestedHeight="54" MarginLeft="7" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="解散军团" DoNotAcceptEvents="true" />
+                      </Children>
+                    </ButtonWidget>
+                  </Children>
+                </Widget>
                 <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="225" SuggestedHeight="54" MarginLeft="948" MarginTop="838" IsVisible="@HasPrimary">
                   <Children>
                     <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="225" SuggestedHeight="54" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#231A13DF" />

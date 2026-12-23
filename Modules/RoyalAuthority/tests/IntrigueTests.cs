@@ -58,6 +58,7 @@ namespace RoyalAuthority
         string IPanelSource.Resources => "100";
         void IPanelSource.Decorate(Record item)
         {
+            if (item.Subject is Army army) OfferDisband(item, army);
             if (item.Subject is Settlement fort && fort.IsCastle)
             {
                 item.Secondary = "委任攻城";
@@ -66,6 +67,11 @@ namespace RoyalAuthority
         }
         IEnumerable<Record> IPanelSource.List(Section section, int sort, bool cooling)
         {
+            if (section == Section.Command)
+            {
+                foreach (var row in CommandArmies()) yield return row;
+                yield break;
+            }
             if (section == Section.Marriage || section == Section.Patrol)
             {
                 foreach (var item in section == Section.Marriage ? MarriageRows() : PatrolRows()) yield return item;

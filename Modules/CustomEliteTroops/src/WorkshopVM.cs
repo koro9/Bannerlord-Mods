@@ -80,7 +80,13 @@ namespace CustomEliteTroops
         [DataSourceProperty] public string TroopName
         {
             get => draft.Name;
-            set { draft.Name = value ?? ""; OnPropertyChanged(nameof(TroopName)); }
+            set
+            {
+                string next = value ?? "";
+                if (draft.Name == next) return;
+                draft.Name = next;
+                OnPropertyChanged(nameof(TroopName));
+            }
         }
         [DataSourceProperty] public string Price
         {
@@ -300,7 +306,7 @@ namespace CustomEliteTroops
             int n = line.Holders().Sum(p => (p.MemberRoster?.GetTroopCount(line.Guard) ?? 0) + (p.PrisonRoster?.GetTroopCount(line.Guard) ?? 0));
             Ask($"保存「{next.Name}」为{Armory.Roles[(int)kit.Role]}？\n每人 {next.Price:N0} 第纳尔。现有 {n} 人将免费同步，含驻军和俘虏。", () => {
                 state.Save(line, next);
-                drafts.Remove(line); Select(line); Hint("设计已应用，请在游戏中另存战役以保留修改");
+                drafts.Remove(line); Select(line); Hint($"已保存「{next.Name}」，现有同类禁军已同步。请另存战役以保留修改");
             });
         });
         public void ExecutePromote() => Do(() => {

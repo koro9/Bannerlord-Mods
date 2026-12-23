@@ -30,6 +30,7 @@ namespace TaleWorlds.CampaignSystem
     }
     public class Army
     {
+        public bool IsDispersing;
         public List<MobileParty> Parties = new();
         public MobileParty LeaderParty;
         public Hero ArmyOwner;

@@ -16,13 +16,13 @@ Windows Steam 单人版 · 霸主 v1.5.7.125802 · 简体中文界面
 | 模组 | 功能 | 模组版本 | 游戏版本 | 旧档验证 | 获取方式 |
 | --- | --- | --- | --- | --- | --- |
 | [宗族分封](Modules/DynastyBranches/README.md) · [English](Modules/DynastyBranches/README.en.md) | 分封亲属或同伴，自定义名称和旗帜，查看家族介绍与联姻资格 | v0.3.1<br>正式版 | v1.5.7 | 旧档载入通过 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534)<br>[下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/DynastyBranches-v0.3.1-bl1.5.7/DynastyBranches-v0.3.1-BL1.5.7.zip) |
-| [王权与军令](Modules/RoyalAuthority/README.md) · [English](Modules/RoyalAuthority/README.en.md) | 区域巡防、远程联姻、军事情报、委任攻城、远程雇佣、城市策反、招兵与授地设置 | v0.4.0<br>待测试 | v1.5.7 | 待实测 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188)<br>[下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/RoyalAuthority-v0.4.0-bl1.5.7/RoyalAuthority-v0.4.0-BL1.5.7.zip) |
+| [王权与军令](Modules/RoyalAuthority/README.md) · [English](Modules/RoyalAuthority/README.en.md) | 区域巡防、远程联姻、军事情报、委任攻城、远程雇佣、城市策反、招兵与授地设置 | v0.4.0<br>预览版 | v1.5.7 | 旧档载入通过 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188)<br>[下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/RoyalAuthority-v0.4.0-bl1.5.7/RoyalAuthority-v0.4.0-BL1.5.7.zip) |
 | [自建禁军](Modules/CustomEliteTroops/README.md) · [English](Modules/CustomEliteTroops/README.en.md) | 六阶贵族兵付费晋升，自定义装备、编队和熟练度，全员同步 | v0.1.0<br>预览版 | v1.5.7 | 旧档载入通过 | [下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/CustomEliteTroops-v0.1.0-bl1.5.7/CustomEliteTroops-v0.1.0-BL1.5.7.zip) |
 <!-- mods:end -->
 
-**自建禁军 v0.1.0** 已在 Windows Steam 版实测启动、旧档载入和装备面板。按 **左 Ctrl + F10** 打开。[最新源码](Modules/CustomEliteTroops/src) 支持熟练度重分，补全装备属性并修复「最多」后手动改人数的问题。上表的原版 ZIP 尚未包含这些改动。请用存档副本测试，详见[安装与实测说明](Modules/CustomEliteTroops/README.md)。
+**自建禁军 v0.1.0** 已在 Windows Steam 版实测启动、旧档载入和装备面板。按 **左 Ctrl + F10** 打开。[最新源码](Modules/CustomEliteTroops/src) 支持熟练度重分，补全装备属性，修复兵名、人数等输入框并显示盾牌防护与重量。上表的原版 ZIP 尚未包含这些改动。请用存档副本测试，详见[安装与实测说明](Modules/CustomEliteTroops/README.md)。
 
-**王权与军令 v0.4.0 待测试。** 新增区域巡防和远程联姻，请下载 GitHub 测试包，使用存档副本，参阅[操作和验证步骤](Modules/RoyalAuthority/README.md)。Steam 工坊仍为 v0.3.0，已通过启动和旧档载入测试。同一时间只加载一份 Royal Authority。
+**王权与军令 v0.4.0 预览版** 已在工坊发布，启动和旧档载入通过。[最新源码](Modules/RoyalAuthority/src) 新增「解散军团」，仅限国王对未交战、未围城的本国军团使用，不扣影响力或关系。该操作尚未包含在工坊和上表的 ZIP 中，详见[操作说明](Modules/RoyalAuthority/README.md)。
 
 **分封前请先复制存档。** 宗族分封 v0.3.1 已在 Windows Steam 版实测启动、读档进入大地图和亲属分封。分封后另存重载、长期运行及安全卸载仍待验证。
 

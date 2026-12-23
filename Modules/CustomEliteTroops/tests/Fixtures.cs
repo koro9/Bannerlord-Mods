@@ -67,7 +67,7 @@ namespace TaleWorlds.Core
         public bool IsMeleeWeapon,IsRangedWeapon;
         public string ItemUsage="all";
         public WeaponFlags WeaponFlags;
-        public int SwingDamage,ThrustDamage,MissileSpeed,WeaponLength,Accuracy,SwingSpeed;
+        public int SwingDamage,ThrustDamage,MissileSpeed,WeaponLength,Accuracy,SwingSpeed,BodyArmor;
         public int MissileDamage => ThrustDamage;
         public short MaxDataValue;
     }

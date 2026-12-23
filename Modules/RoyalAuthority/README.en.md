@@ -1,8 +1,8 @@
 # Royal Authority
 
-[简体中文](README.md) · koro · v0.4.0 pending in-game testing · Windows Steam single player v1.5.7.125802
+[简体中文](README.md) · koro · v0.4.0 preview · Windows Steam single player v1.5.7.125802
 
-**Test the GitHub v0.4.0 package on a copy of your save.** The Steam Workshop still has v0.3.0. The v0.3.0 preview includes Military Intelligence and passed startup and save loading on Windows Steam. An existing save reached the campaign map with Dynasty Branches enabled and standalone Military Intelligence disabled. Rebellions and reloading a new save still need testing. Back up your original save before upgrading.
+**The v0.4.0 preview is available on Steam Workshop and GitHub.** Startup and loading an existing campaign into the map passed on Windows Steam. The new disband command and search fix are in the latest main source only and still need in-game testing. Back up your original save.
 
 [Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188) · [All 5 screenshots](../../Docs/Screenshots/RoyalAuthority/README.md) · [Source](src)
 
@@ -13,6 +13,7 @@
 Press **Left Ctrl + F9** on the campaign map or **N** and select **军事情报** in the encyclopedia. The panel uses Simplified Chinese. Select a category, search by name and choose a row for details and available actions. The two optional rules start off and are saved per campaign.
 
 - Browse kingdoms, armies, settlements, lords and wanderers. Sort settlements by loyalty, security, garrison, militia, prosperity or food. Intelligence can reveal enemy information early.
+- Only the reigning monarch can disband armies of their own kingdom in Army Command or Military Intelligence → Armies. Vassals cannot use this command even for their own armies. Confirm **解散军团** to release its parties and end its siege orders without spending influence or losing relations. Muster costs are not refunded. Parties in battle or a siege must finish first. The vanilla disband command is unchanged.
 - Choose an attack target from a settlement or redirect or recall an eligible siege army.
 - Put the eligible player clan first before the fief shortlist is cut. Voting and the final decision remain native.
 - As ruler, hire a non-hostile company remotely, including a company under a foreign contract. Review its employer and rate before signing. Busy companies and ordinary vassals are excluded.

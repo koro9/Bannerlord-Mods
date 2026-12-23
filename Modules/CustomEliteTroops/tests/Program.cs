@@ -104,6 +104,10 @@ namespace CustomEliteTroops
             Check(Armory.Summary(bow)=="伤害 95  精度 98  射速 91  箭速 85  长度 118","bow stats");
             sword.PrimaryWeapon.WeaponLength=105;
             Check(Armory.Summary(sword).Contains("长度 105"),"melee reach");
+            var shield=Item("heavy_round_shield",Kind.Shield);
+            shield.Weight=4.7f; shield.PrimaryWeapon.WeaponLength=70;
+            shield.PrimaryWeapon.BodyArmor=9; shield.PrimaryWeapon.MaxDataValue=500;
+            Check(Armory.Summary(shield)=="防护 9" && Armory.WeaponWeight(shield)==$"{4.7f:0.0##} kg","shield protection and weight only");
             var hero=Hero.MainHero;
             hero.Gold=40000;
             var main=MobileParty.MainParty.MemberRoster;
@@ -115,6 +119,11 @@ namespace CustomEliteTroops
             Check(line.Wage==36 && Campaign.Current.Models.PartyWageModel.GetCharacterWage(guard)==36,"double wage");
             var vm=new WorkshopVM(state);
             Check(vm.Cultures.Count==1 && vm.Slots.Count==11 && vm.Stats.Count==8,"editor");
+            vm.Slots[0].ExecutePick(); vm.Flush();
+            vm.Search="heavy_round_shield"; vm.Flush();
+            Check(vm.Goods.Count==1 && vm.Goods[0].Detail=="防护 9" &&
+                vm.Goods[0].Weight==$"{shield.Weight:0.0##} kg","search shield and show only protection and weight");
+            vm.ExecuteClear(); vm.Flush();
             vm.ExecuteResetStats();vm.Flush();vm.ExecuteResetStats();vm.Flush();
             Check(vm.Points.Contains("220 / 220")&&vm.Stats[0].Value=="0 (-170)","reset twice no point gain");
             vm.ExecuteStep();vm.Flush();vm.Stats[7].ExecutePlus();vm.Flush();
@@ -149,9 +158,24 @@ namespace CustomEliteTroops
             vm.ExecuteMax();vm.Flush();vm.ExecutePromote();vm.Flush();vm.ExecuteYes();vm.ExecuteYes();vm.Flush();
             Check(main.GetTroopCount(guard)==10 && line.Available.Total==2 && line.Available.Wounded==2 &&
                 line.Available.Xp==99 && hero.Gold==15000,"single batch, no duplicate");
+            Check(guard.Name.ToString()=="虎狼骑" && vm.TroopName=="虎狼骑","default name before rename");
+            vm.TroopName="陷阵营";
+            vm.ExecuteSave(); vm.Flush();
+            Check(vm.Question.Contains("「陷阵营」") && !vm.Question.Contains("虎狼骑"),"confirm the typed guard name");
+            vm.ExecuteNo(); vm.Flush();
+            Check(guard.Name.ToString()=="虎狼骑" && vm.TroopName=="陷阵营","cancel keeps draft and old roster name");
+            vm.ExecuteSave(); vm.Flush(); vm.ExecuteYes(); vm.Flush();
+            Check(line.Saved.Name=="陷阵营" && guard.Name.ToString()=="陷阵营" && vm.Note.Contains("陷阵营") &&
+                main.GetTroopCount(guard)==10 && hero.Gold==15000,"rename existing guards without another promotion");
+            Check(new WorkshopVM(state).TroopName=="陷阵营","reopen with saved name");
+            var renamed=new IDataStore(); state.SyncData(renamed);
+            line.Apply(line.Initial); // Simulate fresh game templates on load.
+            state=Start(renamed); line=state.Lines.Single();
+            Check(line.Saved.Name=="陷阵营" && line.Guard.Name.ToString()=="陷阵营" &&
+                new WorkshopVM(state).TroopName=="陷阵营","guard name persists across load");
             var old=line.Saved;
             var design=old.Copy();
-            design.Items[10]="";design.Name="陷阵营";
+            design.Items[10]="";
             design.Skills[0]=30;design.Skills[7]=150;
             town.Party.MemberRoster.AddToCounts(guard,5,2,31);
             other.Party.PrisonRoster.AddToCounts(guard,4,1,71);
