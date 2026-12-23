@@ -90,6 +90,13 @@
       "game": "1.5.7.125802",
       "tag": "CustomEliteTroops-v0.1.0-bl1.5.7",
       "sha256": "bf4bad79fdc89a7b95e3d630176e5b7a7e2c921a714b1872e81b4dfaa277bddc"
+    },
+    {
+      "id": "RoyalAuthority",
+      "version": "0.4.0",
+      "game": "1.5.7.125802",
+      "tag": "RoyalAuthority-v0.4.0-bl1.5.7",
+      "sha256": "b1888d61bfdd881950fe3ebd9f626cfd39f7534b9a2fbc90ea0bc88b5bc42b3c"
     }
   ],
   "retired": {

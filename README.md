@@ -16,7 +16,7 @@ Windows Steam 单人版 · 霸主 v1.5.7.125802 · 简体中文界面
 | 模组 | 功能 | 模组版本 | 游戏版本 | 旧档验证 | 获取方式 |
 | --- | --- | --- | --- | --- | --- |
 | [宗族分封](Modules/DynastyBranches/README.md) · [English](Modules/DynastyBranches/README.en.md) | 分封亲属或同伴，自定义名称和旗帜，查看家族介绍与联姻资格 | v0.3.1<br>正式版 | v1.5.7 | 旧档载入通过 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534)<br>[下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/DynastyBranches-v0.3.1-bl1.5.7/DynastyBranches-v0.3.1-BL1.5.7.zip) |
-| [王权与军令](Modules/RoyalAuthority/README.md) · [English](Modules/RoyalAuthority/README.en.md) | 区域巡防、远程联姻、军事情报、委任攻城、远程雇佣、城市策反、招兵与授地设置 | v0.4.0<br>待测试 | v1.5.7 | 待实测 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188) |
+| [王权与军令](Modules/RoyalAuthority/README.md) · [English](Modules/RoyalAuthority/README.en.md) | 区域巡防、远程联姻、军事情报、委任攻城、远程雇佣、城市策反、招兵与授地设置 | v0.4.0<br>待测试 | v1.5.7 | 待实测 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188)<br>[下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/RoyalAuthority-v0.4.0-bl1.5.7/RoyalAuthority-v0.4.0-BL1.5.7.zip) |
 | [自建禁军](Modules/CustomEliteTroops/README.md) · [English](Modules/CustomEliteTroops/README.en.md) | 六阶贵族兵付费晋升，自定义装备、编队和熟练度，全员同步 | v0.1.0<br>待测试 | v1.5.7 | 待实测 | [下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/CustomEliteTroops-v0.1.0-bl1.5.7/CustomEliteTroops-v0.1.0-BL1.5.7.zip) |
 <!-- mods:end -->
 
