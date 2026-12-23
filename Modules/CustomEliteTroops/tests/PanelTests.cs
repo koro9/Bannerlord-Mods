@@ -52,6 +52,38 @@ namespace CustomEliteTroops
             check(map.Layer?.Ledger is WorkshopVM && ScreenManager.Focus==map.Layer &&
                 map.Layer.InputRestrictions.Mask==InputUsageMask.All,"capture on map");
             var old=map.Layer;
+            var vm=(WorkshopVM)old.Ledger;
+            var objects=TaleWorlds.ObjectSystem.MBObjectManager.Instance.Items;
+            ItemObject Cape(string id, int body, int arms, float weight, int price) => new ItemObject
+            {
+                StringId=id, Name=new TaleWorlds.Localization.TextObject(id), Weight=weight, Value=price,
+                ArmorComponent=new ArmorComponent { BodyArmor=body, ArmArmor=arms }
+            };
+            var cape=Cape("sample_cape",7,4,2.9f,1);
+            var heavy=Cape("sample_heavy",8,3,5,999);
+            var weak=Cape("sample_weak",3,1,0.3f,9999);
+            var special=Cape("unique",30,20,1,15000); special.NotMerchandise=true;
+            var mp=Cape("mp_only",30,20,1,1200); mp.MultiplayerItem=true;
+            var dummy=Cape("dummy_armor_max",55,55,40,1);
+            check(Armory.Catalog(6,new[]{special,mp,dummy,cape}).SequenceEqual(new[]{cape}),"only market goods");
+            check(Armory.IsTestItem("mp_dummy_armor_higher_average") && Armory.IsTestItem("mp_test_sword"),"test items");
+            check(Armory.Catalog(9,new[]{weak,heavy,cape}).SequenceEqual(new[]{cape,heavy,weak}),"protection then lighter armor, ignore price");
+            objects[cape.StringId]=cape;
+            vm.Slots.Single(s=>s.Title=="肩甲").ExecutePick(); vm.Flush();
+            var choice=vm.Goods.Single(g=>g.Title==cape.StringId);
+            check(choice.Detail==$"头 0   身 7   臂 4   腿 0   ·   {cape.Weight:0.0#} kg","all four armor values with weight");
+            check(vm.Category.Contains("防护")&&!vm.Category.Contains("价格"),"armor sort label");
+            string totals=vm.Summary, weight=vm.ArmorWeight, quote=vm.Total;
+            choice.ExecutePick(); vm.Flush();
+            check(vm.Shoulder.Contains("头 0  身 +7  臂 +4  腿 0"),"shoulder contributions including zeroes");
+            var harness=Cape("sample_harness",62,0,21,100);
+            harness.Type=ItemObject.ItemTypeEnum.HorseHarness;
+            check(Armory.Summary(harness)==$"马防 62   ·   {harness.Weight:0.0#} kg","harness rates the mount");
+            check(vm.Summary=="头 0     身 7     臂 4     腿 0","cape counted once");
+            check(vm.ArmorWeight.Contains($"{cape.Weight:0.0#} kg") && vm.Total==quote,"armor weight and unchanged quote");
+            vm.ExecuteRemove(); vm.Flush();
+            check(vm.Summary==totals && vm.ArmorWeight==weight && vm.Shoulder.Contains("未装备"),"remove restores armor totals");
+            objects.Remove(cape.StringId);
             ((WorkshopVM)old.Ledger).ExecuteClose();entry.Frame();
             check(ScreenManager.Focus==null&&old.Released&&map.Layer==null,"release map");
             foreach(bool cancel in new[]{true,false})

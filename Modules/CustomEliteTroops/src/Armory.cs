@@ -35,10 +35,19 @@ namespace CustomEliteTroops
                 default: return Arm.None;
             }
         }
+        internal static bool IsTestItem(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return false;
+            if (id.StartsWith("mp_", StringComparison.OrdinalIgnoreCase)) id = id.Substring(3);
+            return id.StartsWith("dummy_", StringComparison.OrdinalIgnoreCase) ||
+                id.StartsWith("test_", StringComparison.OrdinalIgnoreCase) ||
+                id.StartsWith("debug_", StringComparison.OrdinalIgnoreCase);
+        }
+
         internal static bool Fits(int slot, ItemObject item)
         {
             if (item == null || !item.IsReady || item.IsCraftedByPlayer || item.Name == null ||
-                string.IsNullOrEmpty(item.StringId) || (item.ItemFlags & ItemFlags.NotUsableByMale) != 0 ||
+                string.IsNullOrEmpty(item.StringId) || IsTestItem(item.StringId) || (item.ItemFlags & ItemFlags.NotUsableByMale) != 0 ||
                 !Equipment.IsItemFitsToSlot((EquipmentIndex)slot, item)) return false;
             if (slot < 4) return TypeOf(item.Type) != Arm.None && item.PrimaryWeapon != null;
             if (slot == 10) return item.HorseComponent?.IsRideable == true && item.HorseComponent.Monster != null;
@@ -46,16 +55,65 @@ namespace CustomEliteTroops
             return slot >= 5 && slot <= 9 && item.ArmorComponent != null;
         }
 
+        internal static bool ArmorSlot(int slot) => (slot >= 5 && slot <= 9) || slot == 11;
+
+        private static int Protection(ItemObject item)
+        {
+            if (item.Type == Kind.HorseHarness) return new EquipmentElement(item).GetModifiedMountBodyArmor();
+            var a = item.ArmorComponent;
+            return a.HeadArmor + a.BodyArmor + a.ArmArmor + a.LegArmor;
+        }
+
+        internal static List<ItemObject> Catalog(int slot, IEnumerable<ItemObject> source)
+        {
+            // Market stock varies by town. Only list campaign merchandise, never debug/MP items.
+            var valid = source.Where(i => Fits(slot, i) && !i.NotMerchandise && !i.MultiplayerItem);
+            var ordered = ArmorSlot(slot) ? valid.OrderByDescending(Protection) :
+                slot == 10 ? valid.OrderByDescending(i => i.HorseComponent.Speed) :
+                valid.OrderByDescending(i => i.Tierf);
+            return ordered.ThenBy(i => i.Weight).ThenBy(i => i.StringId, StringComparer.Ordinal).ToList();
+        }
+
+        internal static string WeaponWeight(ItemObject item)
+        {
+            var w = item.PrimaryWeapon;
+            if (w == null) return "";
+            if (Ammo(item.Type) && w.MaxDataValue > 0) return $"{item.Weight * w.MaxDataValue:0.0#} kg/袋";
+            return $"{item.Weight:0.0##} kg";
+        }
+
+        private static bool Ammo(Kind type) => type == Kind.Arrows || type == Kind.Bolts || type == Kind.SlingStones;
+
         internal static string Summary(ItemObject item)
         {
             var a = item.ArmorComponent;
             var h = item.HorseComponent;
             var w = item.PrimaryWeapon;
-            string stat = a != null ? "防护 " + (a.HeadArmor + a.BodyArmor + a.ArmArmor + a.LegArmor) :
-                h != null ? $"速度 {h.Speed} · 操控 {h.Maneuver}" :
-                w?.IsMeleeWeapon == true ? $"挥 {w.SwingDamage} · 刺 {w.ThrustDamage}" :
-                w?.IsRangedWeapon == true ? $"射速 {w.MissileSpeed}" : "";
-            return $"{stat}   {item.Value:N0} 第纳尔";
+            string weight = $"{item.Weight:0.0#} kg";
+            if (item.Type == Kind.HorseHarness) return $"马防 {Protection(item)}   ·   {weight}";
+            if (a != null) return $"头 {a.HeadArmor}   身 {a.BodyArmor}   臂 {a.ArmArmor}   腿 {a.LegArmor}   ·   {weight}";
+            if (h != null) return $"速度 {h.Speed} · 操控 {h.Maneuver}";
+            if (w == null) return weight;
+            string length = w.WeaponLength > 0 ? $"  长度 {w.WeaponLength}" : "";
+            if (Ammo(item.Type))
+            {
+                string unit = item.Type == Kind.SlingStones ? "颗" : "支";
+                return $"伤害 {w.MissileDamage:+0;-0;0}  每袋 {w.MaxDataValue}{unit}  单{unit} {item.Weight * 1000:0.#}g" + length;
+            }
+            if (item.Type == Kind.Bow || item.Type == Kind.Crossbow)
+                return $"伤害 {w.MissileDamage}  精度 {w.Accuracy}  射速 {w.SwingSpeed}  箭速 {w.MissileSpeed}" + length;
+            if (w.IsMeleeWeapon) return $"挥砍 {w.SwingDamage}   穿刺 {w.ThrustDamage}" + length;
+            if (w.IsRangedWeapon) return $"伤害 {w.MissileDamage}   弹速 {w.MissileSpeed}" + length;
+            return length.Trim();
+        }
+
+        internal static string ShoulderSummary(Equipment eq)
+        {
+            var cape = eq[EquipmentIndex.Cape];
+            if (cape.Item == null) return "肩甲   未装备";
+            // Native armor totals already include the cape slot. Show its contribution only.
+            return $"肩甲  头 {cape.GetModifiedHeadArmor():+0;-0;0}  身 {cape.GetModifiedBodyArmor():+0;-0;0}  " +
+                $"臂 {cape.GetModifiedArmArmor():+0;-0;0}  腿 {cape.GetModifiedLegArmor():+0;-0;0}  ·  {cape.GetEquipmentElementWeight():0.0#}kg";
         }
 
         internal static Equipment Resolve(Design design, out Kit kit)

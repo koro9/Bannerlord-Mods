@@ -35,6 +35,8 @@ namespace CustomEliteTroops
         internal readonly CharacterObject Source, Guard;
         internal Design Saved;
         internal readonly Design Initial;
+        internal readonly int[] OriginalSkills;
+        internal int SkillPool(int extra) => OriginalSkills.Sum() + extra;
         internal readonly string Id;
         internal string CultureName => Source.Culture.Name.ToString();
         internal Stack Available => NativeRoster.Read(MobileParty.MainParty.MemberRoster, Source);
@@ -68,6 +70,8 @@ namespace CustomEliteTroops
             if (Guard == null || Guard == Source || Guard.IsHero || !Guard.IsRegular ||
                 Guard.UpgradeTargets?.Length > 0) throw new InvalidOperationException("禁军定义无效，请检查 ModuleData");
             Initial = Armory.Native(source, id == "empire" ? "虎狼骑" : CultureName + "禁军");
+            OriginalSkills = Armory.Attributes.Select(s => source.GetSkillValue(s)).ToArray();
+            Initial.Skills = OriginalSkills.Select(n => Math.Min(n, Design.Cap)).ToArray();
         }
 
         // Keep a single XML identity per culture, even across formation changes. Only the
@@ -109,11 +113,11 @@ namespace CustomEliteTroops
                 skills.SetPropertyValue(skill, Source.GetSkillValue(skill));
             var attributes = Armory.Attributes;
             for (int i = 0; i < attributes.Length; i++)
-                skills.SetPropertyValue(attributes[i], Source.GetSkillValue(attributes[i]) + design.Bonus[i]);
+                skills.SetPropertyValue(attributes[i], design.Skills[i]);
             if (Guard.IsMounted != kit.Mounted || Guard.IsRanged != kit.Ranged || Guard.Culture != Source.Culture ||
                 Guard.DefaultFormationClass != formation || Guard.Name.ToString() != design.Name ||
                 !Guard.FirstBattleEquipment.IsEquipmentEqualTo(equipment) ||
-                attributes.Where((s, i) => Guard.GetSkillValue(s) != Source.GetSkillValue(s) + design.Bonus[i]).Any())
+                attributes.Where((s, i) => Guard.GetSkillValue(s) != design.Skills[i]).Any())
                 throw new InvalidOperationException("游戏未接受装备、文化或编队变更");
         }
 

@@ -92,9 +92,21 @@ namespace CustomEliteTroops
                     {
                         try
                         {
-                            var saved = Design.Decode(raw);
+                            var saved = Design.Decode(raw, line.OriginalSkills);
+                            bool removed = false;
+                            for (int i = 0; i < saved.Items.Length; i++)
+                            {
+                                if (!Armory.IsTestItem(saved.Items[i])) continue;
+                                saved.Items[i] = "";
+                                removed = true;
+                            }
                             line.Apply(saved);
                             line.Saved = saved;
+                            if (removed)
+                            {
+                                line.Warning = "已卸下测试装备，请检查空位后重新保存设计";
+                                records[id] = saved.Encode();
+                            }
                         }
                         catch (Exception ex)
                         {
@@ -138,7 +150,7 @@ namespace CustomEliteTroops
         internal void Save(Line line, Design draft)
         {
             Check(line);
-            string error = draft.Error(Budget);
+            string error = draft.Error(line.SkillPool(Budget));
             if (error != null) throw new InvalidOperationException(error);
             Armory.Resolve(draft, out var kit);
             if (kit.Error() != null) throw new InvalidOperationException(kit.Error());

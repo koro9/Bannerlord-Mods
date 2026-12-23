@@ -58,7 +58,7 @@ namespace TaleWorlds.Core
     public enum FormationClass { Infantry, Ranged, Cavalry, HorseArcher }
     public enum ItemFlags { NotUsableByMale=1 }
     public enum WeaponFlags { CantReloadOnHorseback=1 }
-    public enum EquipmentIndex { Horse=10, HorseHarness=11 }
+    public enum EquipmentIndex { Cape=9, Horse=10, HorseHarness=11 }
     public class HorseComponent { public bool IsRideable=true; public int Maneuver,Speed; public Monster Monster=new(); }
     public class Monster { public int FamilyType; }
     public class ArmorComponent { public int FamilyType,ArmArmor,HeadArmor,BodyArmor,LegArmor; }
@@ -67,7 +67,9 @@ namespace TaleWorlds.Core
         public bool IsMeleeWeapon,IsRangedWeapon;
         public string ItemUsage="all";
         public WeaponFlags WeaponFlags;
-        public int SwingDamage,ThrustDamage,MissileSpeed;
+        public int SwingDamage,ThrustDamage,MissileSpeed,WeaponLength,Accuracy,SwingSpeed;
+        public int MissileDamage => ThrustDamage;
+        public short MaxDataValue;
     }
     public class ItemObject
     {
@@ -75,9 +77,10 @@ namespace TaleWorlds.Core
         public enum ItemUsageSetFlags { RequiresNoMount=2,RequiresMount=1 }
         public TextObject Name;
         public string StringId;
-        public bool IsReady=true, IsCraftedByPlayer;
+        public bool IsReady=true, IsCraftedByPlayer, NotMerchandise, MultiplayerItem;
         public ItemFlags ItemFlags;
         public int Value;
+        public float Weight, Tierf;
         public ItemTypeEnum Type;
         public CultureObject Culture;
         public ArmorComponent ArmorComponent;
@@ -85,7 +88,16 @@ namespace TaleWorlds.Core
         public WeaponComponentData PrimaryWeapon;
         public IEnumerable<WeaponComponentData> Weapons => new[]{PrimaryWeapon};
     }
-    public readonly struct EquipmentElement(ItemObject item) { public readonly ItemObject Item=item; }
+    public readonly struct EquipmentElement(ItemObject item)
+    {
+        public readonly ItemObject Item=item;
+        public int GetModifiedHeadArmor()=>Item?.ArmorComponent?.HeadArmor??0;
+        public int GetModifiedBodyArmor()=>Item?.ArmorComponent?.BodyArmor??0;
+        public int GetModifiedArmArmor()=>Item?.ArmorComponent?.ArmArmor??0;
+        public int GetModifiedLegArmor()=>Item?.ArmorComponent?.LegArmor??0;
+        public int GetModifiedMountBodyArmor()=>GetModifiedBodyArmor();
+        public float GetEquipmentElementWeight()=>Item?.Weight??0;
+    }
     public class Equipment(Equipment.EquipmentType type)
     {
         public enum EquipmentType { Battle }
@@ -95,9 +107,12 @@ namespace TaleWorlds.Core
         public void FillFrom(Equipment other) => other.items.CopyTo(items,0);
         public bool IsEquipmentEqualTo(Equipment other) => items.SequenceEqual(other.items);
         public static bool IsItemFitsToSlot(EquipmentIndex i, ItemObject item) => true;
-        public float GetHeadArmorSum()=>0;
-        public float GetHumanBodyArmorSum()=>0;
-        public float GetLegArmorSum()=>0;
+        private IEnumerable<EquipmentElement> Armor => items.Skip(5).Take(5);
+        public float GetHeadArmorSum()=>Armor.Sum(i=>i.GetModifiedHeadArmor());
+        public float GetHumanBodyArmorSum()=>Armor.Sum(i=>i.GetModifiedBodyArmor());
+        public float GetArmArmorSum()=>Armor.Sum(i=>i.GetModifiedArmArmor());
+        public float GetLegArmorSum()=>Armor.Sum(i=>i.GetModifiedLegArmor());
+        public float GetTotalWeightOfArmor(bool human)=>human ? Armor.Sum(i=>i.GetEquipmentElementWeight()) : items[11].GetEquipmentElementWeight();
     }
     public class SkillObject {}
     public static class DefaultSkills
