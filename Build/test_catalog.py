@@ -114,6 +114,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_elite_roster_and_archive(self):
         mod = catalog(self.root)["CustomEliteTroops"]
+        self.assertIn("<br>待测试", table({mod["id"]: dict(mod, runtime="pending_test")}))
         folder = mod["path"]
         manifest = ET.parse(folder / "SubModule.xml")
         xml = manifest.find("./Xmls/XmlNode/XmlName")

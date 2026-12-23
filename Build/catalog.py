@@ -124,6 +124,8 @@ def table(mods):
         download = "<br>".join(links) or f"[查看源码](Modules/{m['id']}/src)"
         grade = m["save"]["grade"]
         status = {"beta":"测试版", "alpha":"预览版", "stable":"正式版"}[m["status"]]
+        if m.get("runtime") == "pending_test":
+            status = "待测试"
         save = "待实测" if grade == "unverified" else grade + " 级"
         if grade == "unverified" and m["save"]["existingSave"] == "load_passed":
             save = "旧档载入通过"

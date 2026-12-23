@@ -77,6 +77,13 @@
       "game": "1.5.7.125802",
       "tag": "DynastyBranches-v0.3.1-bl1.5.7",
       "sha256": "ba4ce88ea8dc81c6f6e651b0d4d9c5e2b603e54e9c3667158d6ea0d4b1c3406a"
+    },
+    {
+      "id": "CustomEliteTroops",
+      "version": "0.1.0",
+      "game": "1.5.7.125802",
+      "tag": "CustomEliteTroops-v0.1.0-bl1.5.7",
+      "sha256": "bf4bad79fdc89a7b95e3d630176e5b7a7e2c921a714b1872e81b4dfaa277bddc"
     }
   ],
   "retired": {
