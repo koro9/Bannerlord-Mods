@@ -23,6 +23,8 @@ namespace TaleWorlds.CampaignSystem
     {
         public static List<Kingdom> All = new();
         public List<Army> Armies = new();
+        public List<Kingdom> FactionsAtWarWith = new();
+        public List<Kingdom> AlliedKingdoms = new();
         public bool IsEliminated;
         public CultureObject Culture;
         public float CurrentTotalStrength;
@@ -101,9 +103,17 @@ namespace TaleWorlds.CampaignSystem.Party
         public Settlement CurrentSettlement;
         public string Name;
         public Kingdom MapFaction;
+        public string NativeLocation;
         public MobileParty AttachedTo;
         public Hero LeaderHero;
         public Roster MemberRoster;
         public bool IsActive = true, IsLordParty, IsMainParty, IsMilitia, IsGarrison, IsCurrentlyAtSea;
+    }
+}
+namespace TaleWorlds.CampaignSystem.ViewModelCollection
+{
+    public static class CampaignUIHelper
+    {
+        public static string GetPartyLocationText(MobileParty party) => party.NativeLocation;
     }
 }

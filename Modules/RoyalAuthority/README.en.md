@@ -1,8 +1,8 @@
 # Royal Authority
 
-[简体中文](README.md) · koro · v0.4.0 preview · Windows Steam single player v1.5.7.125802
+[简体中文](README.md) · koro · v0.4.1 preview · Windows Steam single player v1.5.7.125802
 
-**The v0.4.0 preview is available on Steam Workshop and GitHub.** Startup and loading an existing campaign into the map passed on Windows Steam. The new disband command and search fix are in the latest main source only and still need in-game testing. Back up your original save.
+**The v0.4.1 preview** adds diplomacy and native army locations. It includes the monarch’s disband command and search fix. Offline checks passed. In-game save loading was verified on v0.4.0 only. Back up your save before updating. The older v0.4.0 ZIP on GitHub does not include these changes.
 
 [Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188) · [All 5 screenshots](../../Docs/Screenshots/RoyalAuthority/README.md) · [Source](src)
 
@@ -12,7 +12,8 @@
 
 Press **Left Ctrl + F9** on the campaign map or **N** and select **军事情报** in the encyclopedia. The panel uses Simplified Chinese. Select a category, search by name and choose a row for details and available actions. The two optional rules start off and are saved per campaign.
 
-- Browse kingdoms, armies, settlements, lords and wanderers. Sort settlements by loyalty, security, garrison, militia, prosperity or food. Intelligence can reveal enemy information early.
+- **Diplomacy** Open 军事情报 → 各国外交 to check wars (交战), alliances (结盟) and peace (和平) even as an independent clan. Search by kingdom and status together or choose 查看外交 under 王国兵力. Clear the search to see all pairs.
+- Browse kingdoms, armies, settlements, lords and wanderers. Army locations use the settlement or nearby landmark shown on the vanilla kingdom screen. Sort settlements by loyalty, security, garrison, militia, prosperity or food. Intelligence can reveal enemy information early.
 - Only the reigning monarch can disband armies of their own kingdom in Army Command or Military Intelligence → Armies. Vassals cannot use this command even for their own armies. Confirm **解散军团** to release its parties and end its siege orders without spending influence or losing relations. Muster costs are not refunded. Parties in battle or a siege must finish first. The vanilla disband command is unchanged.
 - Choose an attack target from a settlement or redirect or recall an eligible siege army.
 - Put the eligible player clan first before the fief shortlist is cut. Voting and the final decision remain native.

@@ -16,13 +16,13 @@ Windows Steam 单人版 · 霸主 v1.5.7.125802 · 简体中文界面
 | 模组 | 功能 | 模组版本 | 游戏版本 | 旧档验证 | 获取方式 |
 | --- | --- | --- | --- | --- | --- |
 | [宗族分封](Modules/DynastyBranches/README.md) · [English](Modules/DynastyBranches/README.en.md) | 分封亲属或同伴，自定义名称和旗帜，查看家族介绍与联姻资格 | v0.3.1<br>正式版 | v1.5.7 | 旧档载入通过 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534)<br>[下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/DynastyBranches-v0.3.1-bl1.5.7/DynastyBranches-v0.3.1-BL1.5.7.zip) |
-| [王权与军令](Modules/RoyalAuthority/README.md) · [English](Modules/RoyalAuthority/README.en.md) | 区域巡防、远程联姻、军事情报、委任攻城、远程雇佣、城市策反、招兵与授地设置 | v0.4.0<br>预览版 | v1.5.7 | 旧档载入通过 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188)<br>[下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/RoyalAuthority-v0.4.0-bl1.5.7/RoyalAuthority-v0.4.0-BL1.5.7.zip) |
+| [王权与军令](Modules/RoyalAuthority/README.md) · [English](Modules/RoyalAuthority/README.en.md) | 各国外交、军事情报、区域巡防、远程联姻、军团指挥、远程雇佣、城市策反、招兵与授地设置 | v0.4.1<br>预览版 | v1.5.7 | v0.4.0<br>旧档载入通过 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188) |
 | [自建兵种](Modules/CustomEliteTroops/README.md) · [English](Modules/CustomEliteTroops/README.en.md) | 六阶贵族兵付费晋升，自定义装备、编队和熟练度，全员同步 | v0.1.0<br>预览版 | v1.5.7 | 旧档载入通过 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3861775213)<br>[下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/CustomEliteTroops-v0.1.0-bl1.5.7/CustomEliteTroops-v0.1.0-BL1.5.7.zip) |
 <!-- mods:end -->
 
 **自建兵种 v0.1.0 预览版** 已在 [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3861775213) 上架。游戏面板仍叫「自建禁军」。工坊版包含熟练度重分、装备属性和兵名输入修复，表中的早期 ZIP 尚未包含这些改动。请先备份存档，手动版与工坊版只保留一份。[查看神机营、陷阵营和战场截图](Docs/Screenshots/CustomEliteTroops/README.md)。
 
-**王权与军令 v0.4.0 预览版** 已在工坊发布，启动和旧档载入通过。[最新源码](Modules/RoyalAuthority/src) 新增「解散军团」，仅限国王对未交战、未围城的本国军团使用，不扣影响力或关系。该操作尚未包含在工坊和上表的 ZIP 中，详见[操作说明](Modules/RoyalAuthority/README.md)。
+**王权与军令 v0.4.1 预览版** 在「军事情报 → 各国外交」查看各国交战、结盟与和平状态，独立家族也能使用。军团位置沿用原版地名提示。工坊版还包含国王解散军团和搜索修复。[使用说明](Modules/RoyalAuthority/README.md) · [旧版 v0.4.0 ZIP（不含本次更新）](https://github.com/koro9/Bannerlord-Mods/releases/download/RoyalAuthority-v0.4.0-bl1.5.7/RoyalAuthority-v0.4.0-BL1.5.7.zip)
 
 **分封前请先复制存档。** 宗族分封 v0.3.1 已在 Windows Steam 版实测启动、读档进入大地图和亲属分封。分封后另存重载、长期运行及安全卸载仍待验证。
 

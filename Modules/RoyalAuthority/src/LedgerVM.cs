@@ -35,7 +35,7 @@ namespace RoyalAuthority
         [DataSourceProperty] public string Value { get; }
     }
 
-    internal enum Section { Kingdoms, Armies, Forts, Lords, Wanderers, Command, Contracts, Intrigue, Families, Settings, Patrol, Marriage }
+    internal enum Section { Kingdoms, Diplomacy, Armies, Forts, Lords, Wanderers, Command, Contracts, Intrigue, Families, Settings, Patrol, Marriage }
 
     internal interface IPanelSource
     {
@@ -53,8 +53,8 @@ namespace RoyalAuthority
         private bool cooling;
         private static readonly string[] SortNames = { "全额费用", "忠诚度", "所属国家" };
         private const int PageSize = 9;
-        private static readonly string[] LeftHeaders = { "王国", "统帅与兵力", "领地与王国", "贵族", "流浪者与同伴", "军团与统帅", "雇佣军家族", "城镇与王国", "家族", "王权设置", "巡防军令与领地", "适婚贵族" };
-        private static readonly string[] RightHeaders = { "总兵力与军团", "统帅位置", "领地指标", "所在位置", "所在位置", "军令与目标", "当前雇主", "全额金钱 / 冷却", "自动招募", "当前状态", "区域与期限", "家族与王国" };
+        private static readonly string[] LeftHeaders = { "王国", "双方王国", "统帅与兵力", "领地与王国", "贵族", "流浪者与同伴", "军团与统帅", "雇佣军家族", "城镇与王国", "家族", "王权设置", "巡防军令与领地", "适婚贵族" };
+        private static readonly string[] RightHeaders = { "总兵力与军团", "外交状态", "统帅位置", "领地指标", "所在位置", "所在位置", "军令与目标", "当前雇主", "全额金钱 / 冷却", "自动招募", "当前状态", "区域与期限", "家族与王国" };
         private readonly Action setOpen, setClosed;
         private List<Record> source = new List<Record>(), rows = new List<Record>();
         private Section section;
@@ -75,6 +75,7 @@ namespace RoyalAuthority
         [DataSourceProperty] public bool TabVisible => !Reading;
         [DataSourceProperty] public bool ShowMetrics => section == Section.Forts;
         [DataSourceProperty] public bool ShowKingdoms => section == Section.Kingdoms;
+        [DataSourceProperty] public bool ShowDiplomacy => section == Section.Diplomacy;
         [DataSourceProperty] public bool ShowArmies => section == Section.Armies;
         [DataSourceProperty] public bool ShowLords => section == Section.Lords;
         [DataSourceProperty] public bool ShowWanderers => section == Section.Wanderers;
@@ -104,13 +105,14 @@ namespace RoyalAuthority
         [DataSourceProperty] public string PrimaryText => selected?.Primary ?? "";
         [DataSourceProperty] public string SecondaryText => relative != null ? "重选亲属" : selected?.Secondary ?? "";
         [DataSourceProperty] public bool HasDisband => selected?.Disband != null;
-        [DataSourceProperty] public bool HasPrimary => selected?.Candidates != null || selected?.First != null;
+        [DataSourceProperty] public bool HasPrimary => (ShowKingdoms && selected?.Primary != null) || selected?.Candidates != null || selected?.First != null;
         [DataSourceProperty] public bool HasSecondary => relative != null || selected?.Second != null;
         [DataSourceProperty] public string Note => selected?.Hint ?? (ShowKingdoms ?
             "总兵力含野战部队、驻军和民兵，军团人数不重复计算。" :
-            ShowIntel && !ShowMetrics ? "野外距离按直线计算。上次记录仅供参考。" : "");
+            ShowDiplomacy ? "可搜索王国名、交战、结盟或和平。用空格组合多个条件。" :
+            ShowIntel && !ShowMetrics ? "野外显示附近地名。「上次记录」仅供参考。" : "");
         [DataSourceProperty] public string EmptyText => Search.Length > 0 ? "没有匹配的记录，请更换关键词" :
-            ShowMarriage ? (relative == null ? "暂无符合原版条件的本家亲属" : "暂无符合原版条件的对象") :
+            ShowDiplomacy ? "暂无可比较的王国" : ShowMarriage ? (relative == null ? "暂无符合原版条件的本家亲属" : "暂无符合原版条件的对象") :
             ShowPatrol ? "暂无可巡防的本国城镇或城堡" :
             ShowIntrigue && cooling ? "暂无冷却中的城镇" : ShowCommand ? "暂无可委任的统帅或军团" : "暂无符合条件的记录";
         [DataSourceProperty] public string Metric => "排序 · " + Intel.Metrics[metric];
@@ -157,6 +159,7 @@ namespace RoyalAuthority
         }
 
         public void ExecuteKingdoms() => Select(Section.Kingdoms);
+        public void ExecuteDiplomacy() => Select(Section.Diplomacy);
         public void ExecuteArmies() => Select(Section.Armies);
         public void ExecuteForts() => Select(Section.Forts);
         public void ExecuteLords() => Select(Section.Lords);
@@ -172,7 +175,9 @@ namespace RoyalAuthority
         public void ExecuteMarriage() => Select(Section.Marriage);
         public void ExecutePrimary()
         {
-            if (Reading && selected?.Candidates != null) Select(Section.Marriage, selected);
+            if (Reading && ShowKingdoms && selected?.Primary != null)
+                Select(Section.Diplomacy, search: selected.Title);
+            else if (Reading && selected?.Candidates != null) Select(Section.Marriage, selected);
             else Run(selected?.First);
         }
         public void ExecuteDisband() => Run(selected?.Disband);
@@ -195,11 +200,11 @@ namespace RoyalAuthority
         public void ExecutePrevious() => Navigate(page - 1);
         public void ExecuteNext() => Navigate(page + 1);
 
-        private void Select(Section target, Record familyMember = null)
+        private void Select(Section target, Record familyMember = null, string search = "")
         {
             relative = familyMember;
             section = target;
-            query = "";
+            query = search;
             OnPropertyChanged(nameof(Search));
             RefreshRows();
         }
@@ -214,7 +219,7 @@ namespace RoyalAuthority
                     case Section.Kingdoms:
                         source = data.Balance().Select(r => new Record {
                             Title = $"{r.Kingdom.Name}", Summary = $"{r.Total:N0} 人 · {r.Armies.Length} 军团",
-                            Subtitle = $"总兵力 {r.Total:N0} 人",
+                            Subtitle = $"总兵力 {r.Total:N0} 人", Primary = "查看外交",
                             Facts = new[] {
                                 ("野战部队", $"{r.Field:N0} 人"), ("其中伤员", $"{r.Wounded:N0} 人"),
                                 ("领主部队", $"{r.Parties} 支"), ("军团", $"{r.Armies.Length} 支"),
@@ -222,6 +227,9 @@ namespace RoyalAuthority
                                 ("游戏战力", $"{r.Kingdom.CurrentTotalStrength:N0}")
                             }
                         }).ToList();
+                        break;
+                    case Section.Diplomacy:
+                        source = data.Diplomacy().OrderBy(r => r.Sort).ToList();
                         break;
                     case Section.Armies:
                         source = data.Balance().SelectMany(r => r.Armies).Distinct().Select(data.Force)
@@ -249,7 +257,7 @@ namespace RoyalAuthority
                 source = new List<Record> { new Record { Title = "暂时无法读取本栏", Subtitle = "请重新选择分类", Summary = e.GetType().Name } };
             }
             foreach (var key in new[] { nameof(LeftHeader), nameof(RightHeader), nameof(ShowKingdoms),
-                nameof(ShowArmies), nameof(ShowMetrics), nameof(ShowLords), nameof(ShowWanderers),
+                nameof(ShowDiplomacy), nameof(ShowArmies), nameof(ShowMetrics), nameof(ShowLords), nameof(ShowWanderers),
                 nameof(ShowIntel), nameof(ShowCommand), nameof(ShowContracts), nameof(ShowIntrigue),
                 nameof(ShowFamilies), nameof(ShowSettings), nameof(ShowPatrol), nameof(ShowMarriage), nameof(MarriageHint), nameof(SortText), nameof(FilterText), nameof(Resources),
                 nameof(Note), nameof(Metric), nameof(Direction), nameof(Kind) })
@@ -260,7 +268,7 @@ namespace RoyalAuthority
         private int Pages => Math.Max(1, (rows.Count + PageSize - 1) / PageSize);
         private void Filter()
         {
-            var terms = ShowMarriage ? query.Split(new[] { ' ', '　' }, StringSplitOptions.RemoveEmptyEntries) : new[] { query };
+            var terms = ShowMarriage || ShowDiplomacy ? query.Split(new[] { ' ', '　' }, StringSplitOptions.RemoveEmptyEntries) : new[] { query };
             rows = source.Where(r => terms.All(r.Matches)).ToList();
             Navigate(0);
         }

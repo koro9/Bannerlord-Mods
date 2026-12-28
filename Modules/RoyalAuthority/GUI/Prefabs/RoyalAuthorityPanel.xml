@@ -157,74 +157,88 @@
                 </Widget>
                 <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1398" SuggestedHeight="78" MarginLeft="51" MarginTop="161" IsVisible="@ShowIntel">
                   <Children>
-                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="274" SuggestedHeight="77">
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="77" MarginLeft="0">
                       <Children>
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="274" SuggestedHeight="77" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#18120DFA" />
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="105" SuggestedHeight="77" Sprite="Encyclopedia\kingdom" DoNotAcceptEvents="true" ClipContents="true" ImageFit.Type="Cover" ImageFit.HorizontalAlignment="Center" ImageFit.VerticalAlignment="Center" />
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="169" SuggestedHeight="77" MarginLeft="105" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowKingdoms" Color="#593B1DE6" />
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="274" SuggestedHeight="77" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
-                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="274" SuggestedHeight="77" Brush="Encyclopedia.ListButton" Command.Click="ExecuteKingdoms">
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="77" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#18120DFA" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="78" SuggestedHeight="77" Sprite="Encyclopedia\kingdom" DoNotAcceptEvents="true" ClipContents="true" ImageFit.Type="Cover" ImageFit.HorizontalAlignment="Center" ImageFit.VerticalAlignment="Center" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="150" SuggestedHeight="77" MarginLeft="78" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowKingdoms" Color="#593B1DE6" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="77" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
+                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="77" Brush="Encyclopedia.ListButton" Command.Click="ExecuteKingdoms">
                           <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="168" SuggestedHeight="77" MarginLeft="105" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="王国兵力" DoNotAcceptEvents="true" />
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="149" SuggestedHeight="77" MarginLeft="78" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="王国兵力" DoNotAcceptEvents="true" />
                           </Children>
                         </ButtonWidget>
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="164" SuggestedHeight="3" MarginLeft="107" MarginTop="72" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowKingdoms" Color="#FFCE76FF" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="145" SuggestedHeight="3" MarginLeft="80" MarginTop="72" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowKingdoms" Color="#FFCE76FF" />
                       </Children>
                     </Widget>
-                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="274" SuggestedHeight="77" MarginLeft="281">
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="77" MarginLeft="234">
                       <Children>
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="274" SuggestedHeight="77" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#18120DFA" />
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="105" SuggestedHeight="77" Sprite="Encyclopedia\units" DoNotAcceptEvents="true" ClipContents="true" ImageFit.Type="Cover" ImageFit.HorizontalAlignment="Center" ImageFit.VerticalAlignment="Center" />
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="169" SuggestedHeight="77" MarginLeft="105" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowArmies" Color="#593B1DE6" />
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="274" SuggestedHeight="77" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
-                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="274" SuggestedHeight="77" Brush="Encyclopedia.ListButton" Command.Click="ExecuteArmies">
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="77" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#18120DFA" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="78" SuggestedHeight="77" Sprite="Encyclopedia\faction" DoNotAcceptEvents="true" ClipContents="true" ImageFit.Type="Cover" ImageFit.HorizontalAlignment="Center" ImageFit.VerticalAlignment="Center" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="150" SuggestedHeight="77" MarginLeft="78" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowDiplomacy" Color="#593B1DE6" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="77" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
+                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="77" Brush="Encyclopedia.ListButton" Command.Click="ExecuteDiplomacy">
                           <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="168" SuggestedHeight="77" MarginLeft="105" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="军团动向" DoNotAcceptEvents="true" />
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="149" SuggestedHeight="77" MarginLeft="78" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="各国外交" DoNotAcceptEvents="true" />
                           </Children>
                         </ButtonWidget>
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="164" SuggestedHeight="3" MarginLeft="107" MarginTop="72" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowArmies" Color="#FFCE76FF" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="145" SuggestedHeight="3" MarginLeft="80" MarginTop="72" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowDiplomacy" Color="#FFCE76FF" />
                       </Children>
                     </Widget>
-                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="274" SuggestedHeight="77" MarginLeft="562">
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="77" MarginLeft="468">
                       <Children>
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="274" SuggestedHeight="77" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#18120DFA" />
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="105" SuggestedHeight="77" Sprite="Encyclopedia\settlements" DoNotAcceptEvents="true" ClipContents="true" ImageFit.Type="Cover" ImageFit.HorizontalAlignment="Center" ImageFit.VerticalAlignment="Center" />
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="169" SuggestedHeight="77" MarginLeft="105" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowMetrics" Color="#593B1DE6" />
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="274" SuggestedHeight="77" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
-                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="274" SuggestedHeight="77" Brush="Encyclopedia.ListButton" Command.Click="ExecuteForts">
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="77" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#18120DFA" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="78" SuggestedHeight="77" Sprite="Encyclopedia\units" DoNotAcceptEvents="true" ClipContents="true" ImageFit.Type="Cover" ImageFit.HorizontalAlignment="Center" ImageFit.VerticalAlignment="Center" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="150" SuggestedHeight="77" MarginLeft="78" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowArmies" Color="#593B1DE6" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="77" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
+                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="77" Brush="Encyclopedia.ListButton" Command.Click="ExecuteArmies">
                           <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="168" SuggestedHeight="77" MarginLeft="105" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="城镇与城堡" DoNotAcceptEvents="true" />
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="149" SuggestedHeight="77" MarginLeft="78" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="军团动向" DoNotAcceptEvents="true" />
                           </Children>
                         </ButtonWidget>
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="164" SuggestedHeight="3" MarginLeft="107" MarginTop="72" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowMetrics" Color="#FFCE76FF" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="145" SuggestedHeight="3" MarginLeft="80" MarginTop="72" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowArmies" Color="#FFCE76FF" />
                       </Children>
                     </Widget>
-                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="274" SuggestedHeight="77" MarginLeft="843">
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="77" MarginLeft="702">
                       <Children>
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="274" SuggestedHeight="77" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#18120DFA" />
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="105" SuggestedHeight="77" Sprite="Encyclopedia\clan" DoNotAcceptEvents="true" ClipContents="true" ImageFit.Type="Cover" ImageFit.HorizontalAlignment="Center" ImageFit.VerticalAlignment="Center" />
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="169" SuggestedHeight="77" MarginLeft="105" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowLords" Color="#593B1DE6" />
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="274" SuggestedHeight="77" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
-                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="274" SuggestedHeight="77" Brush="Encyclopedia.ListButton" Command.Click="ExecuteLords">
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="77" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#18120DFA" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="78" SuggestedHeight="77" Sprite="Encyclopedia\settlements" DoNotAcceptEvents="true" ClipContents="true" ImageFit.Type="Cover" ImageFit.HorizontalAlignment="Center" ImageFit.VerticalAlignment="Center" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="150" SuggestedHeight="77" MarginLeft="78" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowMetrics" Color="#593B1DE6" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="77" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
+                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="77" Brush="Encyclopedia.ListButton" Command.Click="ExecuteForts">
                           <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="168" SuggestedHeight="77" MarginLeft="105" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="贵族" DoNotAcceptEvents="true" />
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="149" SuggestedHeight="77" MarginLeft="78" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="城镇与城堡" DoNotAcceptEvents="true" />
                           </Children>
                         </ButtonWidget>
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="164" SuggestedHeight="3" MarginLeft="107" MarginTop="72" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowLords" Color="#FFCE76FF" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="145" SuggestedHeight="3" MarginLeft="80" MarginTop="72" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowMetrics" Color="#FFCE76FF" />
                       </Children>
                     </Widget>
-                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="274" SuggestedHeight="77" MarginLeft="1124">
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="77" MarginLeft="936">
                       <Children>
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="274" SuggestedHeight="77" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#18120DFA" />
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="105" SuggestedHeight="77" Sprite="Encyclopedia\hero" DoNotAcceptEvents="true" ClipContents="true" ImageFit.Type="Cover" ImageFit.HorizontalAlignment="Center" ImageFit.VerticalAlignment="Center" />
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="169" SuggestedHeight="77" MarginLeft="105" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowWanderers" Color="#593B1DE6" />
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="274" SuggestedHeight="77" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
-                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="274" SuggestedHeight="77" Brush="Encyclopedia.ListButton" Command.Click="ExecuteWanderers">
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="77" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#18120DFA" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="78" SuggestedHeight="77" Sprite="Encyclopedia\clan" DoNotAcceptEvents="true" ClipContents="true" ImageFit.Type="Cover" ImageFit.HorizontalAlignment="Center" ImageFit.VerticalAlignment="Center" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="150" SuggestedHeight="77" MarginLeft="78" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowLords" Color="#593B1DE6" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="77" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
+                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="77" Brush="Encyclopedia.ListButton" Command.Click="ExecuteLords">
                           <Children>
-                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="168" SuggestedHeight="77" MarginLeft="105" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="流浪者与同伴" DoNotAcceptEvents="true" />
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="149" SuggestedHeight="77" MarginLeft="78" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="贵族" DoNotAcceptEvents="true" />
                           </Children>
                         </ButtonWidget>
-                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="164" SuggestedHeight="3" MarginLeft="107" MarginTop="72" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowWanderers" Color="#FFCE76FF" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="145" SuggestedHeight="3" MarginLeft="80" MarginTop="72" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowLords" Color="#FFCE76FF" />
+                      </Children>
+                    </Widget>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="77" MarginLeft="1170">
+                      <Children>
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="77" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" Color="#18120DFA" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="78" SuggestedHeight="77" Sprite="Encyclopedia\hero" DoNotAcceptEvents="true" ClipContents="true" ImageFit.Type="Cover" ImageFit.HorizontalAlignment="Center" ImageFit.VerticalAlignment="Center" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="150" SuggestedHeight="77" MarginLeft="78" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowWanderers" Color="#593B1DE6" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="77" Sprite="slick_frame_9" DoNotAcceptEvents="true" />
+                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="77" Brush="Encyclopedia.ListButton" Command.Click="ExecuteWanderers">
+                          <Children>
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="149" SuggestedHeight="77" MarginLeft="78" Brush="RundownTooltip.MoreInfo.Text" Brush.FontSize="22" Brush.FontColor="#FFF1D4FF" Brush.TextHorizontalAlignment="Center" Brush.TextVerticalAlignment="Center" Text="流浪者与同伴" DoNotAcceptEvents="true" />
+                          </Children>
+                        </ButtonWidget>
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="145" SuggestedHeight="3" MarginLeft="80" MarginTop="72" Sprite="BlankWhiteSquare_9" DoNotAcceptEvents="true" IsVisible="@ShowWanderers" Color="#FFCE76FF" />
                       </Children>
                     </Widget>
                   </Children>

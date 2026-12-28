@@ -1,5 +1,10 @@
 # 项目更新记录
 
+## 王权与军令 v0.4.1 · 创意工坊预览版
+
+- 「军事情报」新增各国外交。无需加入王国即可按国家和外交状态组合搜索。军团位置改用原版驻地或附近地名。
+- 工坊版包含国王解散军团和搜索修复。[更新记录](Modules/RoyalAuthority/CHANGELOG.md) · [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188)
+
 ## 自建兵种 · Steam 创意工坊预览版
 
 - [自建兵种 | Custom Elite Troops](https://steamcommunity.com/sharedfiles/filedetails/?id=3861775213) 上架，包含兵名、装备属性、熟练度重分和晋升人数修复。模组 ID 与游戏内面板名称保持不变。

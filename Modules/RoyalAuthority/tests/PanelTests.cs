@@ -20,6 +20,58 @@ namespace RoyalAuthority
             checks++;
         }
 
+        private static void CheckDiplomacy(LedgerVM vm, Kingdom a, Kingdom b)
+        {
+            var c = new Kingdom { Name = "西方" };
+            Kingdom.All.Add(c);
+            Clan.PlayerClan.Kingdom = null;
+            b.FactionsAtWarWith.Add(a);
+            a.AlliedKingdoms.Add(c);
+            Check(vm.HasPrimary && vm.PrimaryText == "查看外交", "kingdom details link to diplomacy");
+            vm.ExecutePrimary();
+            Check(vm.Reading && vm.ShowIntel && vm.ShowDiplomacy && vm.Entries.Count == 2 && vm.Search == a.Name,
+                "independent player can inspect one kingdom without closing the panel");
+            Check(vm.Entries.First().Summary == "交战" && vm.Entries.Last().Summary == "结盟" &&
+                vm.Entries.All(r => r.Title.Contains(a.Name)), "war precedes alliance from either side");
+            Check(!vm.HasPrimary && !vm.HasSecondary && !vm.HasDisband, "read-only diplomacy");
+            vm.ExecuteDiplomacy();
+            Check(vm.Entries.Count == 3 && vm.Entries.Last().Summary == "和平" && vm.Facts.Count == 6,
+                "all unique active pairs and no self or eliminated rows");
+            vm.Search = "西方　盟友";
+            Check(vm.Entries.Count == 1 && vm.DetailName == "结盟" && vm.Subtitle.Contains(a.Name), "alliance keyword");
+            vm.Search = b.Name + " 西方";
+            Check(vm.Entries.Count == 1 && vm.DetailName == "和平", "two-kingdom search");
+            vm.Search = "交战";
+            Check(vm.Entries.Count == 1 && vm.DetailName == "交战", "war filter");
+            b.FactionsAtWarWith.Clear();
+            vm.ExecuteDiplomacy();
+            Check(vm.Entries.All(r => r.Summary != "交战"), "reopening refreshes wars");
+            c.AlliedKingdoms = null;
+            vm.ExecuteDiplomacy();
+            Check(vm.Entries.Count(r => r.Summary == "未知") == 1, "incomplete data is not peace");
+            Kingdom.All.Remove(c);
+            a.AlliedKingdoms.Clear();
+            var extra = Enumerable.Range(1, 6).Select(i => new Kingdom { Name = "王国" + i }).ToArray();
+            Kingdom.All.AddRange(extra);
+            vm.ExecuteDiplomacy();
+            var pairs = new System.Collections.Generic.HashSet<string>();
+            for (int page = 0; page < 4; page++)
+            {
+                Check(vm.HasNext == (page < 3) && vm.HasPrevious == (page > 0), "diplomacy page controls");
+                foreach (var row in vm.Entries) pairs.Add(row.Title);
+                if (vm.HasNext) vm.ExecuteNext();
+            }
+            Check(pairs.Count == 28 && vm.Entries.Count == 1, "eight kingdoms yield 28 unique pairs over four pages");
+            vm.Search = a.Name;
+            Check(!vm.HasPrevious && !vm.HasNext && vm.Entries.Count == 7, "diplomacy search resets pagination");
+            foreach (var k in extra) Kingdom.All.Remove(k);
+            b.IsEliminated = true;
+            vm.ExecuteDiplomacy();
+            Check(vm.Empty && vm.Facts.Count == 0 && !vm.HasPrimary, "one remaining kingdom clears old details");
+            b.IsEliminated = false;
+            Check(Clan.PlayerClan.Kingdom == null, "no change to player affiliation");
+        }
+
         private static void CheckEncyclopedia()
         {
             var entry = new Entry();
@@ -100,7 +152,17 @@ namespace RoyalAuthority
             Check(data.Forts.Length == 3, "enemy and independent forts, no villages");
             Check(data.Fort(castle,2).Sort == 0 && data.Fort(castle,2).Matches("围城中"), "empty besieged castle");
             Check(Enumerable.Range(0,6).Select(i => data.Fort(town,i).Sort).SequenceEqual(new double[]{60,51,40,56,702,17}), "six metrics");
-            Check(data.PartyAt(attached).Label == "距甲城约 5.0", "attached party location");
+            Check(data.PartyAt(attached).Label == "在甲城附近", "attached party fallback has no numeric distance");
+            lead.Army = army;
+            lead.NativeLocation = "在乙村附近";
+            Check(data.Force(army).Summary == "在乙村附近" && data.PartyAt(attached).Label == "在乙村附近",
+                "use the vanilla army landmark, including villages");
+            lead.CurrentSettlement = town;
+            Check(data.Force(army).Summary == "甲城", "current settlement takes precedence");
+            lead.CurrentSettlement = null;
+            lead.NativeLocation = null;
+            Check(data.Force(army).Summary == "在甲城附近", "missing vanilla landmark has a fallback");
+            lead.Army = null;
             Check(data.Nearby(new(float.NaN, 2)).Label == "位置未知" && data.Nearby(new(-1, 3)).Label == "位置未知", "invalid position");
             lead.IsCurrentlyAtSea = true;
             Check(data.PartyAt(lead).Label.StartsWith("海上"), "at sea");
@@ -136,6 +198,7 @@ namespace RoyalAuthority
             vm.ExecuteOpen();
             Check(modal && vm.Reading && vm.Subtitle.Contains("158") && vm.ShowKingdoms && vm.Facts.Count == 7, "open kingdom details");
             Check(vm.Entries[0].Highlighted && !vm.HasPrevious && !vm.HasNext, "first kingdom selected");
+            CheckDiplomacy(vm, a, b);
             vm.ExecuteArmies();
             vm.Search = "北方";
             Check(vm.DetailName.Contains("北军"), "army list");
@@ -204,6 +267,18 @@ namespace RoyalAuthority
                         (!attr.Value.StartsWith("*") || prop.SetMethod?.IsPublic == true), attr.Value);
                 }
             }
+            var nav = overlay.Descendants("Widget").Single(w => (string)w.Attribute("IsVisible") == "@ShowIntel" && w.Element("Children") != null);
+            var tabs = nav.Element("Children").Elements("Widget").ToArray();
+            Check(tabs.Length == 6 && tabs[1].Descendants("ButtonWidget").Single().Attribute("Command.Click").Value ==
+                nameof(LedgerVM.ExecuteDiplomacy), "diplomacy between kingdom strength and armies");
+            int end = 0;
+            foreach (var button in tabs)
+            {
+                int left = (int)button.Attribute("MarginLeft");
+                Check(left >= end, "no overlapping tabs");
+                end = left + (int)button.Attribute("SuggestedWidth");
+            }
+            Check(end <= (int)nav.Attribute("SuggestedWidth"), "tabs fit intel strip");
             CheckEncyclopedia();
             var map = new MapScreen();
             ScreenManager.TopScreen = map;

@@ -4,6 +4,7 @@ using System.Linq;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
+using TaleWorlds.CampaignSystem.ViewModelCollection;
 
 namespace RoyalAuthority
 {
@@ -79,6 +80,35 @@ namespace RoyalAuthority
             return totals.Values.OrderByDescending(r => r.Total).ToArray();
         }
 
+        internal IEnumerable<Record> Diplomacy()
+        {
+            // Use the kingdoms' own active lists, even when the player is independent.
+            var realms = Balance().OrderBy(r => r.Kingdom.Name.ToString()).ToArray();
+            for (int i = 0; i < realms.Length; i++)
+            for (int j = i + 1; j < realms.Length; j++)
+            {
+                var a = realms[i];
+                var b = realms[j];
+                var left = a.Kingdom;
+                var right = b.Kingdom;
+                bool war = left.FactionsAtWarWith?.Contains(right) == true || right.FactionsAtWarWith?.Contains(left) == true;
+                bool allied = left.AlliedKingdoms?.Contains(right) == true || right.AlliedKingdoms?.Contains(left) == true;
+                bool known = left.FactionsAtWarWith != null && right.FactionsAtWarWith != null &&
+                    left.AlliedKingdoms != null && right.AlliedKingdoms != null;
+                string status = war ? "交战" : allied ? "结盟" : known ? "和平" : "未知";
+                yield return new Record {
+                    Title = $"{left.Name} · {right.Name}", Summary = status,
+                    Name = status, Subtitle = $"{left.Name} · {right.Name}",
+                    Tags = war ? "战争 开战 敌对" : allied ? "同盟 盟友 联盟" : "",
+                    Sort = war ? 0 : allied ? 1 : known ? 2 : 3,
+                    Facts = new[] {
+                        ("王国甲", $"{left.Name}"), ("总兵力", $"{a.Total:N0} 人"), ("军团", $"{a.Armies.Length} 支"),
+                        ("王国乙", $"{right.Name}"), ("总兵力", $"{b.Total:N0} 人"), ("军团", $"{b.Armies.Length} 支")
+                    }
+                };
+            }
+        }
+
         internal Place Nearby(CampaignVec2 position)
         {
             if (!Place.Valid(position)) return new Place("位置未知");
@@ -92,7 +122,7 @@ namespace RoyalAuthority
                 float distance = dx * dx + dy * dy;
                 if (distance < best) { best = distance; nearest = s; }
             }
-            return new Place(nearest == null ? "野外" : $"距{nearest.Name}约 {Math.Sqrt(best):0.0}");
+            return new Place(nearest == null ? "野外" : $"在{nearest.Name}附近");
         }
 
         internal Place PartyAt(MobileParty party)
@@ -101,8 +131,16 @@ namespace RoyalAuthority
             var target = party.AttachedTo != null && party.AttachedTo.IsActive ? party.AttachedTo : party;
             var s = target.CurrentSettlement;
             if (s != null) return new Place(s.Name.ToString());
-            var area = Nearby(target.Position);
-            return new Place((target.IsCurrentlyAtSea ? "海上 · " : "") + area.Label);
+            if (!Place.Valid(target.Position)) return new Place("位置未知");
+            string label = null;
+            if (target.Army?.LeaderParty == target)
+            {
+                // Match the vanilla kingdom army screen, including village landmarks and localization.
+                try { label = CampaignUIHelper.GetPartyLocationText(target); }
+                catch (Exception) { /* An incomplete map can lack a valid native landmark. */ }
+            }
+            if (string.IsNullOrWhiteSpace(label)) label = Nearby(target.Position).Label;
+            return new Place((target.IsCurrentlyAtSea ? "海上 · " : "") + label);
         }
 
         private static Place Unknown(Hero h, string state)
