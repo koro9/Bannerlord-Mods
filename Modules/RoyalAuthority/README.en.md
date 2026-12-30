@@ -2,9 +2,9 @@
 
 [简体中文](README.md) · koro · v0.4.2 preview · Windows Steam single player v1.5.8.128017
 
-**This build targets Bannerlord v1.5.8.128017.** The Workshop, published ZIP and earlier playtests still correspond to v1.5.7. Back up your original campaign and test loading, saving and reloading on a copy.
+**This build targets Bannerlord v1.5.8.128017.** The Workshop provides this build. With all three mods enabled, two loads reached the campaign map and a save completed between them. Older GitHub ZIP files target v1.5.7. Back up your campaign before updating.
 
-**The v0.4.1 preview** adds diplomacy and native army locations. It includes the monarch’s disband command and search fix. Offline checks passed. In-game save loading was verified on v0.4.0 only. Back up your save before updating. The older v0.4.0 ZIP on GitHub does not include these changes.
+**The v0.4.1 preview** adds diplomacy and native army locations. It includes the monarch’s disband command and search fix. The older v0.4.0 ZIP on GitHub does not include these changes.
 
 [Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188) · [All 5 screenshots](../../Docs/Screenshots/RoyalAuthority/README.md) · [Source](src)
 

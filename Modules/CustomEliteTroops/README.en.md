@@ -1,8 +1,8 @@
 # Custom Elite Troops · 自建兵种
 
-[简体中文](README.md) · koro · v0.1.1 · Windows Steam single-player release v1.5.8.128017
+[简体中文](README.md) · koro · v0.1.1 preview · Windows Steam single-player release v1.5.8.128017
 
-**This build targets Bannerlord v1.5.8.128017.** The Workshop, published ZIP and earlier playtests still correspond to v1.5.7. Back up your original campaign and test loading, saving and reloading on a copy.
+**This build targets Bannerlord v1.5.8.128017.** The Workshop provides this build. With all three mods enabled, two loads reached the campaign map and a save completed between them. Older GitHub ZIP files target v1.5.7. Back up your campaign before updating.
 
 **Windows Steam playtest of v0.1.0** confirmed startup, loading an existing save into the campaign map and opening the equipment editor. The interface is in Simplified Chinese. Keep your original save and test on a copy.
 

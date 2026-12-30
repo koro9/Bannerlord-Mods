@@ -6,11 +6,11 @@
       "platform": "Win64_Shipping_Client",
       "save": {
         "grade": "unverified",
-        "existingSave": "pending_test",
+        "existingSave": "load_passed",
         "safeUninstall": "pending_test",
         "newGameRequired": false
       },
-      "runtime": "pending_test",
+      "runtime": "startup_and_map_passed",
       "previousTests": [
         {
           "game": "1.5.7.125802",
@@ -18,18 +18,19 @@
           "runtime": "startup_and_map_passed",
           "existingSave": "load_passed"
         }
-      ]
+      ],
+      "testedVersion": "0.3.2"
     },
     "RoyalAuthority": {
       "game": "1.5.8.128017",
       "platform": "Win64_Shipping_Client",
       "save": {
         "grade": "unverified",
-        "existingSave": "pending_test",
+        "existingSave": "load_passed",
         "safeUninstall": "pending_test",
         "newGameRequired": false
       },
-      "runtime": "pending_test",
+      "runtime": "startup_and_map_passed",
       "previousTests": [
         {
           "version": "0.1.0",
@@ -47,18 +48,19 @@
           "runtime": "startup_and_map_passed",
           "existingSave": "load_passed"
         }
-      ]
+      ],
+      "testedVersion": "0.4.2"
     },
     "CustomEliteTroops": {
       "game": "1.5.8.128017",
       "platform": "Win64_Shipping_Client",
       "save": {
         "grade": "unverified",
-        "existingSave": "pending_test",
+        "existingSave": "load_passed",
         "safeUninstall": "pending_test",
         "newGameRequired": false
       },
-      "runtime": "pending_test",
+      "runtime": "startup_and_map_passed",
       "previousTests": [
         {
           "game": "1.5.7.125802",
@@ -66,7 +68,8 @@
           "runtime": "startup_and_map_passed",
           "existingSave": "load_passed"
         }
-      ]
+      ],
+      "testedVersion": "0.1.1"
     }
   },
   "releases": [

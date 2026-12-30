@@ -15,14 +15,14 @@ Windows Steam 单人版 · 霸主 v1.5.8.128017 · 简体中文界面
 <!-- mods:start -->
 | 模组 | 功能 | 模组版本 | 游戏版本 | 旧档验证 | 获取方式 |
 | --- | --- | --- | --- | --- | --- |
-| [宗族分封](Modules/DynastyBranches/README.md) · [English](Modules/DynastyBranches/README.en.md) | 分封亲属或同伴，自定义名称和旗帜，查看家族介绍与联姻资格 | v0.3.2<br>待测试 | v1.5.8 | 待实测 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534) |
-| [王权与军令](Modules/RoyalAuthority/README.md) · [English](Modules/RoyalAuthority/README.en.md) | 各国外交、军事情报、区域巡防、远程联姻、军团指挥、远程雇佣、城市策反、招兵与授地设置 | v0.4.2<br>待测试 | v1.5.8 | 待实测 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188) |
-| [自建兵种](Modules/CustomEliteTroops/README.md) · [English](Modules/CustomEliteTroops/README.en.md) | 六阶贵族兵付费晋升，自定义装备、编队和熟练度，全员同步 | v0.1.1<br>待测试 | v1.5.8 | 待实测 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3861775213) |
+| [宗族分封](Modules/DynastyBranches/README.md) · [English](Modules/DynastyBranches/README.en.md) | 分封亲属或同伴，自定义名称和旗帜，查看家族介绍与联姻资格 | v0.3.2<br>正式版 | v1.5.8 | 旧档载入通过 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534) |
+| [王权与军令](Modules/RoyalAuthority/README.md) · [English](Modules/RoyalAuthority/README.en.md) | 各国外交、军事情报、区域巡防、远程联姻、军团指挥、远程雇佣、城市策反、招兵与授地设置 | v0.4.2<br>预览版 | v1.5.8 | 旧档载入通过 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188) |
+| [自建兵种](Modules/CustomEliteTroops/README.md) · [English](Modules/CustomEliteTroops/README.en.md) | 六阶贵族兵付费晋升，自定义装备、编队和熟练度，全员同步 | v0.1.1<br>预览版 | v1.5.8 | 旧档载入通过 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3861775213) |
 <!-- mods:end -->
 
-**霸主 v1.5.8 适配进度**　宗族分封 v0.3.2、王权与军令 v0.4.2 和自建兵种 v0.1.1 已用 Windows Steam v1.5.8.128017 游戏文件编译并完成离线检查。三个工坊条目及此前发布的 ZIP 仍对应 v1.5.7，等实机验证后再更新。表中的订阅链接指向原条目。
+**霸主 v1.5.8.128017 工坊更新**　宗族分封 v0.3.2、王权与军令 v0.4.2 和自建兵种 v0.1.1 已更新到原工坊条目。Windows Steam 同时启用三款模组，两次读档进入大地图，期间完成一次保存。长期运行和安全卸载仍待验证。
 
-**存档提醒**　请保留旧版模组和原档。用副本验证家族、军令和自建兵种，另存后重新载入。旧版的实测结果见[历史记录](CHANGELOG.md)。
+**版本与存档**　工坊简介首行标明模组版本和游戏构建号，兼容标签对应游戏补丁号。继续玩 v1.5.7 的玩家请保留原版模组和存档备份，避免混用版本。GitHub 旧版 ZIP 仍对应 v1.5.7。
 
 ## 安装
 
