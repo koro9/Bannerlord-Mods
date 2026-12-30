@@ -1,15 +1,15 @@
 <Module>
   <Name value="Royal Authority"/>
   <Id value="RoyalAuthority"/>
-  <Version value="v0.4.1"/>
+  <Version value="v0.4.2"/>
   <DefaultModule value="false"/>
   <ModuleCategory value="Singleplayer"/>
   <SingleplayerModule value="true"/>
   <MultiplayerModule value="false"/>
   <DependedModules>
-    <DependedModule Id="Native" DependentVersion="v1.5.7" Optional="false"/>
-    <DependedModule Id="SandBoxCore" DependentVersion="v1.5.7" Optional="false"/>
-    <DependedModule Id="Sandbox" DependentVersion="v1.5.7" Optional="false"/>
+    <DependedModule Id="Native" DependentVersion="v1.5.8" Optional="false"/>
+    <DependedModule Id="SandBoxCore" DependentVersion="v1.5.8" Optional="false"/>
+    <DependedModule Id="Sandbox" DependentVersion="v1.5.8" Optional="false"/>
   </DependedModules>
   <SubModules>
     <SubModule>

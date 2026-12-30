@@ -1,6 +1,8 @@
 # 王权与军令 · Royal Authority
 
-[English](README.en.md) · koro · v0.4.1 预览版 · Windows Steam 单人正式版 v1.5.7.125802
+[English](README.en.md) · koro · v0.4.2 预览版 · Windows Steam 单人正式版 v1.5.8.128017
+
+**本版适配霸主 v1.5.8.128017。** 当前工坊、已发布的 ZIP 和旧版实测结果均对应 v1.5.7。请先备份原档，使用副本验证读档和另存重载。
 
 **v0.4.1 预览版** 新增各国外交，军团位置改用原版地名提示，并包含国王解散军团和搜索修复。新版本通过离线检查，游戏内读档仍待验证。v0.4.0 曾通过启动和旧档载入测试。请先备份存档。
 
@@ -51,8 +53,8 @@
 
 ## 安装
 
-1. **GitHub 旧版 v0.4.0**　此包不含本次更新。　退出游戏，将旧版移出游戏目录，避免同时加载工坊版。解压发布页的 v0.4.0 安装包，把其中的完整 `Modules/RoyalAuthority` 文件夹放进游戏的 `Modules` 目录。
-2. **Steam 订阅版 v0.4.1**　退出游戏，将手动安装的 `Modules/RoyalAuthority` 备份并移出游戏目录。订阅后等待 Steam 下载完成。若使用手动构建，则只需将完整的 `RoyalAuthority` 文件夹复制到游戏的 `Modules` 下。两种方式选一种。
+1. **手动安装**　退出游戏，将旧版移出游戏目录，避免同时加载工坊版。解压与游戏版本匹配的安装包，把其中的完整 `Modules/RoyalAuthority` 文件夹放进游戏的 `Modules` 目录。
+2. **Steam 订阅版**　退出游戏，将手动安装的 `Modules/RoyalAuthority` 备份并移出游戏目录。订阅后等待 Steam 下载完成。若使用手动构建，则只需将完整的 `RoyalAuthority` 文件夹复制到游戏的 `Modules` 下。两种方式选一种。
 3. 在单人启动器中勾选 **Royal Authority**，放在 Native、SandBoxCore 和 Sandbox 后。取消勾选独立的 **Military Intelligence**。首次加载旧档可能收到模组列表变动提示。
 4. 不要混用新旧 DLL 和界面文件。包内附 Harmony 2.3.6 和 MIT 许可，避免同时加载不同版本的 Harmony。
 

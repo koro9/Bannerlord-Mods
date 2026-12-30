@@ -12,7 +12,7 @@ using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
 using TaleWorlds.ScreenSystem;
 
-[assembly: System.Reflection.AssemblyVersion("0.4.1.0")]
+[assembly: System.Reflection.AssemblyVersion("0.4.2.0")]
 
 namespace RoyalAuthority
 {
@@ -25,7 +25,7 @@ namespace RoyalAuthority
             if (!(starter is CampaignGameStarter campaign)) return;
             failure = null;
             legacyBook = AppDomain.CurrentDomain.GetAssemblies().Any(a => a.GetName().Name == "MilitaryIntel");
-            if (!Compatibility.Matches()) { failure = "仅支持正式版 v1.5.7.125802。"; return; }
+            if (!Compatibility.Matches()) { failure = $"仅支持正式版 v{Compatibility.GameVersion}.{Compatibility.ReferenceBuild}。"; return; }
             try
             {
                 Policies.Install();

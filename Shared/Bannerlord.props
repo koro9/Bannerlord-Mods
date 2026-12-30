@@ -8,11 +8,14 @@
     <DebugType>none</DebugType>
     <DebugSymbols>false</DebugSymbols>
     <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+    <!-- Keep the runtime target separate while NuGet lacks 1.5.8 reference packages. -->
+    <BannerlordReferenceBuild Condition="'$(BannerlordReferenceBuild)' == '' and '$(BannerlordBuild)' == '1.5.8.128017'">1.5.7.125802</BannerlordReferenceBuild>
+    <BannerlordReferenceBuild Condition="'$(BannerlordReferenceBuild)' == ''">$(BannerlordBuild)</BannerlordReferenceBuild>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net472" Version="1.0.3" PrivateAssets="all" />
-    <PackageReference Include="Bannerlord.ReferenceAssemblies.Core" Version="[$(BannerlordBuild)]" PrivateAssets="all" />
-    <PackageReference Include="Bannerlord.ReferenceAssemblies.Native" Version="[$(BannerlordBuild)]" PrivateAssets="all" />
-    <PackageReference Include="Bannerlord.ReferenceAssemblies.SandBox" Version="[$(BannerlordBuild)]" PrivateAssets="all" />
+    <PackageReference Include="Bannerlord.ReferenceAssemblies.Core" Version="[$(BannerlordReferenceBuild)]" PrivateAssets="all" />
+    <PackageReference Include="Bannerlord.ReferenceAssemblies.Native" Version="[$(BannerlordReferenceBuild)]" PrivateAssets="all" />
+    <PackageReference Include="Bannerlord.ReferenceAssemblies.SandBox" Version="[$(BannerlordReferenceBuild)]" PrivateAssets="all" />
   </ItemGroup>
 </Project>

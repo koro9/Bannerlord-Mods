@@ -80,10 +80,11 @@ namespace RoyalAuthority
             entry.Tick();
             Check(map.Adds == 0, "no map UI when the encyclopedia is closed");
             map.EncyclopediaScreenManager.IsEncyclopediaOpen = true;
-            Compatibility.Supported = false;
+            var savedVersion = TaleWorlds.Core.MBSaveLoad.CurrentVersion;
+            TaleWorlds.Core.MBSaveLoad.CurrentVersion.Revision = 7;
             entry.Tick();
             Check(map.Adds == 0, "incompatible build");
-            Compatibility.Supported = true;
+            TaleWorlds.Core.MBSaveLoad.CurrentVersion = savedVersion;
             entry.Tick();
             entry.Tick();
             var tab = map.Layer;

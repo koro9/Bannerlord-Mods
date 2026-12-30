@@ -47,7 +47,7 @@ namespace RoyalAuthority
     public sealed partial class Authority : IPanelSource
     {
         private static readonly Authority Instance = new();
-        internal static Authority Current => Compatibility.Supported ? Instance : null;
+        internal static Authority Current => Compatibility.Matches() ? Instance : null;
         private static Kingdom Realm => Clan.PlayerClan.Kingdom;
         internal static void Notice(string text) => InformationManager.Notices++;
         private static object Row(object id, string label, Clan clan = null, string reason = null) => id;

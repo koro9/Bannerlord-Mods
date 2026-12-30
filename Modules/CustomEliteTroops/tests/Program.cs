@@ -39,6 +39,7 @@ namespace CustomEliteTroops
         }
         private static void Main()
         {
+            TaleWorlds.Core.MBSaveLoad.CheckCompatibility(Compatibility.Matches, Check);
             var d=new Design{Name="虎狼骑 🐎|,+"};
             Check(d.Error(50)==null,"valid name");
             for(int i=0;i<5;i++) Check(d.Adjust(2,10,50),"manual ten points");

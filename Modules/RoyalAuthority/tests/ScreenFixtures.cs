@@ -103,14 +103,6 @@ namespace TaleWorlds.Engine.GauntletUI
         public void ReleaseMovie(GauntletMovieIdentifier movie) => Released = true;
     }
 }
-namespace RoyalAuthority
-{
-    internal static class Compatibility
-    {
-        internal static bool Supported = true;
-        internal static bool Matches() => Supported;
-    }
-}
 
 namespace TaleWorlds.CampaignSystem.Encounters { public static class PlayerEncounter { public static bool IsActive; } }
 namespace TaleWorlds.InputSystem

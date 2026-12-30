@@ -1,12 +1,14 @@
 # Custom Elite Troops · 自建兵种
 
-[简体中文](README.md) · koro · v0.1.0 · Windows Steam single-player release v1.5.7.125802
+[简体中文](README.md) · koro · v0.1.1 · Windows Steam single-player release v1.5.8.128017
+
+**This build targets Bannerlord v1.5.8.128017.** The Workshop, published ZIP and earlier playtests still correspond to v1.5.7. Back up your original campaign and test loading, saving and reloading on a copy.
 
 **Windows Steam playtest of v0.1.0** confirmed startup, loading an existing save into the campaign map and opening the equipment editor. The interface is in Simplified Chinese. Keep your original save and test on a copy.
 
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3861775213) · [3 gameplay screenshots](https://github.com/koro9/Bannerlord-Mods/tree/main/Docs/Screenshots/CustomEliteTroops) · [Source](src)
 
-The Workshop title is 自建兵种. The in-game panel still reads 自建禁军. This guide describes the Workshop preview. The older v0.1.0 ZIP predates skill redistribution, armory updates and input fixes. Reloading a new save and long-term play still need verification.
+The Workshop title is 自建兵种. The in-game panel still reads 自建禁军. The older v0.1.0 ZIP predates skill redistribution, armory updates and input fixes. Reloading a new save and long-term play still need verification.
 
 ## Installation
 

@@ -2,7 +2,9 @@
 
 **Now available on the Steam Workshop** · [Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534) · By **koro**
 
-[简体中文](README.md) · **English**　|　v0.3.1 stable · Windows single-player · Bannerlord release v1.5.7.125802
+[简体中文](README.md) · **English**　|　v0.3.2 compatibility test · Windows single-player · Bannerlord release v1.5.8.128017
+
+**This build targets Bannerlord v1.5.8.128017.** The Workshop, published ZIP and earlier playtests still correspond to v1.5.7. Back up your original campaign and test loading, saving and reloading on a copy.
 
 Grant a town or castle to an adult relative or a recruited wanderer and make them the leader of a new clan in your kingdom. Name the clan, design its banner and optionally give a small household two extra members.
 

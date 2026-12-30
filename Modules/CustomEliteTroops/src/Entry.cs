@@ -12,7 +12,7 @@ using TaleWorlds.MountAndBlade;
 using TaleWorlds.ScreenSystem;
 using TaleWorlds.TwoDimension;
 
-[assembly: System.Reflection.AssemblyVersion("0.1.0.0")]
+[assembly: System.Reflection.AssemblyVersion("0.1.1.0")]
 
 namespace CustomEliteTroops
 {
@@ -51,7 +51,7 @@ namespace CustomEliteTroops
             requested = false;
             try
             {
-                if (!Compatibility.Matches()) { failure = "仅适用于正式版 v1.5.7.125802"; return; }
+                if (!Compatibility.Matches()) { failure = $"仅支持正式版 v{Compatibility.GameVersion}.{Compatibility.ReferenceBuild}。"; return; }
                 var state = new GuardCampaign();
                 campaign.AddBehavior(state);
                 campaign.AddModel(new GuardWages(state));

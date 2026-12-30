@@ -15,6 +15,7 @@ namespace RoyalAuthority
 
         private static void Main()
         {
+            TaleWorlds.Core.MBSaveLoad.CheckCompatibility(Compatibility.Matches, Check);
             var rules = new Rules();
             Check(!rules.Candidate && !rules.For("new").Active, "old campaign defaults");
             rules.Candidate = true;

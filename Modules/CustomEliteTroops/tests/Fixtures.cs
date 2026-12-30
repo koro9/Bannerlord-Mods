@@ -9,11 +9,6 @@ using TaleWorlds.Core;
 using TaleWorlds.Localization;
 using TaleWorlds.ObjectSystem;
 
-namespace CustomEliteTroops
-{
-    internal static class Compatibility { internal static bool Matches() => true; }
-
-}
 namespace TaleWorlds.ModuleManager { public static class ModuleHelper { public static string GetModuleFullPath(string name) => AppContext.BaseDirectory; } }
 namespace TaleWorlds.Library
 {
@@ -54,7 +49,6 @@ namespace TaleWorlds.Core.ViewModelCollection
 }
 namespace TaleWorlds.Core
 {
-    public static class MBSaveLoad { public static bool IsUpdatingGameVersion; }
     public enum FormationClass { Infantry, Ranged, Cavalry, HorseArcher }
     public enum ItemFlags { NotUsableByMale=1 }
     public enum WeaponFlags { CantReloadOnHorseback=1 }

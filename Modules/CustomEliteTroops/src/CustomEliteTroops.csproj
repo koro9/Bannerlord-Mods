@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <AssemblyName>CustomEliteTroops</AssemblyName>
-    <BannerlordBuild>1.5.7.125802</BannerlordBuild>
+    <BannerlordBuild>1.5.8.128017</BannerlordBuild>
   </PropertyGroup>
   <Import Project="../../../Shared/Bannerlord.props" />
 </Project>

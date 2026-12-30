@@ -36,6 +36,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_release_channel_and_game_patch_in_catalog(self):
         mod = catalog(self.root)["DynastyBranches"]
+        mod["runtime"] = "startup_and_map_passed"
         mod["status"] = "stable"
         row = table({"DynastyBranches": mod})
         self.assertIn(f"v{mod['version']}<br>正式版 | v{mod['patch']} |", row)
@@ -46,7 +47,11 @@ class CatalogTests(unittest.TestCase):
         mods = catalog(self.root)
         row = table({"DynastyBranches": mods["DynastyBranches"]})
         self.assertIn("[Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534)", row)
-        self.assertIn("[下载 ZIP]", row)
+        # Verify both publication states even when the new patch has no release yet.
+        mod = dict(mods["DynastyBranches"], release=None)
+        self.assertNotIn("[下载 ZIP]", table({"DynastyBranches": mod}))
+        mod["release"] = {"tag": tag_for(mod)}
+        self.assertIn(f"/releases/download/{tag_for(mod)}/{archive(mod)}", table({"DynastyBranches": mod}))
         royal = table({"RoyalAuthority": mods["RoyalAuthority"]})
         self.assertIn("[Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188)", royal)
         self.assertNotIn("3860981534", royal)

@@ -5,8 +5,8 @@ namespace CustomEliteTroops
 {
     internal static class Compatibility
     {
-        internal const string GameVersion = "1.5.7";
-        internal const int ReferenceBuild = 125802;
+        internal const string GameVersion = "1.5.8";
+        internal const int ReferenceBuild = 128017;
         internal static bool Matches()
         {
             var v = MBSaveLoad.CurrentVersion;

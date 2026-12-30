@@ -1,6 +1,8 @@
 # 自建兵种 · Custom Elite Troops
 
-[English](README.en.md) · koro · v0.1.0 · Windows Steam 单人正式版 v1.5.7.125802
+[English](README.en.md) · koro · v0.1.1 · Windows Steam 单人正式版 v1.5.8.128017
+
+**本版适配霸主 v1.5.8.128017。** 当前工坊、已发布的 ZIP 和旧版实测结果均对应 v1.5.7。请先备份原档，使用副本验证读档和另存重载。
 
 **v0.1.0 已在 Windows Steam 版实测启动、载入旧档进入大地图和打开装备面板。** 兵种会写入战役，请保留原档，使用普通战役副本测试。
 
@@ -8,7 +10,7 @@
 
 [![神机营的兵种设计](../../Docs/Screenshots/CustomEliteTroops/01-Shenji.jpg)](https://github.com/koro9/Bannerlord-Mods/tree/main/Docs/Screenshots/CustomEliteTroops)
 
-工坊名称为「自建兵种」，游戏面板沿用「自建禁军」。以下说明对应工坊预览版。GitHub 早期同版本 ZIP 不含熟练度重分、装备属性和输入框修复，建议优先使用工坊版。
+工坊名称为「自建兵种」，游戏面板沿用「自建禁军」。早期 v0.1.0 ZIP 不含熟练度重分、装备属性和输入框修复。
 
 ## 安装
 

@@ -5,6 +5,8 @@
     <TargetFramework>net8.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../../Shared/VersionFixture.cs" Link="VersionFixture.cs" />
+    <Compile Include="../src/Compatibility.cs" Link="Compatibility.cs" />
     <Compile Include="../src/Rules.cs" Link="Rules.cs" />
     <Compile Include="../src/Entry.cs" Link="Entry.cs" />
     <Compile Include="../src/ArmyOrders.cs" Link="ArmyOrders.cs" />

@@ -5,7 +5,8 @@
     <TargetFramework>net8.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../src/*.cs" Exclude="../src/Compatibility.cs" />
+    <Compile Include="../../../Shared/VersionFixture.cs" Link="VersionFixture.cs" />
+    <Compile Include="../src/*.cs" />
     <None Include="../GUI/Prefabs/*.xml;../ModuleData/*.xml;../Settings.xml;../SubModule.xml" CopyToOutputDirectory="PreserveNewest" Link="%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

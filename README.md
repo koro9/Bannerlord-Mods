@@ -1,6 +1,6 @@
 # 骑马与砍杀 II：霸主 · koro 的模组
 
-Windows Steam 单人版 · 霸主 v1.5.7.125802 · 简体中文界面
+Windows Steam 单人版 · 霸主 v1.5.8.128017 · 简体中文界面
 
 | 宗族分封 · Dynasty Branches | 王权与军令 · Royal Authority | 自建兵种 · Custom Elite Troops |
 | :--- | :--- | :--- |
@@ -15,23 +15,21 @@ Windows Steam 单人版 · 霸主 v1.5.7.125802 · 简体中文界面
 <!-- mods:start -->
 | 模组 | 功能 | 模组版本 | 游戏版本 | 旧档验证 | 获取方式 |
 | --- | --- | --- | --- | --- | --- |
-| [宗族分封](Modules/DynastyBranches/README.md) · [English](Modules/DynastyBranches/README.en.md) | 分封亲属或同伴，自定义名称和旗帜，查看家族介绍与联姻资格 | v0.3.1<br>正式版 | v1.5.7 | 旧档载入通过 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534)<br>[下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/DynastyBranches-v0.3.1-bl1.5.7/DynastyBranches-v0.3.1-BL1.5.7.zip) |
-| [王权与军令](Modules/RoyalAuthority/README.md) · [English](Modules/RoyalAuthority/README.en.md) | 各国外交、军事情报、区域巡防、远程联姻、军团指挥、远程雇佣、城市策反、招兵与授地设置 | v0.4.1<br>预览版 | v1.5.7 | v0.4.0<br>旧档载入通过 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188) |
-| [自建兵种](Modules/CustomEliteTroops/README.md) · [English](Modules/CustomEliteTroops/README.en.md) | 六阶贵族兵付费晋升，自定义装备、编队和熟练度，全员同步 | v0.1.0<br>预览版 | v1.5.7 | 旧档载入通过 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3861775213)<br>[下载 ZIP](https://github.com/koro9/Bannerlord-Mods/releases/download/CustomEliteTroops-v0.1.0-bl1.5.7/CustomEliteTroops-v0.1.0-BL1.5.7.zip) |
+| [宗族分封](Modules/DynastyBranches/README.md) · [English](Modules/DynastyBranches/README.en.md) | 分封亲属或同伴，自定义名称和旗帜，查看家族介绍与联姻资格 | v0.3.2<br>待测试 | v1.5.8 | 待实测 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3860981534) |
+| [王权与军令](Modules/RoyalAuthority/README.md) · [English](Modules/RoyalAuthority/README.en.md) | 各国外交、军事情报、区域巡防、远程联姻、军团指挥、远程雇佣、城市策反、招兵与授地设置 | v0.4.2<br>待测试 | v1.5.8 | 待实测 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3861146188) |
+| [自建兵种](Modules/CustomEliteTroops/README.md) · [English](Modules/CustomEliteTroops/README.en.md) | 六阶贵族兵付费晋升，自定义装备、编队和熟练度，全员同步 | v0.1.1<br>待测试 | v1.5.8 | 待实测 | [Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3861775213) |
 <!-- mods:end -->
 
-**自建兵种 v0.1.0 预览版** 已在 [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3861775213) 上架。游戏面板仍叫「自建禁军」。工坊版包含熟练度重分、装备属性和兵名输入修复，表中的早期 ZIP 尚未包含这些改动。请先备份存档，手动版与工坊版只保留一份。[查看神机营、陷阵营和战场截图](Docs/Screenshots/CustomEliteTroops/README.md)。
+**霸主 v1.5.8 适配进度**　宗族分封 v0.3.2、王权与军令 v0.4.2 和自建兵种 v0.1.1 已用 Windows Steam v1.5.8.128017 游戏文件编译并完成离线检查。三个工坊条目及此前发布的 ZIP 仍对应 v1.5.7，等实机验证后再更新。表中的订阅链接指向原条目。
 
-**王权与军令 v0.4.1 预览版** 在「军事情报 → 各国外交」查看各国交战、结盟与和平状态，独立家族也能使用。军团位置沿用原版地名提示。工坊版还包含国王解散军团和搜索修复。[使用说明](Modules/RoyalAuthority/README.md) · [旧版 v0.4.0 ZIP（不含本次更新）](https://github.com/koro9/Bannerlord-Mods/releases/download/RoyalAuthority-v0.4.0-bl1.5.7/RoyalAuthority-v0.4.0-BL1.5.7.zip)
-
-**分封前请先复制存档。** 宗族分封 v0.3.1 已在 Windows Steam 版实测启动、读档进入大地图和亲属分封。分封后另存重载、长期运行及安全卸载仍待验证。
+**存档提醒**　请保留旧版模组和原档。用副本验证家族、军令和自建兵种，另存后重新载入。旧版的实测结果见[历史记录](CHANGELOG.md)。
 
 ## 安装
 
 **能勾选但进游戏报错或崩溃？** 请先保留日志，参阅 [Windows 排查步骤与只读检查工具](Docs/Windows排查.md)。
 
-- **Steam 订阅**　点击对应模组的「Steam 订阅」，在工坊页面订阅并等待下载完成。若已手动安装，请先退出游戏，将对应的 `DynastyBranches` 或 `RoyalAuthority` 文件夹备份并移出游戏的 `Modules` 目录。
-- **手动安装**　退出游戏，下载表格中的 ZIP，将解压后的模组子目录复制到游戏的 `Modules` 下。GitHub 自动生成的 Source code 压缩包不含 DLL。
+- **Steam 订阅**　点击对应模组的「Steam 订阅」，在工坊页面订阅并等待下载完成。若已手动安装，请先退出游戏，将对应的 `DynastyBranches`、`RoyalAuthority` 或 `CustomEliteTroops` 文件夹备份并移出游戏的 `Modules` 目录。
+- **手动安装**　退出游戏，确认安装包与游戏版本一致，下载对应的 ZIP，将解压后的模组子目录复制到游戏的 `Modules` 下。GitHub 自动生成的 Source code 压缩包不含 DLL。
 
 同一模组只保留一种安装方式。在单人启动器中勾选模组，保留存档依赖的其他模组和原有排序。
 
@@ -49,3 +47,5 @@ Windows Steam 单人版 · 霸主 v1.5.7.125802 · 简体中文界面
 | [GitHub Actions](https://github.com/koro9/Bannerlord-Mods/actions) | 自动构建与测试结果 |
 
 在仓库根目录运行 `python3 Build/build.py` 构建全部模组，或运行 `python3 Build/build.py DynastyBranches` 只构建宗族分封。需要 Python 3.9+ 和 .NET 8 SDK。
+
+v1.5.8 的 NuGet 引用包尚未发布。自动构建暂用 v1.5.7.125802 的公开接口编译，启动器和战役中的版本检查均要求 v1.5.8。发布前请用目标游戏文件复核。新引用包可用后，可将环境变量 `BannerlordReferenceBuild` 设为 `1.5.8.128017`。

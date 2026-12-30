@@ -14,7 +14,7 @@ namespace DynastyBranches
             clan.IsNoble && !clan.IsUnderMercenaryService && !clan.IsMinorFaction && !clan.IsRebelClan &&
             !clan.IsEliminated && clan.Leader != null && clan.Leader.Clan == clan && clan.Leader.IsLord;
 
-        // v1.5.7 exposes a public getter but a non-public setter. Never patch the game or its saves.
+        // v1.5.8 exposes a public getter but a non-public setter. Never patch the game or its saves.
         // If another version blocks the setter, the in-mod profile remains available.
         internal static bool Record(Clan c, Hero founder, Settlement seat, bool companion)
         {
